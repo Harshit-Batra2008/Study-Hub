@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>
+    try {
+      var s = localStorage.getItem("color-scheme");
+      if (s === "dark" || s === "light") document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch (e) {}
+  </script>
+  <title>Video 1: BSTs &amp; Hash Tables - DSA Study Site</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  interpolate-size: allow-keywords;
+
+  --bg: light-dark(#f8fafc, #0b1120);
+  --surface: light-dark(#ffffff, #111827);
+  --surface-2: light-dark(#f1f5f9, #1e293b);
+  --surface-3: light-dark(#e2e8f0, #334155);
+  --text: light-dark(#0f172a, #e2e8f0);
+  --text-muted: light-dark(#475569, #94a3b8);
+  --border: light-dark(#cbd5e1, #334155);
+  --border-subtle: light-dark(#e2e8f0, #1e293b);
+
+  --accent: light-dark(#2563eb, #60a5fa);
+  --accent-soft: light-dark(#dbeafe, #1e3a5f);
+  --concept: light-dark(#2563eb, #60a5fa);
+  --concept-bg: light-dark(#eff6ff, #0f213a);
+  --code-c: light-dark(#059669, #34d399);
+  --code-bg: light-dark(#ecfdf5, #0a261f);
+  --warn-c: light-dark(#d97706, #fbbf24);
+  --warn-bg: light-dark(#fffbeb, #2a1f0a);
+  --tip-c: light-dark(#7c3aed, #a78bfa);
+  --tip-bg: light-dark(#f5f3ff, #1e1635);
+  --danger-c: light-dark(#dc2626, #f87171);
+
+  --code-block-bg: light-dark(#f8fafc, #0f172a);
+  --code-block-border: light-dark(#cbd5e1, #334155);
+  --tok-kw: light-dark(#7c3aed, #c084fc);
+  --tok-str: light-dark(#047857, #6ee7b7);
+  --tok-num: light-dark(#b45309, #fcd34d);
+  --tok-com: light-dark(#64748b, #64748b);
+  --tok-fn: light-dark(#1d4ed8, #93c5fd);
+  --tok-cls: light-dark(#be123c, #fda4af);
+  --tok-op: light-dark(#0f766e, #5eead4);
+
+  --svg-bg: light-dark(#ffffff, #0f172a);
+  --svg-node: light-dark(#eff6ff, #1e293b);
+  --svg-node-alt: light-dark(#ecfdf5, #0d2b22);
+  --svg-node-warn: light-dark(#fffbeb, #2d2008);
+  --svg-node-tip: light-dark(#f5f3ff, #21173b);
+  --svg-stroke: light-dark(#334155, #94a3b8);
+  --svg-text: light-dark(#0f172a, #f1f5f9);
+  --svg-muted: light-dark(#64748b, #94a3b8);
+  --svg-accent: light-dark(#2563eb, #60a5fa);
+  --svg-ok: light-dark(#059669, #34d399);
+  --svg-warn: light-dark(#d97706, #fbbf24);
+  --svg-danger: light-dark(#dc2626, #f87171);
+
+  --header-h: 58px;
+  --radius: 10px;
+  --shadow: light-dark(0 1px 3px rgb(15 23 42 / 0.08), 0 1px 4px rgb(0 0 0 / 0.45));
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 18px);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+/* Sticky top bar */
+.site-header-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  container-type: scroll-state;
+  container-name: site-header;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--header-h);
+  padding: 8px 18px;
+  background: light-dark(rgb(255 255 255 / 0.92), rgb(17 24 39 / 0.92));
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+@container site-header scroll-state(stuck: top) {
+  .site-header {
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
+    border-bottom-color: var(--border);
+  }
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-link {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--text);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--accent);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-pill {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.nav-pill:hover {
+  background: var(--surface-2);
+  color: var(--text);
+  text-decoration: none;
+}
+.nav-pill[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: light-dark(#93c5fd, #1d4ed8);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.icon-btn:hover { background: var(--surface-3); }
+.icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.theme-toggle .icon-dark,
+.theme-toggle .icon-light { display: none; align-items: center; gap: 5px; }
+
+/* Show "Switch to dark" when currently light, and vice versa */
+@media (prefers-color-scheme: light) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"])) .theme-toggle .icon-dark { display: inline-flex; }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .icon-light { display: inline-flex; }
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .icon-light { display: inline-flex; }
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-toggle .icon-dark { display: inline-flex; }
+
+.toc-toggle-btn { display: none; }
+
+/* Page layout */
+.page-shell {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  padding: 22px 20px 64px;
+}
+
+.page-shell.index-shell {
+  display: block;
+  max-width: 980px;
+}
+
+/* Sidebar TOC */
+.sidebar {
+  position: sticky;
+  top: calc(var(--header-h) + 18px);
+  align-self: start;
+  max-height: calc(100vh - var(--header-h) - 36px);
+  overflow-y: auto;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.sidebar-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin: 0 0 8px;
+  padding-inline: 6px;
+}
+
+.toc-search {
+  width: 100%;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.toc-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.toc-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scroll-target-group: auto;
+}
+
+.toc-nav a {
+  display: block;
+  padding: 5px 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--text-muted);
+  border-radius: 6px;
+  border-left: 2px solid transparent;
+}
+.toc-nav a:hover {
+  background: var(--surface-2);
+  color: var(--text);
+  text-decoration: none;
+}
+.toc-nav a:is(:target-current, .target-current) {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+.toc-nav a.toc-sub {
+  padding-left: 18px;
+  font-size: 12.2px;
+}
+
+.sidebar-controls {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+.mini-btn {
+  flex: 1;
+  padding: 5px 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.mini-btn:hover { background: var(--surface-3); }
+
+/* Main content */
+main { min-width: 0; }
+
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin: 10px 0 14px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+}
+.btn:hover { background: var(--surface-3); text-decoration: none; }
+.btn-primary {
+  background: var(--accent);
+  color: light-dark(#ffffff, #0b1120);
+  border-color: transparent;
+}
+.btn-primary:hover { filter: brightness(1.06); background: var(--accent); }
+
+/* Summary grids (TL;DR + 5-min revision) */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.panel ul, .panel ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.panel li { margin-bottom: 5px; font-size: 14.5px; }
+
+.panel-tip { border-left: 4px solid var(--tip-c); background: var(--tip-bg); }
+.panel-warn { border-left: 4px solid var(--warn-c); background: var(--warn-bg); }
+.panel-concept { border-left: 4px solid var(--concept); background: var(--concept-bg); }
+
+/* Filter status & jump chips */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0 0;
+}
+.chip {
+  font-size: 12.5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text);
+}
+.chip:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Section blocks & collapsible cards */
+.study-section {
+  margin-bottom: 28px;
+}
+.study-section.deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 640px;
+}
+
+.section-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.section-banner h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.ts-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.ts-link:hover { text-decoration: none; filter: brightness(0.95); }
+
+details.card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+details.card.type-concept { border-left-color: var(--concept); }
+details.card.type-code { border-left-color: var(--code-c); }
+details.card.type-warning { border-left-color: var(--warn-c); }
+details.card.type-tip { border-left-color: var(--tip-c); }
+
+details.card > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  font-weight: 650;
+  font-size: 15px;
+  cursor: pointer;
+  background: var(--surface);
+  transition: background 0.15s ease;
+}
+details.card > summary::-webkit-details-marker { display: none; }
+details.card > summary:hover { background: var(--surface-2); }
+
+.summary-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.chev {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  margin-right: 2px;
+  opacity: 0.7;
+}
+details.card[open] > summary .chev { transform: rotate(45deg); }
+
+.badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.badge-concept { background: var(--concept-bg); color: var(--concept); }
+.badge-code { background: var(--code-bg); color: var(--code-c); }
+.badge-warning { background: var(--warn-bg); color: var(--warn-c); }
+.badge-tip { background: var(--tip-bg); color: var(--tip-c); }
+.badge-ai {
+  background: light-dark(#fef3c7, #3b2a06);
+  color: light-dark(#92400e, #fcd34d);
+  border: 1px solid light-dark(#fcd34d, #b45309);
+}
+
+details.card::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+details.card:not([open])::details-content { block-size: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  details.card::details-content {
+    transition: block-size 0.22s ease, content-visibility 0.22s ease allow-discrete;
+  }
+}
+
+.card-body {
+  padding: 14px 18px 18px;
+  border-top: 1px solid var(--border-subtle);
+}
+.card-body h3 {
+  font-size: 15px;
+  margin: 16px 0 6px;
+}
+.card-body h4 {
+  font-size: 14px;
+  margin: 13px 0 5px;
+  color: var(--text-muted);
+}
+.card-body p { margin: 0 0 10px; }
+.card-body ul, .card-body ol { margin: 0 0 10px; padding-left: 20px; }
+.card-body li { margin-bottom: 4px; }
+.card-body blockquote {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-2);
+  border-radius: 0 7px 7px 0;
+  font-size: 14.5px;
+}
+
+.ai-box {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border: 1px dashed var(--warn-c);
+  background: var(--warn-bg);
+  border-radius: 8px;
+  font-size: 14px;
+}
+.ai-box-label {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--warn-c);
+  margin-bottom: 4px;
+}
+
+/* Inline code & code blocks */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.89em;
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.code-wrap {
+  margin: 12px 0;
+  border: 1px solid var(--code-block-border);
+  border-radius: 9px;
+  background: var(--code-block-bg);
+  overflow: hidden;
+}
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.copy-btn {
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  cursor: pointer;
+}
+.copy-btn:hover { background: var(--accent-soft); color: var(--accent); }
+.copy-btn.copied { background: var(--code-bg); color: var(--code-c); border-color: var(--code-c); }
+
+.code-wrap pre {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  tab-size: 4;
+}
+.code-wrap pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Syntax tokens */
+.tok-kw { color: var(--tok-kw); font-weight: 600; }
+.tok-str { color: var(--tok-str); }
+.tok-num { color: var(--tok-num); }
+.tok-com { color: var(--tok-com); font-style: italic; }
+.tok-fn { color: var(--tok-fn); }
+.tok-cls { color: var(--tok-cls); font-weight: 600; }
+.tok-op { color: var(--tok-op); }
+
+/* Responsive tables */
+.table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  margin: 12px 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+.table-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.table-wrapper th, .table-wrapper td {
+  padding: 8px 11px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+.table-wrapper thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-2);
+  font-weight: 650;
+  white-space: nowrap;
+}
+.table-wrapper tbody tr:last-child td { border-bottom: none; }
+.table-wrapper tbody tr:hover { background: light-dark(#f8fafc, #172033); }
+
+/* Diagrams */
+.diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.diagram-card {
+  background: var(--svg-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  padding: 10px 12px 12px;
+  overflow-x: auto;
+}
+.diagram-card figcaption {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.diagram-card svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Reveal answer controls */
+.reveal-box {
+  margin: 10px 0;
+}
+.reveal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tip-c);
+  background: var(--tip-bg);
+  border: 1px solid var(--tip-c);
+  border-radius: 7px;
+  cursor: pointer;
+}
+.reveal-btn:hover { filter: brightness(0.95); }
+.reveal-panel {
+  margin-top: 8px;
+  padding: 10px 14px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--tip-c);
+  border-radius: 0 7px 7px 0;
+}
+.reveal-panel[hidden] { display: none; }
+
+/* LeetCode cards */
+.lc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+}
+.lc-card {
+  display: block;
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text);
+}
+.lc-card:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.lc-id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.lc-title {
+  font-weight: 650;
+  font-size: 14px;
+  margin: 2px 0;
+}
+.lc-pattern {
+  font-size: 11.5px;
+  color: var(--tip-c);
+  font-weight: 600;
+}
+.lc-hint {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* Self-test Q&A */
+.qa-item {
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+.qa-q {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* Index cards */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+.video-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--accent);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+.video-card.v2 { border-top-color: var(--code-c); }
+.video-card h2 { margin: 0; font-size: 1.25rem; }
+.video-card p { margin: 0; color: var(--text-muted); font-size: 14.5px; }
+.video-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+.video-card .card-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.filter-hidden { display: none !important; }
+.no-results {
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+/* Responsive mobile drawer */
+@media (max-width: 960px) {
+  .page-shell {
+    grid-template-columns: 1fr;
+    padding: 14px 14px 48px;
+    gap: 16px;
+  }
+  .toc-toggle-btn { display: inline-flex; }
+  .sidebar {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    z-index: 39;
+    max-height: 70vh;
+    border-radius: 0 0 14px 14px;
+    transform: translateY(-110%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .sidebar.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .header-nav { display: none; }
+}
+@media (max-width: 520px) {
+  body { font-size: 14.5px; }
+  .hero { padding: 18px 16px; }
+  .card-body { padding: 12px 14px 15px; }
+}
+</style>
+</head>
+<body>
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <div class="header-left">
+        <a class="brand-link" href="index.html"><span class="brand-dot" aria-hidden="true"></span>DSA Study Sites</a>
+        <nav class="header-nav" aria-label="Primary">
+          <a class="nav-pill" href="index.html">Index</a>
+          <a class="nav-pill" href="dsa_video1.html" aria-current="page">Video 1 (freeCodeCamp)</a>
+          <a class="nav-pill" href="dsa_video2.html">Video 2 (CampusX)</a>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn toc-toggle-btn" data-toc-toggle aria-expanded="false">Contents</button>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle color theme">
+          <span class="icon-dark">Dark</span>
+          <span class="icon-light">Light</span>
+        </button>
+      </div>
+    </header>
+  </div>
+  <div class="page-shell">
+    <aside class="sidebar" aria-label="Table of contents"><p class="sidebar-title">Study Map</p><input type="search" class="toc-search" data-filter-input placeholder="Filter topics or code..." aria-label="Filter sections"/><nav class="toc-nav" aria-label="Section links"><a href="#sec-ll-note">Linked Lists Note</a><a href="#sec-map">Section Timestamps</a><a href="#sec-bst">Binary Trees &amp; BSTs</a><a href="#sec-hash">Hash Tables &amp; Dicts</a><a href="#sec-code">All Code Cheat Sheet</a><a href="#sec-glossary">Glossary</a><a href="#sec-quiz">Self-Test (10 Qs)</a><a href="#sec-verify">Verify This</a></nav><div class="sidebar-controls"><button type="button" class="mini-btn" data-expand-all>Expand all</button><button type="button" class="mini-btn" data-collapse-all>Collapse all</button></div></aside>
+    <main>
+      
+    <div class="hero">
+      <span class="eyebrow">Video 1 Study Site (Scoped)</span>
+      <h1>Binary Trees, Binary Search Trees &amp; Hash Tables in Python</h1>
+      <p style="margin:0;color:var(--text-muted)">freeCodeCamp / Jovian DSA course by Aakash N S. Covers only Binary Trees, BSTs, and Hash Tables / Dictionaries (plus the status note on Linked Lists).</p>
+      <div class="hero-meta">
+        <span>Video ID: <code>pkYVOmU3MgA</code></span>
+        <span>Scoped range: <code>02:33:29</code> to <code>05:16:47</code></span>
+        <span>Code status: Reconstructed from narration (Jovian HTTP 502) - verify</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://youtu.be/pkYVOmU3MgA?t=9209" target="_blank" rel="noopener noreferrer">Open BST Lesson (02:33:29)</a>
+        <a class="btn" href="https://youtu.be/pkYVOmU3MgA?t=16233" target="_blank" rel="noopener noreferrer">Open Hash Tables (04:30:33)</a>
+        <a class="btn" href="dsa_video2.html">Go to Video 2</a>
+        <a class="btn" href="notes_video1.md">Plain notes.md</a>
+      </div>
+      <div class="chip-row">
+        <a class="chip" href="#sec-ll-note">Linked Lists Note</a>
+        <a class="chip" href="#sec-map">Section Timestamps</a>
+        <a class="chip" href="#sec-bst">Binary Trees &amp; BSTs</a>
+        <a class="chip" href="#sec-hash">Hash Tables</a>
+        <a class="chip" href="#sec-code">All Code</a>
+        <a class="chip" href="#sec-glossary">Glossary</a>
+        <a class="chip" href="#sec-quiz">Self-Test (10)</a>
+        <a class="chip" href="#sec-verify">Verify This</a>
+      </div>
+    </div>
+    <div class="no-results" data-no-results hidden>No sections match your filter. Clear the search box to show everything.</div>
+    <div class="summary-grid">
+      <div class="panel panel-concept">
+        <h2>TL;DR (5 Bullets)</h2>
+        <ol>
+<li>A sorted Python list makes <code>insert</code>, <code>find</code>, and <code>update</code> take <code>O(N)</code> time (~10s for 100M users), which stalls backend servers.</li>
+<li>A <strong>Binary Search Tree (BST)</strong> keeps smaller keys left and larger keys right at every node; when <strong>balanced</strong>, height is <code>O(log N)</code> (~26-27 steps for 100M users, microseconds).</li>
+<li>Unbalanced (skewed) BSTs degrade to <code>O(N)</code> height; <code>balance_bst</code> fixes this by extracting sorted pairs (<code>list_all</code>, in-order) and recursively picking the middle (<code>make_balanced_bst</code>), while <strong>AVL trees</strong> maintain <code>O(log N)</code> inserts via constant-time rotations.</li>
+<li>A <strong>Hash Table</strong> maps keys to list indices in <code>O(1)</code> average time using a hash function (<code>sum(ord(c)) % len(data_list)</code>), avoiding comparisons across the dataset.</li>
+<li>Hash <strong>collisions</strong> (<code>&quot;listen&quot;</code> and <code>&quot;silent&quot;</code> both hash to <code>655</code>) overwrite data unless resolved via <strong>linear probing</strong> (scan forward with wrap-around) or <strong>separate chaining</strong> (linked list per bucket).</li>
+</ol>
+<hr style='border:0;border-top:1px solid var(--border-subtle);margin:14px 0'>
+      </div>
+      <div class="panel panel-tip">
+        <h2>5-Minute Revision</h2>
+        <ul>
+<li><strong>Problem (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=9480" target="_blank" rel="noopener noreferrer">02:38:00</a>):</strong> Store 100M user profiles (<code>username</code>, <code>name</code>, <code>email</code>) supporting fast <code>insert</code>, <code>find</code>, <code>update</code>, and sorted <code>list_all</code>.</li>
+<li><strong>Brute Force (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=10235" target="_blank" rel="noopener noreferrer">02:50:35</a>):</strong> Sorted list <code>UserDatabase</code>. <code>list_all</code> is <code>O(1)</code> (returns list), but <code>insert</code>/<code>find</code>/<code>update</code> are <code>O(N)</code>.</li>
+<li><strong>Binary Tree (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=11640" target="_blank" rel="noopener noreferrer">03:14:00</a>):</strong> <code>TreeNode(key)</code> with <code>left</code>, <code>right</code>. Build quickly from tuples <code>(left, key, right)</code> using recursion (<code>parse_tuple</code>).</li>
+<li><strong>Traversals (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=12436" target="_blank" rel="noopener noreferrer">03:27:16</a>):</strong></li>
+<li><strong>In-order:</strong> Left -&gt; Node -&gt; Right (yields sorted order on a BST).</li>
+<li><strong>Pre-order:</strong> Node -&gt; Left -&gt; Right.</li>
+<li><strong>Post-order:</strong> Left -&gt; Right -&gt; Node.</li>
+<li><strong>BST &amp; Balance (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=12972" target="_blank" rel="noopener noreferrer">03:36:12</a>):</strong> <code>BSTNode</code> adds <code>value</code> and <code>parent</code>. Balanced means <code>|height(left) - height(right)| &lt;= 1</code> at every node. <code>TreeMap</code> wraps a balanced BST using <code>__setitem__</code>, <code>__getitem__</code>, <code>__iter__</code>, <code>__len__</code>.</li>
+<li><strong>Hash Table (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=16609" target="_blank" rel="noopener noreferrer">04:36:49</a>):</strong> Fixed array (<code>MAX_HASH_TABLE_SIZE = 4096</code>) storing <code>(key, value)</code> tuples. <code>get_index</code> computes hash index modulo <code>len(data_list)</code>.</li>
+<li><strong>Linear Probing (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18291" target="_blank" rel="noopener noreferrer">05:04:51</a>):</strong> <code>get_valid_index</code> starts at <code>get_index</code> and advances <code>(idx + 1) % len(data_list)</code> until hitting <code>None</code> (empty slot) or matching <code>key</code>. Average ops are <code>O(1)</code> with resizing; worst case with full collisions is <code>O(N)</code>.</li>
+</ul>
+<hr style='border:0;border-top:1px solid var(--border-subtle);margin:14px 0'>
+      </div>
+    </div>
+    <section class="study-section" id="sec-ll-note" tabindex="-1"><div class="section-banner"><h2>Note on Linked Lists in Video 1</h2><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18865" target="_blank" rel="noopener noreferrer">Jump 05:14:25</a></div><details class="card type-warning" open><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>Linked Lists are not taught in the Video 1 recording</span></span><span><span class="badge badge-warning">Bugs / Check</span></span></summary><div class="card-body"><p>Linked Lists are <strong>NOT</strong> taught in this video recording.</p>
+<ul>
+<li>They are only referenced as an external notebook (<code>jovian.ai/aakashns/python-classes-and-linked-lists</code>, which returned HTTP 502).</li>
+<li>The only mention of linked lists in the scoped transcripts occurs at <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18865" target="_blank" rel="noopener noreferrer">05:14:25</a> (<code>t=18865</code>), where <strong>separate chaining</strong> is briefly described as maintaining a linked list at each hash table index to resolve collisions.</li>
+<li>No linked-list video timestamps or code implementations exist in these segments.</li>
+</ul>
+<hr style='border:0;border-top:1px solid var(--border-subtle);margin:14px 0'><div class="ai-box"><span class="ai-box-label">Added by AI, not from the video</span><p style="margin:2px 0 8px"><strong>Linked List Practice Links (for Video 2 / external study)</strong></p><div class="lc-grid"><a class="lc-card" href="https://leetcode.com/problems/reverse-linked-list/" target="_blank" rel="noopener noreferrer"><div class="lc-id">LC 206</div><div class="lc-title">Reverse Linked List</div><div class="lc-pattern">Three pointers</div><div class="lc-hint">Track prev, curr, and next_node; flip curr.next = prev each step.</div></a><a class="lc-card" href="https://leetcode.com/problems/merge-two-sorted-lists/" target="_blank" rel="noopener noreferrer"><div class="lc-id">LC 21</div><div class="lc-title">Merge Two Sorted Lists</div><div class="lc-pattern">Dummy head + two pointers</div><div class="lc-hint">Attach the smaller current node to tail and advance that list.</div></a><a class="lc-card" href="https://leetcode.com/problems/linked-list-cycle/" target="_blank" rel="noopener noreferrer"><div class="lc-id">LC 141</div><div class="lc-title">Linked List Cycle</div><div class="lc-pattern">Fast and slow pointers</div><div class="lc-hint">Move slow by 1 and fast by 2; if they meet, a cycle exists.</div></a><a class="lc-card" href="https://leetcode.com/problems/middle-of-the-linked-list/" target="_blank" rel="noopener noreferrer"><div class="lc-id">LC 876</div><div class="lc-title">Middle of the Linked List</div><div class="lc-pattern">Fast and slow pointers</div><div class="lc-hint">When fast reaches the end, slow points to the middle node.</div></a></div></div></div></details></section><section class="study-section" id="sec-map" tabindex="-1"><div class="section-banner"><h2>Scoped Section Breakdown</h2></div><details class="card type-concept" open><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>Timestamps in Video 1 (BSTs &amp; Hash Tables)</span></span><span><span class="badge badge-concept">Concept</span></span></summary><div class="card-body"><div tabindex="0" role="region" aria-label="Study table" class="table-wrapper"><table><thead><tr><th>Start</th><th>End</th><th>Timestamp (s)</th><th>Title</th></tr></thead><tbody><tr><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=9210" target="_blank" rel="noopener noreferrer">02:33:30</a></td><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=9618" target="_blank" rel="noopener noreferrer">02:40:18</a></td><td><code>t=9210 - t=9618</code></td><td>Lesson 2 intro, 100M user profile problem, and problem-solving method</td></tr><tr><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=9618" target="_blank" rel="noopener noreferrer">02:40:18</a></td><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=10062" target="_blank" rel="noopener noreferrer">02:47:42</a></td><td><code>t=9618 - t=10062</code></td><td>Python classes refresher (<code>User</code>, <code>__init__</code>, methods, <code>__repr__</code>, <code>__str__</code>)</td></tr><tr><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=10062" target="_blank" rel="noopener noreferrer">02:47:42</a></td><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=10689" target="_blank" rel="noopener noreferrer">02:58:09</a></td><td><code>t=10062 - t=10689</code></td><td>Sample inputs, edge cases, and brute-force sorted list <code>UserDatabase</code></td></tr><tr><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=10689" target="_blank" rel="noopener noreferrer">02:58:09</a></td><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=11067" target="_blank" rel="noopener noreferrer">03:04:27</a></td><td><code>t=10689 - t=11067</code></td><td>Brute-force <code>O(N)</code> complexity analysis and 100M-row loop benchmark (~10s)</td></tr><tr><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=11067" target="_blank" rel="noopener noreferrer">03:04:27</a></td><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=11640" target="_blank" rel="noopener noreferrer">03:14:00</a></td><td><code>t=11067 - t=11640</code></td><td>Binary tree &amp; BST theory, <code>height &lt;= log2(N) + 1</code> derivation, real-world uses</td></tr><tr><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=11640" target="_blank" rel="noopener noreferrer">03:14:00</a></td><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=12436" target="_blank" rel="noopener noreferrer">03:27:16</a></td><td><code>t=11640 - t=12436</code></td><td><code>TreeNode</code>, <code>parse_tuple</code>, <code>tree_to_tuple</code>, and <code>display_keys</code></td></tr><tr><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=12436" target="_blank" rel="noopener noreferrer">03:27:16</a></td><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=12972" target="_blank" rel="noopener noreferrer">03:36:12</a></td><td><code>t=12436 - t=12972</code></td><td>Traversals (in-order, pre-order, post-order), <code>tree_height</code>, <code>tree_size</code>, encapsulation</td></tr><tr><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=12972" target="_blank" rel="noopener noreferrer">03:36:12</a></td><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=14251" target="_blank" rel="noopener noreferrer">03:57:31</a></td><td><code>t=12972 - t=14251</code></td><td>BSTs: <code>is_bst</code>, <code>BSTNode</code>, <code>insert</code>, <code>find</code>, <code>update</code>, <code>list_all</code>, and skewed trees</td></tr><tr><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=14251" target="_blank" rel="noopener noreferrer">03:57:31</a></td><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=15175" target="_blank" rel="noopener noreferrer">04:12:55</a></td><td><code>t=14251 - t=15175</code></td><td>Balancing: <code>is_balanced</code>, <code>make_balanced_bst</code>, <code>balance_bst</code>, <code>O(log N)</code> vs <code>O(N)</code></td></tr><tr><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=15175" target="_blank" rel="noopener noreferrer">04:12:55</a></td><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=15757" target="_blank" rel="noopener noreferrer">04:22:37</a></td><td><code>t=15175 - t=15757</code></td><td>Python-friendly <code>TreeMap</code> (<code>__setitem__</code>, <code>__getitem__</code>, <code>__iter__</code>, <code>__len__</code>)</td></tr><tr><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=15757" target="_blank" rel="noopener noreferrer">04:22:37</a></td><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=16233" target="_blank" rel="noopener noreferrer">04:30:33</a></td><td><code>t=15757 - t=16233</code></td><td>Self-balancing trees (AVL rotations, Red-Black, B-Trees) and Lesson 2 summary</td></tr><tr><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=16233" target="_blank" rel="noopener noreferrer">04:30:33</a></td><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=16734" target="_blank" rel="noopener noreferrer">04:38:54</a></td><td><code>t=16233 - t=16734</code></td><td>Assignment 2 intro and Python <code>dict</code> operations refresher</td></tr><tr><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=16734" target="_blank" rel="noopener noreferrer">04:38:54</a></td><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=17685" target="_blank" rel="noopener noreferrer">04:54:45</a></td><td><code>t=16734 - t=17685</code></td><td>Fixed-size list (<code>4096</code>), <code>get_index</code> hashing with <code>ord()</code>, pure functions, list comprehension</td></tr><tr><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=17685" target="_blank" rel="noopener noreferrer">04:54:45</a></td><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18188" target="_blank" rel="noopener noreferrer">05:03:08</a></td><td><code>t=17685 - t=18188</code></td><td><code>BasicHashTable</code> (<code>insert</code>, <code>find</code>, <code>update</code>, <code>list_all</code>) and unit assertions</td></tr><tr><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18188" target="_blank" rel="noopener noreferrer">05:03:08</a></td><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18683" target="_blank" rel="noopener noreferrer">05:11:23</a></td><td><code>t=18188 - t=18683</code></td><td>Collisions (<code>listen</code> vs <code>silent</code>), <code>get_valid_index</code>, and <code>ProbingHashTable</code></td></tr><tr><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18683" target="_blank" rel="noopener noreferrer">05:11:23</a></td><td><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=19007" target="_blank" rel="noopener noreferrer">05:16:47</a></td><td><code>t=18683 - t=19007</code></td><td>Pythonic dunder methods, tombstones, dynamic resizing, separate chaining, complexity</td></tr></tbody></table></div>
+<hr style='border:0;border-top:1px solid var(--border-subtle);margin:14px 0'></div></details></section><section class="study-section deferred" id="sec-bst" tabindex="-1"><div class="section-banner"><h2>Binary Trees &amp; Binary Search Trees (BSTs)</h2><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=9209" target="_blank" rel="noopener noreferrer">Jump 02:33:29</a></div><details class="card type-concept" open><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>1. What It Is &amp; When to Use It</span></span><span><span class="badge badge-concept">Concept</span></span></summary><div class="card-body"><ul>
+<li><strong>What it is:</strong> A hierarchical node structure where each node has at most two children (<code>left</code>, <code>right</code>); in a BST, all left-subtree keys are <code>&lt; node.key</code> and all right-subtree keys are <code>&gt; node.key</code>.</li>
+<li><strong>When to use it:</strong> Use a balanced BST (<code>TreeMap</code>, C++/Java <code>map</code>) when you need both fast <code>O(log N)</code> lookup/insert/update AND <strong>sorted-order iteration</strong> or range queries.</li>
+</ul><div class="diagram-grid">
+      <figure class="diagram-card"><figcaption>Binary Tree (TreeNode links: left / right)</figcaption><svg viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Binary Tree (TreeNode links: left / right)"><defs><marker id="s1-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-stroke)"/></marker><marker id="s1-arr-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-accent)"/></marker><marker id="s1-arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-ok)"/></marker><marker id="s1-arr-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-warn)"/></marker></defs>
+        <line x1="190" y1="36" x2="110" y2="86" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#s1-arr)"/>
+        <line x1="190" y1="36" x2="270" y2="86" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#s1-arr)"/>
+        <line x1="110" y1="108" x2="65" y2="148" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#s1-arr)"/>
+        <line x1="270" y1="108" x2="225" y2="148" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#s1-arr)"/>
+        <line x1="270" y1="108" x2="315" y2="148" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#s1-arr)"/>
+        <circle cx="190" cy="28" r="18" fill="var(--svg-node)" stroke="var(--svg-accent)" stroke-width="2"/>
+        <text x="190" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="var(--svg-text)">2</text>
+        <text x="228" y="32" font-size="10" fill="var(--svg-muted)">root</text>
+        <circle cx="110" cy="96" r="17" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+        <text x="110" y="101" text-anchor="middle" font-size="13" font-weight="600" fill="var(--svg-text)">3</text>
+        <circle cx="270" cy="96" r="17" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+        <text x="270" y="101" text-anchor="middle" font-size="13" font-weight="600" fill="var(--svg-text)">5</text>
+        <circle cx="58" cy="158" r="15" fill="var(--svg-node-alt)" stroke="var(--svg-ok)" stroke-width="1.6"/>
+        <text x="58" y="163" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-text)">1</text>
+        <circle cx="218" cy="158" r="15" fill="var(--svg-node-alt)" stroke="var(--svg-ok)" stroke-width="1.6"/>
+        <text x="218" y="163" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-text)">3</text>
+        <circle cx="322" cy="158" r="15" fill="var(--svg-node-alt)" stroke="var(--svg-ok)" stroke-width="1.6"/>
+        <text x="322" y="163" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-text)">7</text>
+        <text x="190" y="180" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">green = leaves, max 2 children per node</text>
+      </svg></figure>
+      <figure class="diagram-card"><figcaption>In-order Traversal (Left -> Node -> Right)</figcaption><svg viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="In-order Traversal (Left -> Node -> Right)"><defs><marker id="s2-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-stroke)"/></marker><marker id="s2-arr-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-accent)"/></marker><marker id="s2-arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-ok)"/></marker><marker id="s2-arr-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-warn)"/></marker></defs>
+        <path d="M58,136 C70,95 95,88 108,82" fill="none" stroke="var(--svg-accent)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#s2-arr-ac)"/>
+        <path d="M126,84 C150,55 170,40 180,32" fill="none" stroke="var(--svg-accent)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#s2-arr-ac)"/>
+        <path d="M206,36 C216,75 216,120 218,140" fill="none" stroke="var(--svg-accent)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#s2-arr-ac)"/>
+        <path d="M232,146 C248,125 256,115 264,106" fill="none" stroke="var(--svg-accent)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#s2-arr-ac)"/>
+        <path d="M286,104 C302,122 310,132 316,142" fill="none" stroke="var(--svg-accent)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#s2-arr-ac)"/>
+        <circle cx="190" cy="28" r="16" fill="var(--svg-node)" stroke="var(--svg-accent)" stroke-width="1.8"/>
+        <text x="190" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">2</text>
+        <text x="190" y="9" text-anchor="middle" font-size="9.5" fill="var(--svg-accent)">#3</text>
+        <circle cx="110" cy="94" r="15" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+        <text x="110" y="99" text-anchor="middle" font-size="12" fill="var(--svg-text)">3</text>
+        <text x="89" y="98" font-size="9.5" fill="var(--svg-accent)">#2</text>
+        <circle cx="270" cy="94" r="15" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+        <text x="270" y="99" text-anchor="middle" font-size="12" fill="var(--svg-text)">5</text>
+        <text x="292" y="98" font-size="9.5" fill="var(--svg-accent)">#5</text>
+        <circle cx="58" cy="148" r="14" fill="var(--svg-node-alt)" stroke="var(--svg-ok)" stroke-width="1.5"/>
+        <text x="58" y="153" text-anchor="middle" font-size="12" fill="var(--svg-text)">1</text>
+        <text x="35" y="152" font-size="9.5" fill="var(--svg-accent)">#1</text>
+        <circle cx="218" cy="148" r="14" fill="var(--svg-node-alt)" stroke="var(--svg-ok)" stroke-width="1.5"/>
+        <text x="218" y="153" text-anchor="middle" font-size="12" fill="var(--svg-text)">3</text>
+        <text x="195" y="152" font-size="9.5" fill="var(--svg-accent)">#4</text>
+        <circle cx="322" cy="148" r="14" fill="var(--svg-node-alt)" stroke="var(--svg-ok)" stroke-width="1.5"/>
+        <text x="322" y="153" text-anchor="middle" font-size="12" fill="var(--svg-text)">7</text>
+        <text x="344" y="152" font-size="9.5" fill="var(--svg-accent)">#6</text>
+        <text x="190" y="179" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Visit order: [1, 3, 2, 3, 5, 7]</text>
+      </svg></figure>
+    </div><div class="diagram-grid">
+      <figure class="diagram-card"><figcaption>BST Invariant: left < node < right</figcaption><svg viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BST Invariant: left < node < right"><defs><marker id="s3-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-stroke)"/></marker><marker id="s3-arr-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-accent)"/></marker><marker id="s3-arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-ok)"/></marker><marker id="s3-arr-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-warn)"/></marker></defs>
+        <line x1="190" y1="38" x2="108" y2="80" stroke="var(--svg-stroke)" stroke-width="1.7" marker-end="url(#s3-arr)"/>
+        <line x1="190" y1="38" x2="272" y2="80" stroke="var(--svg-stroke)" stroke-width="1.7" marker-end="url(#s3-arr)"/>
+        <line x1="108" y1="104" x2="56" y2="144" stroke="var(--svg-stroke)" stroke-width="1.7" marker-end="url(#s3-arr)"/>
+        <line x1="108" y1="104" x2="156" y2="144" stroke="var(--svg-stroke)" stroke-width="1.7" marker-end="url(#s3-arr)"/>
+        <line x1="272" y1="104" x2="224" y2="144" stroke="var(--svg-stroke)" stroke-width="1.7" marker-end="url(#s3-arr)"/>
+        <line x1="272" y1="104" x2="324" y2="144" stroke="var(--svg-stroke)" stroke-width="1.7" marker-end="url(#s3-arr)"/>
+        <rect x="150" y="16" width="80" height="26" rx="6" fill="var(--svg-node)" stroke="var(--svg-accent)" stroke-width="2"/>
+        <text x="190" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">jadhesh</text>
+        <rect x="74" y="80" width="68" height="24" rx="6" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+        <text x="108" y="96" text-anchor="middle" font-size="11" fill="var(--svg-text)">biraj</text>
+        <rect x="236" y="80" width="72" height="24" rx="6" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+        <text x="272" y="96" text-anchor="middle" font-size="11" fill="var(--svg-text)">sonaksh</text>
+        <rect x="22" y="144" width="68" height="23" rx="6" fill="var(--svg-node-alt)" stroke="var(--svg-ok)" stroke-width="1.4"/>
+        <text x="56" y="159" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">aakash</text>
+        <rect x="122" y="144" width="70" height="23" rx="6" fill="var(--svg-node-alt)" stroke="var(--svg-ok)" stroke-width="1.4"/>
+        <text x="157" y="159" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">hemanth</text>
+        <rect x="196" y="144" width="66" height="23" rx="6" fill="var(--svg-node-alt)" stroke="var(--svg-ok)" stroke-width="1.4"/>
+        <text x="229" y="159" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">siddhant</text>
+        <rect x="292" y="144" width="64" height="23" rx="6" fill="var(--svg-node-alt)" stroke="var(--svg-ok)" stroke-width="1.4"/>
+        <text x="324" y="159" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">vishal</text>
+      </svg></figure>
+      <figure class="diagram-card"><figcaption>Operation: insert("tanya") walks right -> right -> left</figcaption><svg viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Operation: insert("tanya") walks right -> right -> left"><defs><marker id="s4-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-stroke)"/></marker><marker id="s4-arr-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-accent)"/></marker><marker id="s4-arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-ok)"/></marker><marker id="s4-arr-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-warn)"/></marker></defs>
+        <line x1="190" y1="38" x2="270" y2="76" stroke="var(--svg-accent)" stroke-width="2.2" marker-end="url(#s4-arr-ac)"/>
+        <line x1="270" y1="100" x2="318" y2="128" stroke="var(--svg-accent)" stroke-width="2.2" marker-end="url(#s4-arr-ac)"/>
+        <line x1="318" y1="152" x2="274" y2="165" stroke="var(--svg-ok)" stroke-width="2.2" stroke-dasharray="4 2" marker-end="url(#s4-arr-ok)"/>
+        <rect x="150" y="14" width="80" height="25" rx="6" fill="var(--svg-node)" stroke="var(--svg-accent)" stroke-width="1.8"/>
+        <text x="190" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">jadhesh</text>
+        <text x="242" y="49" font-size="9.5" fill="var(--svg-accent)">t &gt; j</text>
+        <rect x="234" y="76" width="72" height="24" rx="6" fill="var(--svg-node)" stroke="var(--svg-accent)" stroke-width="1.8"/>
+        <text x="270" y="92" text-anchor="middle" font-size="11" fill="var(--svg-text)">sonaksh</text>
+        <text x="305" y="110" font-size="9.5" fill="var(--svg-accent)">t &gt; s</text>
+        <rect x="288" y="128" width="60" height="24" rx="6" fill="var(--svg-node)" stroke="var(--svg-accent)" stroke-width="1.8"/>
+        <text x="318" y="144" text-anchor="middle" font-size="11" fill="var(--svg-text)">vishal</text>
+        <text x="295" y="168" font-size="9.5" fill="var(--svg-ok)">t &lt; v</text>
+        <rect x="210" y="153" width="62" height="24" rx="6" fill="var(--svg-node-alt)" stroke="var(--svg-ok)" stroke-width="2.2"/>
+        <text x="241" y="169" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-ok)">tanya</text>
+        <text x="95" y="106" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">new leaf attached</text>
+        <text x="95" y="120" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">in O(height) = O(log n)</text>
+      </svg></figure>
+    </div></div></details>
+<details class="card type-concept" open><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>2. Operations Complexity Table</span></span><span><span class="badge badge-concept">Concept</span></span></summary><div class="card-body"><div tabindex="0" role="region" aria-label="Study table" class="table-wrapper"><table><thead><tr><th>Operation</th><th>Brute Force (Sorted List)</th><th>Unbalanced (Skewed) BST</th><th>Balanced BST (rebuild on insert)</th><th>Self-Balancing BST (AVL)</th></tr></thead><tbody><tr><td><strong>Search (<code>find</code>)</strong></td><td><code>O(N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=10741" target="_blank" rel="noopener noreferrer">02:59:01</a>)</td><td><code>O(N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=13880" target="_blank" rel="noopener noreferrer">03:51:20</a>)</td><td><code>O(log N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=14977" target="_blank" rel="noopener noreferrer">04:09:37</a>)</td><td><code>O(log N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=15948" target="_blank" rel="noopener noreferrer">04:25:48</a>)</td></tr><tr><td><strong>Insert</strong></td><td><code>O(N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=10741" target="_blank" rel="noopener noreferrer">02:59:01</a>)</td><td><code>O(N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=13880" target="_blank" rel="noopener noreferrer">03:51:20</a>)</td><td><code>O(N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=14977" target="_blank" rel="noopener noreferrer">04:09:37</a>, rebuilds tree)</td><td><code>O(log N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=15948" target="_blank" rel="noopener noreferrer">04:25:48</a>, rotations)</td></tr><tr><td><strong>Update</strong></td><td><code>O(N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=10741" target="_blank" rel="noopener noreferrer">02:59:01</a>)</td><td><code>O(N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=14120" target="_blank" rel="noopener noreferrer">03:55:20</a>)</td><td><code>O(log N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=14977" target="_blank" rel="noopener noreferrer">04:09:37</a>)</td><td><code>O(log N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=15948" target="_blank" rel="noopener noreferrer">04:25:48</a>)</td></tr><tr><td><strong>Delete</strong></td><td><code>O(N)</code> <em>(inferred)</em></td><td><code>O(N)</code> <em>(inferred)</em></td><td><code>O(N)</code> <em>(exercise at <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=16137" target="_blank" rel="noopener noreferrer">04:28:57</a>)</em></td><td><code>O(log N)</code> <em>(mentioned at <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=15773" target="_blank" rel="noopener noreferrer">04:22:53</a>)</em></td></tr><tr><td><strong>Traverse (<code>list_all</code>)</strong></td><td><code>O(1)</code> to return list; <code>O(N)</code> to iterate (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=10758" target="_blank" rel="noopener noreferrer">02:59:18</a>)</td><td><code>O(N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=14233" target="_blank" rel="noopener noreferrer">03:57:13</a>, <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=14977" target="_blank" rel="noopener noreferrer">04:09:37</a>)</td><td><code>O(N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=14977" target="_blank" rel="noopener noreferrer">04:09:37</a>)</td><td><code>O(N)</code> <em>(same traversal)</em></td></tr><tr><td><strong>Space (Auxiliary / Total)</strong></td><td><code>O(1)</code> per op (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=10775" target="_blank" rel="noopener noreferrer">02:59:35</a>) / <code>O(N)</code> total</td><td><code>O(N)</code> recursion stack worst case / <code>O(N)</code> total</td><td><code>O(log N)</code> stack (<code>O(N)</code> for <code>list_all</code> rebuild) / <code>O(N)</code> total</td><td><code>O(log N)</code> stack / <code>O(N)</code> total</td></tr></tbody></table></div>
+<p><em>(Note: Space complexities beyond the video&#x27;s <code>O(1)</code> op-space note at <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=10775" target="_blank" rel="noopener noreferrer">02:59:35</a> and <code>list_all</code> exercise at <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=14233" target="_blank" rel="noopener noreferrer">03:57:13</a> are marked from standard analysis.)</em></p></div></details>
+<details class="card type-code"><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>3. Full Python Code &amp; Line-by-Line Explanation</span></span><span><span class="badge badge-code">Code</span> <span class="badge badge-ai">Verify (reconstructed)</span></span></summary><div class="card-body"><h4>Chunk 1: <code>TreeNode</code> &amp; <code>parse_tuple</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=11691" target="_blank" rel="noopener noreferrer">03:14:51</a> - <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=12119" target="_blank" rel="noopener noreferrer">03:21:59</a>, <code>t=11691 - t=12119</code>) <code>[reconstructed from narration - verify]</code></h4>
+<div class="code-wrap"><div class="code-head"><span>Python</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-python">class TreeNode:
+    def __init__(self, key):
+        self.key = key
+        self.left = None
+        self.right = None
+
+def parse_tuple(data):
+    if isinstance(data, tuple) and len(data) == 3:
+        node = TreeNode(data[1])
+        node.left = parse_tuple(data[0])
+        node.right = parse_tuple(data[2])
+    elif data is None:
+        node = None
+    else:
+        node = TreeNode(data)
+    return node</code></pre></div>
+<ul>
+<li><code>TreeNode.__init__</code>: Stores <code>key</code> and initializes empty <code>left</code> and <code>right</code> child pointers (<code>None</code>).</li>
+<li><code>if isinstance(data, tuple) and len(data) == 3</code>: Checks if <code>data</code> represents <code>(left_subtree, key, right_subtree)</code>.</li>
+<li><code>node = TreeNode(data[1])</code>: Creates the current node from the middle element.</li>
+<li><code>node.left = parse_tuple(data[0])</code> / <code>node.right = parse_tuple(data[2])</code>: Recursively builds left and right subtrees.</li>
+<li><code>elif data is None</code>: Base case for a missing child (<code>None</code>).</li>
+<li><code>else: node = TreeNode(data)</code>: Base case for a leaf value (single number or string).</li>
+</ul>
+<h4>Chunk 2: Traversals, Height, and Size (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=12670" target="_blank" rel="noopener noreferrer">03:31:10</a> - <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=12835" target="_blank" rel="noopener noreferrer">03:33:55</a>, <code>t=12670 - t=12835</code>) <code>[reconstructed from narration - verify]</code></h4>
+<div class="code-wrap"><div class="code-head"><span>Python</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-python">def traverse_in_order(node):
+    if node is None:
+        return []
+    return traverse_in_order(node.left) + [node.key] + traverse_in_order(node.right)
+
+def tree_height(node):
+    if node is None:
+        return 0
+    return 1 + max(tree_height(node.left), tree_height(node.right))
+
+def tree_size(node):
+    if node is None:
+        return 0
+    return 1 + tree_size(node.left) + tree_size(node.right)</code></pre></div>
+<ul>
+<li><code>traverse_in_order</code>: Returns <code>[]</code> at <code>None</code>; otherwise concatenates left subtree keys, <code>[node.key]</code>, and right subtree keys.</li>
+<li><code>tree_height</code>: Counts nodes on the longest root-to-leaf path (<code>0</code> for empty, <code>1 + max(left, right)</code>).</li>
+<li><code>tree_size</code>: Counts total nodes (<code>0</code> for empty, <code>1 + left_size + right_size</code>).</li>
+</ul>
+<h4>Chunk 3: <code>is_bst</code> &amp; <code>remove_none</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=13074" target="_blank" rel="noopener noreferrer">03:37:54</a> - <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=13214" target="_blank" rel="noopener noreferrer">03:40:14</a>, <code>t=13074 - t=13214</code>) <code>[reconstructed from narration - verify]</code></h4>
+<div class="code-wrap"><div class="code-head"><span>Python</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-python">def remove_none(nums):
+    return [x for x in nums if x is not None]
+
+def is_bst(node):
+    if node is None:
+        return True, None, None
+    is_bst_l, min_l, max_l = is_bst(node.left)
+    is_bst_r, min_r, max_r = is_bst(node.right)
+    is_bst_node = (
+        is_bst_l and is_bst_r and
+        (max_l is None or node.key &gt; max_l) and
+        (min_r is None or node.key &lt; min_r)
+    )
+    min_key = min(remove_none([min_l, node.key, min_r]))
+    max_key = max(remove_none([max_l, node.key, max_r]))
+    return is_bst_node, min_key, max_key</code></pre></div>
+<ul>
+<li><code>remove_none</code>: Strips <code>None</code> before calling <code>min()</code> or <code>max()</code>, avoiding <code>TypeError</code>.</li>
+<li><code>is_bst(node)</code> base case: An empty tree is trivially a valid BST with <code>(True, None, None)</code>.</li>
+<li><code>is_bst_node</code>: Verifies both subtrees are BSTs, <code>node.key</code> exceeds the <strong>largest</strong> key on the left, and <code>node.key</code> is less than the <strong>smallest</strong> key on the right.</li>
+<li><code>min_key</code>, <code>max_key</code>: Tracks global min and max across the subtree for parent checks.</li>
+</ul>
+<h4>Chunk 4: <code>BSTNode</code>, <code>insert</code>, <code>find</code>, <code>update</code>, <code>list_all</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=13324" target="_blank" rel="noopener noreferrer">03:42:04</a> - <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=14233" target="_blank" rel="noopener noreferrer">03:57:13</a>, <code>t=13324 - t=14233</code>) <code>[reconstructed from narration - verify]</code></h4>
+<div class="code-wrap"><div class="code-head"><span>Python</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-python">class BSTNode:
+    def __init__(self, key, value=None):
+        self.key = key
+        self.value = value
+        self.left = None
+        self.right = None
+        self.parent = None
+
+def insert(node, key, value):
+    if node is None:
+        node = BSTNode(key, value)
+    elif key &lt; node.key:
+        node.left = insert(node.left, key, value)
+        node.left.parent = node
+    elif key &gt; node.key:
+        node.right = insert(node.right, key, value)
+        node.right.parent = node
+    return node
+
+def find(node, key):
+    if node is None:
+        return None
+    if key == node.key:
+        return node
+    if key &lt; node.key:
+        return find(node.left, key)
+    if key &gt; node.key:
+        return find(node.right, key)
+
+def update(node, key, value):
+    target = find(node, key)
+    if target is not None:
+        target.value = value
+
+def list_all(node):
+    if node is None:
+        return []
+    return list_all(node.left) + [(node.key, node.value)] + list_all(node.right)</code></pre></div>
+<ul>
+<li><code>BSTNode</code>: Adds <code>value</code> (payload) and <code>parent</code> (upward pointer) to <code>key</code>, <code>left</code>, <code>right</code>.</li>
+<li><code>insert</code>: Recurses left or right until hitting <code>None</code>, creates <code>BSTNode</code>, updates <code>parent</code>, and returns the root pointer.</li>
+<li><code>find</code>: Compares <code>key</code> against <code>node.key</code> and follows one branch down (<code>None</code> if missing).</li>
+<li><code>update</code>: Reuses <code>find</code> (DRY principle, <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=14085" target="_blank" rel="noopener noreferrer">03:54:45</a>) and overwrites <code>target.value</code>.</li>
+<li><code>list_all</code>: In-order traversal returning <code>(key, value)</code> pairs sorted by <code>key</code>.</li>
+</ul>
+<h4>Chunk 5: <code>is_balanced</code>, <code>make_balanced_bst</code>, <code>balance_bst</code>, and <code>TreeMap</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=14346" target="_blank" rel="noopener noreferrer">03:59:06</a> - <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=15403" target="_blank" rel="noopener noreferrer">04:16:43</a>, <code>t=14346 - t=15403</code>) <code>[reconstructed from narration - verify]</code></h4>
+<div class="code-wrap"><div class="code-head"><span>Python</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-python">def is_balanced(node):
+    if node is None:
+        return True, 0
+    balanced_l, height_l = is_balanced(node.left)
+    balanced_r, height_r = is_balanced(node.right)
+    balanced = balanced_l and balanced_r and abs(height_l - height_r) &lt;= 1
+    height = 1 + max(height_l, height_r)
+    return balanced, height
+
+def make_balanced_bst(data, lo=0, hi=None, parent=None):
+    if hi is None:
+        hi = len(data) - 1
+    if lo &gt; hi:
+        return None
+    mid = (lo + hi) // 2
+    key, value = data[mid]
+    root = BSTNode(key, value)
+    root.parent = parent
+    root.left = make_balanced_bst(data, lo, mid - 1, root)
+    root.right = make_balanced_bst(data, mid + 1, hi, root)
+    return root
+
+def balance_bst(node):
+    return make_balanced_bst(list_all(node))</code></pre></div>
+<ul>
+<li><code>is_balanced</code>: Checks both subtrees are balanced and <code>|height_l - height_r| &lt;= 1</code>.</li>
+<li><code>make_balanced_bst</code>: Picks <code>mid</code> as root, builds left subtree from <code>[lo, mid-1]</code> and right from <code>[mid+1, hi]</code>. Note: transcript at <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=14731" target="_blank" rel="noopener noreferrer">04:05:31</a> misspoke <code>&quot;low becomes less than high&quot;</code>; correct base case is <code>lo &gt; hi</code>.</li>
+<li><code>balance_bst</code>: Extracts sorted list via <code>list_all</code> and rebuilds balanced tree via <code>make_balanced_bst</code>.</li>
+</ul>
+<div class="code-wrap"><div class="code-head"><span>Python</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-python">class TreeMap:
+    def __init__(self):
+        self.root = None
+
+    def __setitem__(self, key, value):
+        node = find(self.root, key)
+        if not node:
+            self.root = insert(self.root, key, value)
+            self.root = balance_bst(self.root)
+        else:
+            update(self.root, key, value)
+
+    def __getitem__(self, key):
+        node = find(self.root, key)
+        return node.value if node else None
+
+    def __iter__(self):
+        return (x for x in list_all(self.root))
+
+    def __len__(self):
+        return tree_size(self.root)</code></pre></div>
+<ul>
+<li><code>__setitem__</code>: Enables <code>treemap[key] = val</code>; updates if found, otherwise inserts and rebalances.</li>
+<li><code>__getitem__</code>: Enables <code>treemap[key]</code>; returns <code>node.value</code> or <code>None</code>.</li>
+<li><code>__iter__</code>: Returns a generator over <code>list_all(self.root)</code> so <code>for k, v in treemap:</code> and <code>list(treemap)</code> work.</li>
+<li><code>__len__</code>: Enables <code>len(treemap)</code> using <code>tree_size</code>.</li>
+</ul></div></details>
+<details class="card type-concept" open><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>4. Step-by-Step Trace Table</span></span><span><span class="badge badge-concept">Concept</span></span></summary><div class="card-body"><p>Tree from video (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=13558" target="_blank" rel="noopener noreferrer">03:45:58</a>, <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=13914" target="_blank" rel="noopener noreferrer">03:51:54</a>): Root = <code>&quot;jadhesh&quot;</code>, left = <code>&quot;biraj&quot;</code> (<code>&quot;aakash&quot;</code>, <code>&quot;hemanth&quot;</code>), right = <code>&quot;sonaksh&quot;</code> (<code>&quot;siddhant&quot;</code>, <code>&quot;vishal&quot;</code>).</p>
+<div tabindex="0" role="region" aria-label="Study table" class="table-wrapper"><table><thead><tr><th>Step</th><th>Operation</th><th>Current <code>node.key</code></th><th>Comparison</th><th>Next Pointer / Action</th><th>Result</th></tr></thead><tbody><tr><td>1</td><td><code>find(tree, &quot;hemanth&quot;)</code></td><td><code>&quot;jadhesh&quot;</code></td><td><code>&quot;hemanth&quot; &lt; &quot;jadhesh&quot;</code></td><td>Move to <code>node.left</code> (<code>&quot;biraj&quot;</code>)</td><td>Continue</td></tr><tr><td>2</td><td><code>find(node, &quot;hemanth&quot;)</code></td><td><code>&quot;biraj&quot;</code></td><td><code>&quot;hemanth&quot; &gt; &quot;biraj&quot;</code></td><td>Move to <code>node.right</code> (<code>&quot;hemanth&quot;</code>)</td><td>Continue</td></tr><tr><td>3</td><td><code>find(node, &quot;hemanth&quot;)</code></td><td><code>&quot;hemanth&quot;</code></td><td><code>&quot;hemanth&quot; == &quot;hemanth&quot;</code></td><td>Return <code>node</code></td><td>Found <code>&quot;hemanth&quot;</code> in 2 steps</td></tr><tr><td>1</td><td><code>insert(tree, &quot;tanya&quot;, val)</code></td><td><code>&quot;jadhesh&quot;</code></td><td><code>&quot;tanya&quot; &gt; &quot;jadhesh&quot;</code></td><td>Recurse <code>node.right</code> (<code>&quot;sonaksh&quot;</code>)</td><td>Continue</td></tr><tr><td>2</td><td><code>insert(node, &quot;tanya&quot;, val)</code></td><td><code>&quot;sonaksh&quot;</code></td><td><code>&quot;tanya&quot; &gt; &quot;sonaksh&quot;</code></td><td>Recurse <code>node.right</code> (<code>&quot;vishal&quot;</code>)</td><td>Continue</td></tr><tr><td>3</td><td><code>insert(node, &quot;tanya&quot;, val)</code></td><td><code>&quot;vishal&quot;</code></td><td><code>&quot;tanya&quot; &lt; &quot;vishal&quot;</code></td><td>Recurse <code>node.left</code> (<code>None</code>)</td><td>Continue</td></tr><tr><td>4</td><td><code>insert(None, &quot;tanya&quot;, val)</code></td><td><code>None</code></td><td>Base case <code>node is None</code></td><td>Create <code>BSTNode(&quot;tanya&quot;, val)</code></td><td>Attached as <code>vishal.left</code>; <code>parent = vishal</code></td></tr></tbody></table></div></div></details>
+<details class="card type-warning" open><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>5. Common Bugs (BSTs)</span></span><span><span class="badge badge-warning">Bugs / Check</span></span></summary><div class="card-body"><ul>
+<li><strong>Checking only immediate children in <code>is_bst</code>:</strong> Checking <code>node.left.key &lt; node.key &lt; node.right.key</code> fails if a deep descendant in the left subtree is larger than the root. Must compare against <code>max_l</code> and <code>min_r</code>.</li>
+<li><strong>Inserting sorted keys sequentially:</strong> Inserting <code>&quot;aakash&quot;</code>, <code>&quot;biraj&quot;</code>, <code>&quot;hemanth&quot;</code>, ... in order builds a right-skewed chain of height <code>N</code>, degrading operations to <code>O(N)</code>.</li>
+<li><strong>Forgetting to assign returned root or <code>parent</code>:</strong> Calling <code>insert(root, k, v)</code> without <code>root = insert(root, k, v)</code> loses the initial root when <code>root</code> was <code>None</code>.</li>
+<li><strong><code>min</code>/<code>max</code> with <code>None</code>:</strong> Calling <code>min([None, key, None])</code> crashes in Python; always filter via <code>remove_none</code>.</li>
+<li><strong>Base case flip in <code>make_balanced_bst</code>:</strong> Stopping on <code>lo &lt; hi</code> instead of <code>lo &gt; hi</code> drops leaf nodes when <code>lo == hi</code>.</li>
+</ul></div></details>
+<details class="card type-tip"><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>6. Rebuild It From Memory (BST)</span></span><span><span class="badge badge-tip">Practice / Recall</span></span></summary><div class="card-body"><div class="code-wrap"><div class="code-head"><span>Python</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-python">def is_bst(node):
+    if node is None:
+        return ____
+    is_bst_l, min_l, max_l = is_bst(node.left)
+    is_bst_r, min_r, max_r = is_bst(node.right)
+    is_bst_node = (
+        is_bst_l and is_bst_r and
+        (max_l is None or ____) and
+        (min_r is None or ____)
+    )
+    min_key = min(remove_none([min_l, node.key, min_r]))
+    max_key = max(remove_none([max_l, node.key, max_r]))
+    return is_bst_node, min_key, max_key
+
+def make_balanced_bst(data, lo=0, hi=None, parent=None):
+    if hi is None:
+        hi = len(data) - 1
+    if ____:
+        return None
+    mid = ____
+    key, value = data[mid]
+    root = BSTNode(key, value)
+    root.parent = parent
+    root.left = make_balanced_bst(data, ____, ____, root)
+    root.right = make_balanced_bst(data, ____, ____, root)
+    return root</code></pre></div>
+<div class="reveal-box"><button type="button" class="reveal-btn" aria-expanded="false" aria-controls="ans-1" data-show-label="Show Answers (BST Rebuild)" data-hide-label="Hide answers">Show Answers (BST Rebuild)</button><div class="reveal-panel" id="ans-1" hidden><ol>
+<li><code>True, None, None</code></li>
+<li><code>node.key &gt; max_l</code></li>
+<li><code>node.key &lt; min_r</code></li>
+<li><code>lo &gt; hi</code></li>
+<li><code>(lo + hi) // 2</code></li>
+<li><code>lo, mid - 1</code></li>
+<li><code>mid + 1, hi</code></li>
+</ol></div></div></div></details>
+<details class="card type-tip" open><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>7. Practice Links &amp; C++ Pointer View</span></span><span><span class="badge badge-tip">Practice / Recall</span> <span class="badge badge-ai">Added by AI</span></span></summary><div class="card-body"><div class="ai-box"><span class="ai-box-label">Added by AI, not from the video</span><p style="margin:2px 0 8px"><strong>Tree Practice Links (LeetCode)</strong></p><div class="lc-grid"><a class="lc-card" href="https://leetcode.com/problems/maximum-depth-of-binary-tree/" target="_blank" rel="noopener noreferrer"><div class="lc-id">LC 104</div><div class="lc-title">Maximum Depth of Binary Tree</div><div class="lc-pattern">Post-order DFS</div><div class="lc-hint">Return 0 for None, else 1 + max(left_depth, right_depth).</div></a><a class="lc-card" href="https://leetcode.com/problems/invert-binary-tree/" target="_blank" rel="noopener noreferrer"><div class="lc-id">LC 226</div><div class="lc-title">Invert Binary Tree</div><div class="lc-pattern">Recursive DFS swap</div><div class="lc-hint">Swap node.left and node.right, then recurse on both children.</div></a><a class="lc-card" href="https://leetcode.com/problems/same-tree/" target="_blank" rel="noopener noreferrer"><div class="lc-id">LC 100</div><div class="lc-title">Same Tree</div><div class="lc-pattern">Parallel DFS</div><div class="lc-hint">Check both None, then equal vals, then left and right subtrees.</div></a><a class="lc-card" href="https://leetcode.com/problems/binary-tree-inorder-traversal/" target="_blank" rel="noopener noreferrer"><div class="lc-id">LC 94</div><div class="lc-title">Binary Tree Inorder Traversal</div><div class="lc-pattern">In-order DFS / stack</div><div class="lc-hint">Recurse left, record node.val, then recurse right.</div></a></div></div><ul>
+<li><strong>Added by AI, not from the video:</strong> <code>struct BSTNode { string key; User* value; BSTNode *left = nullptr, *right = nullptr, *parent = nullptr; };</code> (and <code>std::map&lt;string, User&gt;</code> in the C++ STL uses a self-balancing Red-Black BST).</li>
+</ul>
+<hr style='border:0;border-top:1px solid var(--border-subtle);margin:14px 0'></div></details></section><section class="study-section deferred" id="sec-hash" tabindex="-1"><div class="section-banner"><h2>Hash Tables &amp; Python Dictionaries</h2><a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=16233" target="_blank" rel="noopener noreferrer">Jump 04:30:33</a></div><details class="card type-concept" open><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>1. What It Is &amp; When to Use It</span></span><span><span class="badge badge-concept">Concept</span></span></summary><div class="card-body"><ul>
+<li><strong>What it is:</strong> An array-backed key-value structure that uses a hash function to map any key directly to a numeric list index, resolving index collisions via probing or chaining.</li>
+<li><strong>When to use it:</strong> Use a hash table (<code>dict</code> in Python) when you want <code>O(1)</code> average-case lookup, insertion, update, and deletion by exact key and do <strong>not</strong> need keys stored in sorted order.</li>
+</ul><div class="diagram-grid">
+      <figure class="diagram-card"><figcaption>BasicHashTable: key -> ord sum % size</figcaption><svg viewBox="0 0 380 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BasicHashTable: key -> ord sum % size"><defs><marker id="s5-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-stroke)"/></marker><marker id="s5-arr-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-accent)"/></marker><marker id="s5-arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-ok)"/></marker><marker id="s5-arr-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-warn)"/></marker></defs>
+        <rect x="18" y="36" width="84" height="32" rx="6" fill="var(--svg-node)" stroke="var(--svg-accent)" stroke-width="1.8"/>
+        <text x="60" y="57" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-text)">"listen"</text>
+        <line x1="102" y1="52" x2="144" y2="52" stroke="var(--svg-accent)" stroke-width="1.8" marker-end="url(#s5-arr-ac)"/>
+        <rect x="148" y="34" width="90" height="36" rx="6" fill="var(--svg-node-tip)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+        <text x="193" y="50" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--svg-text)">get_index()</text>
+        <text x="193" y="63" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">655 % 4096</text>
+        <line x1="238" y1="52" x2="274" y2="52" stroke="var(--svg-accent)" stroke-width="1.8" marker-end="url(#s5-arr-ac)"/>
+        <rect x="278" y="16" width="88" height="28" fill="var(--svg-bg)" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+        <text x="322" y="34" text-anchor="middle" font-size="10" fill="var(--svg-muted)">[654] None</text>
+        <rect x="278" y="44" width="88" height="30" fill="var(--svg-node-alt)" stroke="var(--svg-ok)" stroke-width="1.8"/>
+        <text x="322" y="63" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-text)">[655] listen:1</text>
+        <rect x="278" y="74" width="88" height="28" fill="var(--svg-bg)" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+        <text x="322" y="92" text-anchor="middle" font-size="10" fill="var(--svg-muted)">[656] None</text>
+        <text x="190" y="142" text-anchor="middle" font-size="11" fill="var(--svg-muted)">Direct array jump gives O(1) average lookup</text>
+      </svg></figure>
+      <figure class="diagram-card"><figcaption>Collision + Linear Probing: "silent" hashes to 655</figcaption><svg viewBox="0 0 380 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Collision + Linear Probing: "silent" hashes to 655"><defs><marker id="s6-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-stroke)"/></marker><marker id="s6-arr-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-accent)"/></marker><marker id="s6-arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-ok)"/></marker><marker id="s6-arr-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--svg-warn)"/></marker></defs>
+        <rect x="16" y="42" width="82" height="32" rx="6" fill="var(--svg-node-warn)" stroke="var(--svg-warn)" stroke-width="1.8"/>
+        <text x="57" y="63" text-anchor="middle" font-size="12" font-weight="600" fill="var(--svg-text)">"silent"</text>
+        <line x1="98" y1="58" x2="144" y2="58" stroke="var(--svg-warn)" stroke-width="1.8" marker-end="url(#s6-arr-warn)"/>
+        <text x="121" y="48" text-anchor="middle" font-size="10" fill="var(--svg-warn)">idx 655</text>
+        <rect x="150" y="18" width="110" height="28" fill="var(--svg-bg)" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+        <text x="205" y="36" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">[654] None</text>
+        <rect x="150" y="46" width="110" height="30" fill="var(--svg-node-warn)" stroke="var(--svg-warn)" stroke-width="1.8"/>
+        <text x="205" y="65" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">[655] listen:1</text>
+        <rect x="150" y="76" width="110" height="30" fill="var(--svg-node-alt)" stroke="var(--svg-ok)" stroke-width="2"/>
+        <text x="205" y="95" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-ok)">[656] silent:2</text>
+        <path d="M262,61 C294,61 294,91 264,91" fill="none" stroke="var(--svg-ok)" stroke-width="2" marker-end="url(#s6-arr-ok)"/>
+        <text x="322" y="80" text-anchor="middle" font-size="10" font-weight="600" fill="var(--svg-ok)">probe +1</text>
+        <text x="190" y="142" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Occupied slot -> step idx = (idx + 1) % size</text>
+      </svg></figure>
+    </div></div></details>
+<details class="card type-concept" open><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>2. Operations Complexity Table</span></span><span><span class="badge badge-concept">Concept</span></span></summary><div class="card-body"><div tabindex="0" role="region" aria-label="Study table" class="table-wrapper"><table><thead><tr><th>Operation</th><th>Average Case (Good Hash + Resizing)</th><th>Worst Case (All Keys Collide)</th></tr></thead><tbody><tr><td><strong>Search (<code>find</code>)</strong></td><td><code>O(1)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18900" target="_blank" rel="noopener noreferrer">05:15:00</a>)</td><td><code>O(N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18916" target="_blank" rel="noopener noreferrer">05:15:16</a>)</td></tr><tr><td><strong>Insert</strong></td><td><code>O(1)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18900" target="_blank" rel="noopener noreferrer">05:15:00</a>)</td><td><code>O(N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18916" target="_blank" rel="noopener noreferrer">05:15:16</a>)</td></tr><tr><td><strong>Update</strong></td><td><code>O(1)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18900" target="_blank" rel="noopener noreferrer">05:15:00</a>)</td><td><code>O(N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18916" target="_blank" rel="noopener noreferrer">05:15:16</a>)</td></tr><tr><td><strong>Delete (with Tombstones)</strong></td><td><code>O(1)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18900" target="_blank" rel="noopener noreferrer">05:15:00</a>, optional exercise at <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18817" target="_blank" rel="noopener noreferrer">05:13:37</a>)</td><td><code>O(N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18916" target="_blank" rel="noopener noreferrer">05:15:16</a>)</td></tr><tr><td><strong>List All Keys (<code>list_all</code>)</strong></td><td><code>O(N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18900" target="_blank" rel="noopener noreferrer">05:15:00</a>, iterates <code>data_list</code>)</td><td><code>O(N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18900" target="_blank" rel="noopener noreferrer">05:15:00</a>)</td></tr><tr><td><strong>Space</strong></td><td><code>O(M)</code> where <code>M</code> is table capacity <em>(inferred)</em></td><td><code>O(M)</code> <em>(inferred)</em></td></tr></tbody></table></div></div></details>
+<details class="card type-code"><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>3. Full Python Code &amp; Line-by-Line Explanation</span></span><span><span class="badge badge-code">Code</span> <span class="badge badge-ai">Verify (reconstructed)</span></span></summary><div class="card-body"><h4>Chunk 1: <code>get_index</code> Hash Function (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=17103" target="_blank" rel="noopener noreferrer">04:45:03</a> - <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=17342" target="_blank" rel="noopener noreferrer">04:49:02</a>, <code>t=17103 - t=17342</code>) <code>[reconstructed from narration - verify]</code></h4>
+<div class="code-wrap"><div class="code-head"><span>Python</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-python">MAX_HASH_TABLE_SIZE = 4096
+
+def get_index(data_list, a_string):
+    result = 0
+    for a_character in a_string:
+        a_number = ord(a_character)
+        result += a_number
+    list_index = result % len(data_list)
+    return list_index</code></pre></div>
+<ul>
+<li><code>MAX_HASH_TABLE_SIZE = 4096</code>: Default fixed array size (<code>[None] * 4096</code>).</li>
+<li><code>result = 0</code>: Accumulator for character codes.</li>
+<li><code>a_number = ord(a_character)</code>: Converts each character into its Unicode/ASCII integer code.</li>
+<li><code>result % len(data_list)</code>: Wraps the sum into <code>[0, len(data_list) - 1]</code> using the passed-in <code>data_list</code> length (keeping <code>get_index</code> a <strong>pure function</strong>, not hardcoded to <code>MAX_HASH_TABLE_SIZE</code>).</li>
+</ul>
+<h4>Chunk 2: <code>BasicHashTable</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=17704" target="_blank" rel="noopener noreferrer">04:55:04</a> - <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18024" target="_blank" rel="noopener noreferrer">05:00:24</a>, <code>t=17704 - t=18024</code>) <code>[reconstructed from narration - verify]</code></h4>
+<div class="code-wrap"><div class="code-head"><span>Python</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-python">class BasicHashTable:
+    def __init__(self, max_size=MAX_HASH_TABLE_SIZE):
+        self.data_list = [None] * max_size
+
+    def insert(self, key, value):
+        idx = get_index(self.data_list, key)
+        self.data_list[idx] = (key, value)
+
+    def find(self, key):
+        idx = get_index(self.data_list, key)
+        kv = self.data_list[idx]
+        if kv is None:
+            return None
+        key, value = kv
+        return value
+
+    def update(self, key, value):
+        idx = get_index(self.data_list, key)
+        self.data_list[idx] = (key, value)
+
+    def list_all(self):
+        return [kv[0] for kv in self.data_list if kv is not None]</code></pre></div>
+<ul>
+<li><code>__init__</code>: Creates an instance-specific list <code>[None] * max_size</code> (avoids sharing a mutable global list across instances).</li>
+<li><code>insert</code> / <code>update</code>: Computes <code>idx</code> and writes the <code>(key, value)</code> tuple directly into <code>self.data_list[idx]</code>.</li>
+<li><code>find</code>: Checks <code>if kv is None</code> before unpacking <code>key, value = kv</code> so empty slots do not raise a <code>TypeError</code>.</li>
+<li><code>list_all</code>: Uses a list comprehension to return <code>kv[0]</code> for every non-<code>None</code> slot.</li>
+</ul>
+<h4>Chunk 3: <code>get_valid_index</code> &amp; <code>ProbingHashTable</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18372" target="_blank" rel="noopener noreferrer">05:06:12</a> - <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18545" target="_blank" rel="noopener noreferrer">05:09:05</a>, <code>t=18372 - t=18545</code>) <code>[reconstructed from narration - verify]</code></h4>
+<div class="code-wrap"><div class="code-head"><span>Python</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-python">def get_valid_index(data_list, key):
+    idx = get_index(data_list, key)
+    while True:
+        kv = data_list[idx]
+        if kv is None:
+            return idx
+        k, v = kv
+        if k == key:
+            return idx
+        idx += 1
+        if idx == len(data_list):
+            idx = 0</code></pre></div>
+<ul>
+<li>Starts at <code>idx = get_index(data_list, key)</code>.</li>
+<li><code>if kv is None</code>: Found an empty slot (used for <code>insert</code>, or signals missing key in <code>find</code>).</li>
+<li><code>if k == key</code>: Found the existing key (used for <code>find</code> and <code>update</code>).</li>
+<li><code>idx += 1</code> and <code>if idx == len(data_list): idx = 0</code>: Moves linearly to the next slot and wraps around to <code>0</code> at the end of <code>data_list</code>.</li>
+<li><code>ProbingHashTable</code>: Identical to <code>BasicHashTable</code>, except <code>insert</code>, <code>find</code>, and <code>update</code> call <code>get_valid_index(self.data_list, key)</code> instead of <code>get_index(self.data_list, key)</code>.</li>
+</ul></div></details>
+<details class="card type-concept" open><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>4. Step-by-Step Trace Table</span></span><span><span class="badge badge-concept">Concept</span></span></summary><div class="card-body"><p>Using <code>table = ProbingHashTable()</code> (<code>max_size = 4096</code>). Both <code>&quot;listen&quot;</code> and <code>&quot;silent&quot;</code> sum to ASCII <code>108+105+115+116+101+110 = 655</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18222" target="_blank" rel="noopener noreferrer">05:03:42</a>).</p>
+<div tabindex="0" role="region" aria-label="Study table" class="table-wrapper"><table><thead><tr><th>Step</th><th>Call</th><th><code>get_index</code></th><th><code>idx</code> Checked</th><th><code>data_list[idx]</code></th><th>Action / Probe</th><th>Result</th></tr></thead><tbody><tr><td>1</td><td><code>insert(&quot;listen&quot;, 99)</code></td><td><code>655</code></td><td><code>655</code></td><td><code>None</code></td><td>Empty slot found; return <code>655</code></td><td><code>data_list[655] = (&quot;listen&quot;, 99)</code></td></tr><tr><td>2</td><td><code>insert(&quot;silent&quot;, 200)</code></td><td><code>655</code></td><td><code>655</code></td><td><code>(&quot;listen&quot;, 99)</code></td><td>Occupied and <code>&quot;listen&quot; != &quot;silent&quot;</code>; <code>idx += 1</code></td><td>Probe <code>656</code></td></tr><tr><td>3</td><td><code>insert(&quot;silent&quot;, 200)</code></td><td><code>655</code></td><td><code>656</code></td><td><code>None</code></td><td>Empty slot found; return <code>656</code></td><td><code>data_list[656] = (&quot;silent&quot;, 200)</code></td></tr><tr><td>4</td><td><code>find(&quot;silent&quot;)</code></td><td><code>655</code></td><td><code>655</code></td><td><code>(&quot;listen&quot;, 99)</code></td><td>Key mismatch; <code>idx += 1</code></td><td>Probe <code>656</code></td></tr><tr><td>5</td><td><code>find(&quot;silent&quot;)</code></td><td><code>655</code></td><td><code>656</code></td><td><code>(&quot;silent&quot;, 200)</code></td><td>Key matches <code>&quot;silent&quot;</code>; return <code>656</code></td><td>Returns <code>200</code></td></tr><tr><td>6</td><td><code>find(&quot;tinsel&quot;)</code></td><td><code>655</code></td><td><code>655</code> -&gt; <code>656</code> -&gt; <code>657</code></td><td><code>None</code> at <code>657</code></td><td>Empty slot hit -&gt; key absent</td><td>Returns <code>None</code></td></tr></tbody></table></div></div></details>
+<details class="card type-warning" open><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>5. Common Bugs (Hash Tables)</span></span><span><span class="badge badge-warning">Bugs / Check</span></span></summary><div class="card-body"><ul>
+<li><strong>Using global <code>MAX_HASH_TABLE_SIZE</code> inside <code>get_index</code>:</strong> Breaks <code>get_index</code> on smaller/larger tables (e.g., <code>len = 48</code> returns <code>585</code> instead of <code>9</code>, causing <code>IndexError</code>).</li>
+<li><strong>Sharing a global <code>data_list</code> in <code>__init__</code>:</strong> Writing <code>self.data_list = data_list</code> makes every hash table instance mutate the same list.</li>
+<li><strong>Unpacking <code>None</code> in <code>find</code>:</strong> Doing <code>k, v = self.data_list[idx]</code> without checking <code>if kv is None</code> throws <code>TypeError: cannot unpack non-iterable NoneType object</code>.</li>
+<li><strong>Overwriting on collision (<code>BasicHashTable</code>):</strong> Without probing or chaining, anagrams like <code>&quot;listen&quot;</code> and <code>&quot;silent&quot;</code> collide at <code>655</code> and silently overwrite data.</li>
+<li><strong>Naive deletion breaking probing chains:</strong> Setting a deleted slot to <code>None</code> breaks <code>get_valid_index</code> lookups for keys probed past it; requires <strong>tombstones</strong> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18817" target="_blank" rel="noopener noreferrer">05:13:37</a>).</li>
+<li><strong>Infinite loop on a full table:</strong> <code>while True</code> in <code>get_valid_index</code> never terminates if <code>data_list</code> has zero <code>None</code> slots and <code>key</code> is absent (avoided in practice via <strong>dynamic resizing</strong> at ~50% load, <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18833" target="_blank" rel="noopener noreferrer">05:13:53</a>).</li>
+</ul></div></details>
+<details class="card type-tip"><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>6. Rebuild It From Memory (Hash Tables)</span></span><span><span class="badge badge-tip">Practice / Recall</span></span></summary><div class="card-body"><div class="code-wrap"><div class="code-head"><span>Python</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-python">def get_index(data_list, a_string):
+    result = 0
+    for a_character in a_string:
+        result += ____
+    return result % ____
+
+def get_valid_index(data_list, key):
+    idx = get_index(data_list, key)
+    while True:
+        kv = data_list[idx]
+        if ____:
+            return idx
+        k, v = kv
+        if ____:
+            return idx
+        idx += 1
+        if idx == ____:
+            idx = 0</code></pre></div>
+<div class="reveal-box"><button type="button" class="reveal-btn" aria-expanded="false" aria-controls="ans-2" data-show-label="Show Answers (Hash Tables Rebuild)" data-hide-label="Hide answers">Show Answers (Hash Tables Rebuild)</button><div class="reveal-panel" id="ans-2" hidden><ol>
+<li><code>ord(a_character)</code></li>
+<li><code>len(data_list)</code></li>
+<li><code>kv is None</code></li>
+<li><code>k == key</code></li>
+<li><code>len(data_list)</code></li>
+</ol></div></div></div></details>
+<details class="card type-tip" open><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>7. Practice Links &amp; C++ Pointer View</span></span><span><span class="badge badge-tip">Practice / Recall</span> <span class="badge badge-ai">Added by AI</span></span></summary><div class="card-body"><div class="ai-box"><span class="ai-box-label">Added by AI, not from the video</span><p style="margin:2px 0 8px"><strong>Hashing Practice Links (LeetCode)</strong></p><div class="lc-grid"><a class="lc-card" href="https://leetcode.com/problems/two-sum/" target="_blank" rel="noopener noreferrer"><div class="lc-id">LC 1</div><div class="lc-title">Two Sum</div><div class="lc-pattern">Hash map lookup</div><div class="lc-hint">Store seen value -> index; check if target - num is already in dict.</div></a><a class="lc-card" href="https://leetcode.com/problems/contains-duplicate/" target="_blank" rel="noopener noreferrer"><div class="lc-id">LC 217</div><div class="lc-title">Contains Duplicate</div><div class="lc-pattern">Hash set</div><div class="lc-hint">Insert into a set; return True immediately if already present.</div></a><a class="lc-card" href="https://leetcode.com/problems/valid-anagram/" target="_blank" rel="noopener noreferrer"><div class="lc-id">LC 242</div><div class="lc-title">Valid Anagram</div><div class="lc-pattern">Frequency map</div><div class="lc-hint">Count character occurrences in both strings and compare maps.</div></a><a class="lc-card" href="https://leetcode.com/problems/group-anagrams/" target="_blank" rel="noopener noreferrer"><div class="lc-id">LC 49</div><div class="lc-title">Group Anagrams</div><div class="lc-pattern">Canonical key dict</div><div class="lc-hint">Group words by sorted string or 26-count tuple key.</div></a></div></div><ul>
+<li><strong>Added by AI, not from the video:</strong> <code>struct Entry { string key; string value; bool occupied = false; };</code> inside <code>std::vector&lt;Entry*&gt; table(4096, nullptr)</code> (while C++ STL provides <code>std::unordered_map&lt;string, string&gt;</code> as its built-in hash table).</li>
+</ul>
+<hr style='border:0;border-top:1px solid var(--border-subtle);margin:14px 0'></div></details></section><section class="study-section deferred" id="sec-code" tabindex="-1"><div class="section-banner"><h2>All Code Cheat Sheet (code/video1/)</h2></div><details class="card type-code"><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>01_user_database_brute.py</span></span><span><span class="badge badge-code">Code</span></span></summary><div class="card-body"><p>Saved at <code>code/video1/01_user_database_brute.py</code> (executed with Python 3.14, exit code 0).</p><div class="code-wrap"><div class="code-head"><span>code/video1/01_user_database_brute.py</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-python">&quot;&quot;&quot;
+Reconstructed from narration (verify) - Jovian notebook returned HTTP 502.
+Video 1 (freeCodeCamp / Jovian DSA in Python by Aakash N S, video ID: pkYVOmU3MgA)
+Section: Lesson 2 - Problem Statement, Python Classes, and Brute-Force UserDatabase
+Timestamps: 02:40:35 - 03:00:11 (t=9635 - t=10811)
+&quot;&quot;&quot;
+
+
+class User:
+    &quot;&quot;&quot;Represents a user profile with username, name, and email.&quot;&quot;&quot;
+
+    def __init__(self, username, name, email):
+        self.username = username
+        self.name = name
+        self.email = email
+        print(&quot;User created!&quot;)
+
+    def introduce_yourself(self, guest_name):
+        print(f&quot;Hi {guest_name}, I&#x27;m {self.name}! Contact me at {self.email}.&quot;)
+
+    def __repr__(self):
+        return f&quot;User(username=&#x27;{self.username}&#x27;, name=&#x27;{self.name}&#x27;, email=&#x27;{self.email}&#x27;)&quot;
+
+    def __str__(self):
+        return self.__repr__()
+
+
+class UserDatabase:
+    &quot;&quot;&quot;Brute-force in-memory user store backed by a sorted Python list.&quot;&quot;&quot;
+
+    def __init__(self):
+        self.users = []
+
+    def insert(self, user):
+        i = 0
+        while i &lt; len(self.users):
+            if self.users[i].username &gt; user.username:
+                break
+            i += 1
+        self.users.insert(i, user)
+
+    def find(self, username):
+        for user in self.users:
+            if user.username == username:
+                return user
+        return None
+
+    def update(self, user):
+        target = self.find(user.username)
+        if target is not None:
+            target.name = user.name
+            target.email = user.email
+
+    def list_all(self):
+        return self.users
+
+
+if __name__ == &quot;__main__&quot;:
+    # Sample user objects mentioned in the lecture
+    aakash = User(&quot;aakash&quot;, &quot;Aakash Rai&quot;, &quot;aakash@example.com&quot;)
+    biraj = User(&quot;biraj&quot;, &quot;Biraj Das&quot;, &quot;biraj@example.com&quot;)
+    hemanth = User(&quot;hemanth&quot;, &quot;Hemanth Jain&quot;, &quot;hemanth@example.com&quot;)
+    jadhesh = User(&quot;jadhesh&quot;, &quot;Jadhesh Verma&quot;, &quot;jadhesh@example.com&quot;)
+    siddhant = User(&quot;siddhant&quot;, &quot;Siddhant Sinha&quot;, &quot;siddhant@example.com&quot;)
+    sonaksh = User(&quot;sonaksh&quot;, &quot;Sonaksh Kumar&quot;, &quot;sonaksh@example.com&quot;)
+    vishal = User(&quot;vishal&quot;, &quot;Vishal Goel&quot;, &quot;vishal@example.com&quot;)
+
+    hemanth.introduce_yourself(&quot;David&quot;)
+
+    database = UserDatabase()
+    database.insert(hemanth)
+    database.insert(aakash)
+    database.insert(siddhant)
+
+    user = database.find(&quot;siddhant&quot;)
+    assert user is not None and user.username == &quot;siddhant&quot;
+
+    database.update(User(&quot;siddhant&quot;, &quot;Siddhant U&quot;, &quot;siddhantu@example.com&quot;))
+    updated = database.find(&quot;siddhant&quot;)
+    assert updated is not None and updated.name == &quot;Siddhant U&quot;
+
+    database.insert(biraj)
+    ordered_usernames = [u.username for u in database.list_all()]
+    assert ordered_usernames == [&quot;aakash&quot;, &quot;biraj&quot;, &quot;hemanth&quot;, &quot;siddhant&quot;]
+
+    print(&quot;Listed usernames:&quot;, ordered_usernames)
+    print(&quot;01_user_database_brute.py: ALL CHECKS PASSED&quot;)</code></pre></div></div></details>
+<details class="card type-code"><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>02_binary_tree.py</span></span><span><span class="badge badge-code">Code</span></span></summary><div class="card-body"><p>Saved at <code>code/video1/02_binary_tree.py</code> (executed with Python 3.14, exit code 0).</p><div class="code-wrap"><div class="code-head"><span>code/video1/02_binary_tree.py</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-python">&quot;&quot;&quot;
+Reconstructed from narration (verify) - Jovian notebook returned HTTP 502.
+Video 1 (freeCodeCamp / Jovian DSA in Python by Aakash N S, video ID: pkYVOmU3MgA)
+Section: Lesson 2 - Binary Trees, Tuple Parsing, Traversals, Height, Size, Encapsulation
+Timestamps: 03:14:00 - 03:36:12 (t=11640 - t=12972)
+&quot;&quot;&quot;
+
+
+class TreeNode:
+    &quot;&quot;&quot;Node in a binary tree storing a key and left/right child references.&quot;&quot;&quot;
+
+    def __init__(self, key):
+        self.key = key
+        self.left = None
+        self.right = None
+
+    def height(self):
+        if self is None:
+            return 0
+        return 1 + max(
+            TreeNode.height(self.left) if self.left else 0,
+            TreeNode.height(self.right) if self.right else 0,
+        )
+
+    def size(self):
+        if self is None:
+            return 0
+        return (
+            1
+            + (TreeNode.size(self.left) if self.left else 0)
+            + (TreeNode.size(self.right) if self.right else 0)
+        )
+
+    def traverse_in_order(self):
+        return traverse_in_order(self)
+
+    def display_keys(self, space=&quot;\t&quot;, level=0):
+        display_keys(self, space=space, level=level)
+
+    def to_tuple(self):
+        return tree_to_tuple(self)
+
+    def __str__(self):
+        return f&quot;BinaryTree &lt;{self.to_tuple()}&gt;&quot;
+
+    def __repr__(self):
+        return f&quot;BinaryTree &lt;{self.to_tuple()}&gt;&quot;
+
+    @staticmethod
+    def parse_tuple(data):
+        return parse_tuple(data)
+
+
+def parse_tuple(data):
+    &quot;&quot;&quot;Recursively build a binary tree from a nested (left, key, right) tuple.&quot;&quot;&quot;
+    if isinstance(data, tuple) and len(data) == 3:
+        node = TreeNode(data[1])
+        node.left = parse_tuple(data[0])
+        node.right = parse_tuple(data[2])
+    elif data is None:
+        node = None
+    else:
+        node = TreeNode(data)
+    return node
+
+
+def tree_to_tuple(node):
+    &quot;&quot;&quot;Recursively convert a binary tree back into a nested (left, key, right) tuple.&quot;&quot;&quot;
+    if node is None:
+        return None
+    if node.left is None and node.right is None:
+        return node.key
+    return (tree_to_tuple(node.left), node.key, tree_to_tuple(node.right))
+
+
+def display_keys(node, space=&quot;\t&quot;, level=0):
+    &quot;&quot;&quot;Print tree keys rotated 90 degrees counter-clockwise (right subtree on top).&quot;&quot;&quot;
+    if node is None:
+        print(space * level + &quot;∅&quot;)
+        return
+    if node.left is None and node.right is None:
+        print(space * level + str(node.key))
+        return
+    display_keys(node.right, space, level + 1)
+    print(space * level + str(node.key))
+    display_keys(node.left, space, level + 1)
+
+
+def traverse_in_order(node):
+    &quot;&quot;&quot;Return keys in order: left subtree, current node, right subtree.&quot;&quot;&quot;
+    if node is None:
+        return []
+    return traverse_in_order(node.left) + [node.key] + traverse_in_order(node.right)
+
+
+def traverse_pre_order(node):
+    &quot;&quot;&quot;Return keys in pre-order: current node, left subtree, right subtree.&quot;&quot;&quot;
+    if node is None:
+        return []
+    return [node.key] + traverse_pre_order(node.left) + traverse_pre_order(node.right)
+
+
+def traverse_post_order(node):
+    &quot;&quot;&quot;Return keys in post-order: left subtree, right subtree, current node.&quot;&quot;&quot;
+    if node is None:
+        return []
+    return traverse_post_order(node.left) + traverse_post_order(node.right) + [node.key]
+
+
+def tree_height(node):
+    &quot;&quot;&quot;Return the height (number of nodes on longest root-to-leaf path) of the tree.&quot;&quot;&quot;
+    if node is None:
+        return 0
+    return 1 + max(tree_height(node.left), tree_height(node.right))
+
+
+def tree_size(node):
+    &quot;&quot;&quot;Return the total number of nodes in the tree.&quot;&quot;&quot;
+    if node is None:
+        return 0
+    return 1 + tree_size(node.left) + tree_size(node.right)
+
+
+if __name__ == &quot;__main__&quot;:
+    tree_tuple = ((1, 3, None), 2, ((None, 3, 4), 5, (6, 7, 8)))
+    tree = TreeNode.parse_tuple(tree_tuple)
+
+    assert tree.key == 2
+    assert tree.left.key == 3 and tree.right.key == 5
+    assert tree.left.left.key == 1 and tree.left.right is None
+    assert tree.right.left.key == 3 and tree.right.right.key == 7
+
+    assert tree.to_tuple() == tree_tuple
+    assert tree.traverse_in_order() == [1, 3, 2, 3, 4, 5, 6, 7, 8]
+    assert traverse_pre_order(tree) == [2, 3, 1, 5, 3, 4, 7, 6, 8]
+    assert traverse_post_order(tree) == [1, 3, 4, 3, 6, 8, 7, 5, 2]
+    assert tree.height() == 4
+    assert tree_height(tree) == 4
+    assert tree.size() == 9
+    assert tree_size(tree) == 9
+
+    print(&quot;In-order traversal:&quot;, tree.traverse_in_order())
+    print(&quot;Height:&quot;, tree.height(), &quot;Size:&quot;, tree.size())
+    print(&quot;02_binary_tree.py: ALL CHECKS PASSED&quot;)</code></pre></div></div></details>
+<details class="card type-code"><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>03_bst_and_treemap.py</span></span><span><span class="badge badge-code">Code</span></span></summary><div class="card-body"><p>Saved at <code>code/video1/03_bst_and_treemap.py</code> (executed with Python 3.14, exit code 0).</p><div class="code-wrap"><div class="code-head"><span>code/video1/03_bst_and_treemap.py</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-python">&quot;&quot;&quot;
+Reconstructed from narration (verify) - Jovian notebook returned HTTP 502.
+Video 1 (freeCodeCamp / Jovian DSA in Python by Aakash N S, video ID: pkYVOmU3MgA)
+Section: Lesson 2 - Binary Search Trees, Balancing, and TreeMap
+Timestamps: 03:36:12 - 04:22:37 (t=12972 - t=15757)
+&quot;&quot;&quot;
+
+
+def remove_none(nums):
+    &quot;&quot;&quot;Filter out None values from a list before calling min/max.&quot;&quot;&quot;
+    return [x for x in nums if x is not None]
+
+
+def is_bst(node):
+    &quot;&quot;&quot;Check if a binary tree is a valid BST; return (is_bst, min_key, max_key).&quot;&quot;&quot;
+    if node is None:
+        return True, None, None
+
+    is_bst_l, min_l, max_l = is_bst(node.left)
+    is_bst_r, min_r, max_r = is_bst(node.right)
+
+    is_bst_node = (
+        is_bst_l
+        and is_bst_r
+        and (max_l is None or node.key &gt; max_l)
+        and (min_r is None or node.key &lt; min_r)
+    )
+
+    min_key = min(remove_none([min_l, node.key, min_r]))
+    max_key = max(remove_none([max_l, node.key, max_r]))
+
+    return is_bst_node, min_key, max_key
+
+
+class BSTNode:
+    &quot;&quot;&quot;Node in a Binary Search Tree storing key, value, left, right, and parent.&quot;&quot;&quot;
+
+    def __init__(self, key, value=None):
+        self.key = key
+        self.value = value
+        self.left = None
+        self.right = None
+        self.parent = None
+
+
+def display_keys(node, space=&quot;\t&quot;, level=0):
+    &quot;&quot;&quot;Print tree keys rotated 90 degrees counter-clockwise (right subtree on top).&quot;&quot;&quot;
+    if node is None:
+        print(space * level + &quot;∅&quot;)
+        return
+    if node.left is None and node.right is None:
+        print(space * level + str(node.key))
+        return
+    display_keys(node.right, space, level + 1)
+    print(space * level + str(node.key))
+    display_keys(node.left, space, level + 1)
+
+
+def tree_size(node):
+    &quot;&quot;&quot;Return the total number of nodes in the tree.&quot;&quot;&quot;
+    if node is None:
+        return 0
+    return 1 + tree_size(node.left) + tree_size(node.right)
+
+
+def insert(node, key, value):
+    &quot;&quot;&quot;Insert a key-value pair into the BST and return the root node.&quot;&quot;&quot;
+    if node is None:
+        node = BSTNode(key, value)
+    elif key &lt; node.key:
+        node.left = insert(node.left, key, value)
+        node.left.parent = node
+    elif key &gt; node.key:
+        node.right = insert(node.right, key, value)
+        node.right.parent = node
+    return node
+
+
+def find(node, key):
+    &quot;&quot;&quot;Find and return the BSTNode matching key, or None if not present.&quot;&quot;&quot;
+    if node is None:
+        return None
+    if key == node.key:
+        return node
+    if key &lt; node.key:
+        return find(node.left, key)
+    if key &gt; node.key:
+        return find(node.right, key)
+
+
+def update(node, key, value):
+    &quot;&quot;&quot;Update the value stored at key if the key exists in the BST.&quot;&quot;&quot;
+    target = find(node, key)
+    if target is not None:
+        target.value = value
+
+
+def list_all(node):
+    &quot;&quot;&quot;Return all (key, value) pairs sorted by key via in-order traversal.&quot;&quot;&quot;
+    if node is None:
+        return []
+    return list_all(node.left) + [(node.key, node.value)] + list_all(node.right)
+
+
+def is_balanced(node):
+    &quot;&quot;&quot;Return (is_balanced, height) where balance means |h_left - h_right| &lt;= 1.&quot;&quot;&quot;
+    if node is None:
+        return True, 0
+    balanced_l, height_l = is_balanced(node.left)
+    balanced_r, height_r = is_balanced(node.right)
+    balanced = balanced_l and balanced_r and abs(height_l - height_r) &lt;= 1
+    height = 1 + max(height_l, height_r)
+    return balanced, height
+
+
+def make_balanced_bst(data, lo=0, hi=None, parent=None):
+    &quot;&quot;&quot;Build a balanced BST from a sorted list of (key, value) pairs.&quot;&quot;&quot;
+    if hi is None:
+        hi = len(data) - 1
+    # Note: narration at 04:05:31 said &#x27;low becomes less than high&#x27;,
+    # but the actual terminating condition is lo &gt; hi.
+    if lo &gt; hi:
+        return None
+
+    mid = (lo + hi) // 2
+    key, value = data[mid]
+
+    root = BSTNode(key, value)
+    root.parent = parent
+    root.left = make_balanced_bst(data, lo, mid - 1, root)
+    root.right = make_balanced_bst(data, mid + 1, hi, root)
+
+    return root
+
+
+def balance_bst(node):
+    &quot;&quot;&quot;Rebalance an arbitrary BST by extracting sorted pairs and rebuilding.&quot;&quot;&quot;
+    return make_balanced_bst(list_all(node))
+
+
+class TreeMap:
+    &quot;&quot;&quot;Dictionary-like map backed by a balanced Binary Search Tree.&quot;&quot;&quot;
+
+    def __init__(self):
+        self.root = None
+
+    def __setitem__(self, key, value):
+        node = find(self.root, key)
+        if not node:
+            self.root = insert(self.root, key, value)
+            self.root = balance_bst(self.root)
+        else:
+            update(self.root, key, value)
+
+    def __getitem__(self, key):
+        node = find(self.root, key)
+        return node.value if node else None
+
+    def __iter__(self):
+        return (x for x in list_all(self.root))
+
+    def __len__(self):
+        return tree_size(self.root)
+
+    def display(self):
+        return display_keys(self.root)
+
+
+if __name__ == &quot;__main__&quot;:
+    # Verify is_bst on valid and invalid trees
+    valid_root = None
+    for uname in [&quot;jadhesh&quot;, &quot;biraj&quot;, &quot;sonaksh&quot;, &quot;aakash&quot;, &quot;hemanth&quot;, &quot;siddhant&quot;, &quot;vishal&quot;]:
+        valid_root = insert(valid_root, uname, {&quot;username&quot;: uname})
+    assert is_bst(valid_root) == (True, &quot;aakash&quot;, &quot;vishal&quot;)
+    assert is_balanced(valid_root) == (True, 3)
+
+    invalid_root = BSTNode(2)
+    invalid_root.left = BSTNode(3)
+    assert is_bst(invalid_root)[0] is False
+
+    # Skewed insertion -&gt; rebalance
+    skewed = None
+    for uname in [&quot;aakash&quot;, &quot;biraj&quot;, &quot;hemanth&quot;, &quot;jadhesh&quot;, &quot;siddhant&quot;, &quot;sonaksh&quot;, &quot;vishal&quot;]:
+        skewed = insert(skewed, uname, uname.upper())
+    assert is_balanced(skewed) == (False, 7)
+
+    balanced = balance_bst(skewed)
+    assert is_balanced(balanced) == (True, 3)
+    assert balanced.key == &quot;jadhesh&quot;
+
+    # TreeMap interface
+    treemap = TreeMap()
+    assert len(treemap) == 0
+    treemap[&quot;aakash&quot;] = &quot;Aakash Rai&quot;
+    treemap[&quot;jadhesh&quot;] = &quot;Jadhesh Verma&quot;
+    treemap[&quot;sonaksh&quot;] = &quot;Sonaksh Kumar&quot;
+    treemap[&quot;biraj&quot;] = &quot;Biraj Das&quot;
+    treemap[&quot;hemanth&quot;] = &quot;Hemanth Jain&quot;
+    treemap[&quot;siddhant&quot;] = &quot;Siddhant Sinha&quot;
+    treemap[&quot;vishal&quot;] = &quot;Vishal Goel&quot;
+
+    assert len(treemap) == 7
+    assert treemap[&quot;jadhesh&quot;] == &quot;Jadhesh Verma&quot;
+    assert treemap[&quot;tanya&quot;] is None
+
+    treemap[&quot;hemanth&quot;] = &quot;Hemanth J&quot;
+    assert treemap[&quot;hemanth&quot;] == &quot;Hemanth J&quot;
+
+    keys_in_order = [k for k, _ in treemap]
+    assert keys_in_order == [
+        &quot;aakash&quot;,
+        &quot;biraj&quot;,
+        &quot;hemanth&quot;,
+        &quot;jadhesh&quot;,
+        &quot;siddhant&quot;,
+        &quot;sonaksh&quot;,
+        &quot;vishal&quot;,
+    ]
+    assert is_balanced(treemap.root) == (True, 3)
+
+    print(&quot;TreeMap keys in order:&quot;, keys_in_order)
+    print(&quot;03_bst_and_treemap.py: ALL CHECKS PASSED&quot;)</code></pre></div></div></details>
+<details class="card type-code"><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>04_hash_tables.py</span></span><span><span class="badge badge-code">Code</span></span></summary><div class="card-body"><p>Saved at <code>code/video1/04_hash_tables.py</code> (executed with Python 3.14, exit code 0).</p><div class="code-wrap"><div class="code-head"><span>code/video1/04_hash_tables.py</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="language-python">&quot;&quot;&quot;
+Reconstructed from narration (verify) - Jovian notebook returned HTTP 502.
+Video 1 (freeCodeCamp / Jovian DSA in Python by Aakash N S, video ID: pkYVOmU3MgA)
+Section: Assignment 2 - Hash Tables &amp; Python Dictionaries (Basic + Linear Probing)
+Timestamps: 04:30:33 - 05:16:47 (t=16233 - t=19007)
+&quot;&quot;&quot;
+
+MAX_HASH_TABLE_SIZE = 4096
+
+
+def get_index(data_list, a_string):
+    &quot;&quot;&quot;Compute a list index by summing ord() of each character modulo len(data_list).&quot;&quot;&quot;
+    result = 0
+    for a_character in a_string:
+        a_number = ord(a_character)
+        result += a_number
+    list_index = result % len(data_list)
+    return list_index
+
+
+class BasicHashTable:
+    &quot;&quot;&quot;Simple hash table without collision handling (collisions overwrite).&quot;&quot;&quot;
+
+    def __init__(self, max_size=MAX_HASH_TABLE_SIZE):
+        self.data_list = [None] * max_size
+
+    def insert(self, key, value):
+        idx = get_index(self.data_list, key)
+        self.data_list[idx] = (key, value)
+
+    def find(self, key):
+        idx = get_index(self.data_list, key)
+        kv = self.data_list[idx]
+        if kv is None:
+            return None
+        _, value = kv
+        return value
+
+    def update(self, key, value):
+        idx = get_index(self.data_list, key)
+        self.data_list[idx] = (key, value)
+
+    def list_all(self):
+        return [kv[0] for kv in self.data_list if kv is not None]
+
+
+def get_valid_index(data_list, key):
+    &quot;&quot;&quot;Find an empty slot or matching-key slot using linear probing with wrap-around.&quot;&quot;&quot;
+    idx = get_index(data_list, key)
+    while True:
+        kv = data_list[idx]
+        if kv is None:
+            return idx
+        k, _ = kv
+        if k == key:
+            return idx
+        idx += 1
+        if idx == len(data_list):
+            idx = 0
+
+
+class ProbingHashTable:
+    &quot;&quot;&quot;Hash table resolving collisions via linear probing.&quot;&quot;&quot;
+
+    def __init__(self, max_size=MAX_HASH_TABLE_SIZE):
+        self.data_list = [None] * max_size
+
+    def insert(self, key, value):
+        idx = get_valid_index(self.data_list, key)
+        self.data_list[idx] = (key, value)
+
+    def find(self, key):
+        idx = get_valid_index(self.data_list, key)
+        kv = self.data_list[idx]
+        return None if kv is None else kv[1]
+
+    def update(self, key, value):
+        idx = get_valid_index(self.data_list, key)
+        self.data_list[idx] = (key, value)
+
+    def list_all(self):
+        return [kv[0] for kv in self.data_list if kv is not None]
+
+
+if __name__ == &quot;__main__&quot;:
+    # Verify get_index behavior
+    data_list = [None] * MAX_HASH_TABLE_SIZE
+    assert len(data_list) == 4096
+    assert get_index(data_list, &quot;&quot;) == 0
+    assert get_index(data_list, &quot;Aakash&quot;) == 585
+
+    data_list2 = [None] * 48
+    assert get_index(data_list2, &quot;Aakash&quot;) == 9
+
+    # Verify BasicHashTable
+    basic_table = BasicHashTable(max_size=1024)
+    assert len(basic_table.data_list) == 1024
+    basic_table.insert(&quot;Aakash&quot;, &quot;9999999999&quot;)
+    basic_table.insert(&quot;Hemanth&quot;, &quot;8888888888&quot;)
+    assert basic_table.find(&quot;Hemanth&quot;) == &quot;8888888888&quot;
+    basic_table.update(&quot;Aakash&quot;, &quot;7777777777&quot;)
+    assert basic_table.find(&quot;Aakash&quot;) == &quot;7777777777&quot;
+    assert basic_table.list_all() == [&quot;Aakash&quot;, &quot;Hemanth&quot;]
+
+    # Demonstrate collision in BasicHashTable (&#x27;listen&#x27; and &#x27;silent&#x27; both hash to 655)
+    assert get_index(data_list, &quot;listen&quot;) == 655
+    assert get_index(data_list, &quot;silent&quot;) == 655
+    basic_table.insert(&quot;listen&quot;, 99)
+    basic_table.insert(&quot;silent&quot;, 200)
+    assert basic_table.find(&quot;listen&quot;) == 200  # Overwritten!
+
+    # Verify ProbingHashTable resolves collision
+    probing_table = ProbingHashTable()
+    probing_table.insert(&quot;listen&quot;, 99)
+    probing_table.insert(&quot;silent&quot;, 200)
+    assert probing_table.find(&quot;listen&quot;) == 99
+    assert probing_table.find(&quot;silent&quot;) == 200
+    assert probing_table.find(&quot;unknown&quot;) is None
+
+    probing_table.update(&quot;listen&quot;, 101)
+    assert probing_table.find(&quot;listen&quot;) == 101
+    assert set(probing_table.list_all()) == {&quot;listen&quot;, &quot;silent&quot;}
+
+    # Verify wrap-around in get_valid_index
+    tiny = [None] * 4
+    idx_a = get_valid_index(tiny, &quot;d&quot;)  # ord(&#x27;d&#x27;) = 100 -&gt; 100 % 4 = 0
+    tiny[0] = (&quot;d&quot;, 1)
+    tiny[1] = (&quot;h&quot;, 2)  # 104 % 4 = 0 -&gt; probes to 1
+    assert get_valid_index(tiny, &quot;l&quot;) == 2  # 108 % 4 = 0 -&gt; probes past 0, 1 to 2
+
+    tiny_wrap = [(&quot;a&quot;, 1), None, None, (&quot;c&quot;, 3)]  # ord(&#x27;c&#x27;)=99 -&gt; 99%4=3
+    assert get_valid_index(tiny_wrap, &quot;g&quot;) == 1  # ord(&#x27;g&#x27;)=103 -&gt; 3(taken)-&gt;0(taken)-&gt;1
+
+    print(&quot;04_hash_tables.py: ALL CHECKS PASSED&quot;)</code></pre></div></div></details></section><section class="study-section deferred" id="sec-glossary" tabindex="-1"><div class="section-banner"><h2>Glossary</h2></div><details class="card type-concept" open><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>Key Terms from Video 1</span></span><span><span class="badge badge-concept">Concept</span></span></summary><div class="card-body"><ul>
+<li><strong>Node:</strong> An individual element in a tree storing data (<code>key</code>, optional <code>value</code>) and child references (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=11117" target="_blank" rel="noopener noreferrer">03:05:17</a>).</li>
+<li><strong>Root:</strong> The topmost node of a tree (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=11117" target="_blank" rel="noopener noreferrer">03:05:17</a>).</li>
+<li><strong>Leaf:</strong> A bottom-most node with no children (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=11134" target="_blank" rel="noopener noreferrer">03:05:34</a>).</li>
+<li><strong>Subtree:</strong> A node together with all of its descendants (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=11187" target="_blank" rel="noopener noreferrer">03:06:27</a>, <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=13025" target="_blank" rel="noopener noreferrer">03:37:05</a>).</li>
+<li><strong>Height:</strong> Length of the longest path from the root node to a leaf (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=12783" target="_blank" rel="noopener noreferrer">03:33:03</a>); <code>log2(N + 1)</code> in a balanced tree (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=11478" target="_blank" rel="noopener noreferrer">03:11:18</a>).</li>
+<li><strong>Depth:</strong> Path length / level from the root (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=11356" target="_blank" rel="noopener noreferrer">03:09:16</a>, <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=12763" target="_blank" rel="noopener noreferrer">03:32:43</a>, <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=12851" target="_blank" rel="noopener noreferrer">03:34:11</a>).</li>
+<li><strong>Balanced Tree:</strong> A binary tree where left and right subtrees are balanced and <code>|height(left) - height(right)| &lt;= 1</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=14286" target="_blank" rel="noopener noreferrer">03:58:06</a>).</li>
+<li><strong>Skew (Skewed Tree):</strong> An unbalanced tree leaning heavily in one direction (e.g., height <code>N</code> from sorted inserts), degrading operations to <code>O(N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=13813" target="_blank" rel="noopener noreferrer">03:50:13</a>).</li>
+<li><strong>Binary Search Tree (BST):</strong> A binary tree where every left-subtree key <code>&lt; node.key</code> and every right-subtree key <code>&gt; node.key</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=12972" target="_blank" rel="noopener noreferrer">03:36:12</a>).</li>
+<li><strong>Tree Map:</strong> A key-value map backed by a BST (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=11285" target="_blank" rel="noopener noreferrer">03:08:05</a>, <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=15191" target="_blank" rel="noopener noreferrer">04:13:11</a>).</li>
+<li><strong>AVL Tree:</strong> A self-balancing BST tracking each node&#x27;s <strong>balance factor</strong> (<code>height(left) - height(right)</code>) and performing <code>O(1)</code> rotations (LL, RR, LR, RL) so inserts stay <code>O(log N)</code> (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=15789" target="_blank" rel="noopener noreferrer">04:23:09</a>).</li>
+<li><strong>B-Tree:</strong> A multi-way (non-binary) self-balancing tree extension used in file system indexes and relational databases (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=16087" target="_blank" rel="noopener noreferrer">04:28:07</a>).</li>
+<li><strong>Pure Function:</strong> A function whose output depends only on its arguments and mutates no external state (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=17363" target="_blank" rel="noopener noreferrer">04:49:23</a>).</li>
+<li><strong>Hash Function:</strong> Converts a key (e.g., a string) into a numeric array index in constant time (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=16645" target="_blank" rel="noopener noreferrer">04:37:25</a>, <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=16981" target="_blank" rel="noopener noreferrer">04:43:01</a>).</li>
+<li><strong>Collision:</strong> When two distinct keys map to the same hash table index (e.g., <code>&quot;listen&quot;</code> and <code>&quot;silent&quot;</code> both map to <code>655</code>) (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18258" target="_blank" rel="noopener noreferrer">05:04:18</a>).</li>
+<li><strong>Linear Probing:</strong> Collision resolution that scans consecutive indices <code>(idx + 1) % len(data_list)</code> to find an empty slot or matching key (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18291" target="_blank" rel="noopener noreferrer">05:04:51</a>).</li>
+<li><strong>Chaining (Separate Chaining):</strong> Collision resolution storing a linked list at each array index (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18865" target="_blank" rel="noopener noreferrer">05:14:25</a>).</li>
+<li><strong>Tombstone:</strong> A marker placed in a deleted hash-table slot so probing searches do not stop prematurely (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18817" target="_blank" rel="noopener noreferrer">05:13:37</a>).</li>
+<li><strong>Dynamic Resizing:</strong> Growing (e.g., doubling at 50% capacity) or shrinking the internal list to preserve <code>O(1)</code> average performance (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18833" target="_blank" rel="noopener noreferrer">05:13:53</a>).</li>
+</ul>
+<hr style='border:0;border-top:1px solid var(--border-subtle);margin:14px 0'></div></details></section><section class="study-section deferred" id="sec-quiz" tabindex="-1"><div class="section-banner"><h2>10 Self-Test Questions</h2></div><details class="card type-tip" open><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>Test Your Recall (answers hidden)</span></span><span><span class="badge badge-tip">Practice / Recall</span></span></summary><div class="card-body"><div class="qa-item"><div class="qa-q">Q1. Why does <code>UserDatabase</code> with a sorted Python list scale poorly for 100 million users?</div><div class="reveal-box"><button type="button" class="reveal-btn" aria-expanded="false" aria-controls="ans-3" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="ans-3" hidden><p style='margin:0'>Inserting in sorted order shifts up to <code>n</code> elements (<code>O(n)</code>), and linear <code>find</code> scans up to <code>n</code> elements (<code>O(n)</code>).</p></div></div></div>
+<div class="qa-item"><div class="qa-q">Q2. What defines a Binary Tree compared to a general tree?</div><div class="reveal-box"><button type="button" class="reveal-btn" aria-expanded="false" aria-controls="ans-4" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="ans-4" hidden><p style='margin:0'>Every node has at most 2 children (<code>left</code> and <code>right</code>).</p></div></div></div>
+<div class="qa-item"><div class="qa-q">Q3. What order does in-order traversal visit nodes in?</div><div class="reveal-box"><button type="button" class="reveal-btn" aria-expanded="false" aria-controls="ans-5" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="ans-5" hidden><p style='margin:0'>Left subtree, then current node, then right subtree. In a valid BST this returns keys in sorted order.</p></div></div></div>
+<div class="qa-item"><div class="qa-q">Q4. What extra invariant turns a Binary Tree into a Binary Search Tree (BST)?</div><div class="reveal-box"><button type="button" class="reveal-btn" aria-expanded="false" aria-controls="ans-6" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="ans-6" hidden><p style='margin:0'>For every node, all keys in the left subtree are smaller and all keys in the right subtree are larger.</p></div></div></div>
+<div class="qa-item"><div class="qa-q">Q5. Why can an unbalanced BST degrade to <code>O(n)</code> operations?</div><div class="reveal-box"><button type="button" class="reveal-btn" aria-expanded="false" aria-controls="ans-7" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="ans-7" hidden><p style='margin:0'>Inserting keys in already-sorted order creates a skewed chain of height <code>n</code> instead of <code>log n</code>.</p></div></div></div>
+<div class="qa-item"><div class="qa-q">Q6. What condition does <code>is_balanced(node)</code> check?</div><div class="reveal-box"><button type="button" class="reveal-btn" aria-expanded="false" aria-controls="ans-8" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="ans-8" hidden><p style='margin:0'>Both subtrees are balanced and <code>abs(height(left) - height(right)) &lt;= 1</code>.</p></div></div></div>
+<div class="qa-item"><div class="qa-q">Q7. How does <code>make_balanced_bst</code> build a balanced BST from sorted <code>(key, value)</code> pairs?</div><div class="reveal-box"><button type="button" class="reveal-btn" aria-expanded="false" aria-controls="ans-9" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="ans-9" hidden><p style='margin:0'>Pick the middle index <code>mid = (lo + hi) // 2</code> as root, then recurse on <code>[lo, mid-1]</code> and <code>[mid+1, hi]</code>.</p></div></div></div>
+<div class="qa-item"><div class="qa-q">Q8. How does <code>get_index(data_list, a_string)</code> in Video 1 compute a bucket index?</div><div class="reveal-box"><button type="button" class="reveal-btn" aria-expanded="false" aria-controls="ans-10" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="ans-10" hidden><p style='margin:0'>Sum <code>ord(char)</code> for each character in <code>a_string</code> and take <code>% len(data_list)</code>.</p></div></div></div>
+<div class="qa-item"><div class="qa-q">Q9. Why do <code>&quot;listen&quot;</code> and <code>&quot;silent&quot;</code> collide in <code>BasicHashTable</code>?</div><div class="reveal-box"><button type="button" class="reveal-btn" aria-expanded="false" aria-controls="ans-11" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="ans-11" hidden><p style='margin:0'>They are anagrams, so summing <code>ord()</code> values produces the exact same total (655).</p></div></div></div>
+<div class="qa-item"><div class="qa-q">Q10. How does <code>ProbingHashTable</code> handle a collision in <code>get_valid_index</code>?</div><div class="reveal-box"><button type="button" class="reveal-btn" aria-expanded="false" aria-controls="ans-12" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="ans-12" hidden><p style='margin:0'>It steps linearly (<code>idx += 1</code>, wrapping back to <code>0</code> at <code>len(data_list)</code>) until it finds an empty slot (<code>None</code>) or matching key.</p></div></div></div></div></details></section><section class="study-section deferred" id="sec-verify" tabindex="-1"><div class="section-banner"><h2>Verify This</h2></div><details class="card type-warning" open><summary><span class="summary-left"><span class="chev" aria-hidden="true"></span><span>Uncertain Details &amp; Reconstruction Notes</span></span><span><span class="badge badge-warning">Bugs / Check</span></span></summary><div class="card-body"><ol>
+<li><strong>Exact Jovian notebook source code unavailable (HTTP 502):</strong> All Python code in <code>01</code>-<code>04</code> and in these notes was reconstructed from Aakash&#x27;s spoken narration and validated by running local tests; exact variable names or formatting in the original notebooks may differ slightly.</li>
+<li><strong>Sample user full names and emails (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=10114" target="_blank" rel="noopener noreferrer">02:48:34</a> - <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=10151" target="_blank" rel="noopener noreferrer">02:49:11</a>, <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=13413" target="_blank" rel="noopener noreferrer">03:43:33</a>):</strong> Transcript ASR transcribed names phonetically (<code>&quot;barage&quot;</code> / <code>&quot;Barajas&quot;</code>, <code>&quot;hon&quot;</code> / <code>&quot;hmon&quot;</code>, <code>&quot;Jades&quot;</code>, <code>&quot;sidhant&quot;</code>, <code>&quot;sonak&quot;</code>). Normalized to standard Jovian course spellings (<code>aakash</code>, <code>biraj</code>, <code>hemanth</code>, <code>jadhesh</code>, <code>siddhant</code>, <code>sonaksh</code>, <code>vishal</code>), and synthetic <code>Name</code> / <code>Email</code> values (<code>@example.com</code>) were filled where full strings were not read aloud (only <code>Siddhant Sinha</code>, <code>Siddhant U</code>, and <code>Hemanth J</code> / <code>hemanthj@example.com</code> were read out explicitly).</li>
+<li><strong><code>User.__init__</code> print message and <code>__repr__</code>/<code>__str__</code> format (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=9768" target="_blank" rel="noopener noreferrer">02:42:48</a>, <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=9967" target="_blank" rel="noopener noreferrer">02:46:07</a>):</strong> Narration stated <code>&quot;printing user created&quot;</code> and showed <code>User(...)</code> formatting; exact punctuation (<code>&quot;User created!&quot;</code> vs <code>&quot;User created&quot;</code>) should be checked against the notebook if it comes back online.</li>
+<li><strong><code>UserDatabase.insert</code> duplicate-username handling (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=10200" target="_blank" rel="noopener noreferrer">02:50:00</a>, <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=10397" target="_blank" rel="noopener noreferrer">02:53:17</a>):</strong> Duplicate usernames were listed as an edge case to test, but the spoken 4-5 line <code>insert</code> code only checked <code>if self.users[i].username &gt; user.username: break</code> without showing duplicate rejection.</li>
+<li><strong><code>display_keys</code> implementation (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=12310" target="_blank" rel="noopener noreferrer">03:25:10</a> - <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=12339" target="_blank" rel="noopener noreferrer">03:25:39</a>):</strong> Narration explicitly skipped reading the code (<code>&quot;we will not get into the code for this&quot;</code>). The <code>∅</code> null marker and right-top/left-bottom recursive indentation are standard reconstruction.</li>
+<li><strong><code>TreeNode</code> method signatures (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=12869" target="_blank" rel="noopener noreferrer">03:34:29</a> - <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=12936" target="_blank" rel="noopener noreferrer">03:35:36</a>):</strong> Narration listed <code>height</code>, <code>size</code>, <code>traverse_in_order</code>, <code>display_keys</code>, <code>to_tuple</code>, <code>__str__</code>, <code>__repr__</code>, and <code>parse_tuple</code> as encapsulated inside <code>TreeNode</code>; exact implementation style (<code>@staticmethod</code> vs <code>@classmethod</code> for <code>parse_tuple</code>) is inferred.</li>
+<li><strong><code>make_balanced_bst</code> spoken slip (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=14731" target="_blank" rel="noopener noreferrer">04:05:31</a>):</strong> Narrator said <code>&quot;when low becomes less than high&quot;</code> as the termination condition, which would terminate immediately on valid intervals; fixed to <code>if lo &gt; hi: return None</code>.</li>
+<li><strong><code>TreeMap.__setitem__</code> rebalancing placement (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=15511" target="_blank" rel="noopener noreferrer">04:18:31</a>):</strong> Narration noted that <code>TreeMap</code> rebalances right after inserting a new key (<code>self.root = balance_bst(self.root)</code>), though exact placement inside <code>if not node:</code> vs after <code>if/else</code> should be verified.</li>
+<li><strong>Third <code>get_index</code> test string (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=17246" target="_blank" rel="noopener noreferrer">04:47:26</a>):</strong> Narration said <code>&quot;here&#x27;s another one the result here is 941&quot;</code> without reading the input string aloud, so that specific test case was omitted from <code>04_hash_tables.py</code>.</li>
+<li><strong><code>ProbingHashTable</code> and optional extensions (<a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18509" target="_blank" rel="noopener noreferrer">05:08:29</a> - <a class="ts-link" href="https://youtu.be/pkYVOmU3MgA?t=18883" target="_blank" rel="noopener noreferrer">05:14:43</a>):</strong> In Assignment 2, <code>get_valid_index</code> and <code>ProbingHashTable</code> had <code>?</code> blanks in the starter notebook for the student to fill in; our <code>04_hash_tables.py</code> implements the completed solution described in narration.</li>
+</ol></div></details></section>
+      <footer class="site-footer">
+        <span>Self-contained offline study site. No external scripts or stylesheets.</span>
+        <span>Python code verified locally. Unverified narration reconstructions are flagged.</span>
+      </footer>
+    </main>
+  </div>
+  <script>
+(() => {
+  // 1. Two-state dark mode toggle (system default vs opposite literal override)
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const toggleBtn = document.querySelector('[data-theme-toggle]');
+  const sysDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const applyStored = (val) => {
+    meta.content = val === 'dark' || val === 'light' ? val : 'light dark';
+  };
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const current = meta.content === 'dark' ? 'dark' : meta.content === 'light' ? 'light' : (sysDark() ? 'dark' : 'light');
+      const target = current === 'dark' ? 'light' : 'dark';
+      const osScheme = sysDark() ? 'dark' : 'light';
+      try {
+        if (target === osScheme) {
+          localStorage.removeItem('color-scheme');
+          applyStored(null);
+        } else {
+          localStorage.setItem('color-scheme', target);
+          applyStored(target);
+        }
+      } catch (e) {
+        applyStored(target);
+      }
+    });
+  }
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'color-scheme') applyStored(e.newValue);
+  });
+
+  // 2. Mobile TOC drawer
+  const tocBtn = document.querySelector('[data-toc-toggle]');
+  const sidebar = document.querySelector('.sidebar');
+  if (tocBtn && sidebar) {
+    tocBtn.addEventListener('click', () => {
+      const open = sidebar.classList.toggle('is-open');
+      tocBtn.setAttribute('aria-expanded', String(open));
+    });
+    sidebar.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        if (window.innerWidth <= 960) {
+          sidebar.classList.remove('is-open');
+          tocBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  }
+
+  // 3. Scrollspy (native scroll-target-group + IntersectionObserver fallback)
+  const navLinks = Array.from(document.querySelectorAll('.toc-nav a[href^="#"]'));
+  const targets = navLinks.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  if (navLinks.length && targets.length) {
+    if (CSS.supports && CSS.supports('scroll-target-group: auto')) {
+      const syncAria = () => {
+        const cur = document.querySelector('.toc-nav a:target-current');
+        navLinks.forEach(a => a.setAttribute('aria-current', a === cur ? 'true' : 'false'));
+      };
+      syncAria();
+      document.addEventListener('scrollend', syncAria);
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            const id = e.target.id;
+            navLinks.forEach(a => {
+              const active = a.getAttribute('href') === '#' + id;
+              a.classList.toggle('target-current', active);
+              a.setAttribute('aria-current', String(active));
+            });
+          }
+        }
+      }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+      targets.forEach(t => io.observe(t));
+    }
+  }
+
+  // 4. Expand / Collapse all collapsible cards
+  const expBtn = document.querySelector('[data-expand-all]');
+  const colBtn = document.querySelector('[data-collapse-all]');
+  if (expBtn) expBtn.addEventListener('click', () => {
+    document.querySelectorAll('details.card').forEach(d => { d.open = true; });
+  });
+  if (colBtn) colBtn.addEventListener('click', () => {
+    document.querySelectorAll('details.card').forEach(d => { d.open = false; });
+  });
+
+  // 5. Reveal answer buttons
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.reveal-btn');
+    if (!btn) return;
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!panel) return;
+    const show = panel.hidden;
+    panel.hidden = !show;
+    btn.setAttribute('aria-expanded', String(show));
+    const showLabel = btn.dataset.showLabel || 'Reveal answer';
+    const hideLabel = btn.dataset.hideLabel || 'Hide answer';
+    btn.textContent = show ? hideLabel : showLabel;
+  });
+
+  // 6. Copy code buttons
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('.copy-btn');
+    if (!btn) return;
+    const wrap = btn.closest('.code-wrap');
+    const code = wrap && wrap.querySelector('pre code');
+    if (!code) return;
+    const text = code.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    const orig = btn.textContent;
+    btn.textContent = 'Copied';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1500);
+  });
+
+  // 7. Live filter/search inside study page
+  const searchInput = document.querySelector('[data-filter-input]');
+  const noResults = document.querySelector('[data-no-results]');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleSections = 0;
+      document.querySelectorAll('.study-section').forEach(sec => {
+        if (!q) {
+          sec.classList.remove('filter-hidden');
+          sec.querySelectorAll('details.card').forEach(c => c.classList.remove('filter-hidden'));
+          visibleSections++;
+          return;
+        }
+        let matchInSec = false;
+        const cards = sec.querySelectorAll('details.card');
+        if (cards.length) {
+          cards.forEach(c => {
+            const hit = c.textContent.toLowerCase().includes(q);
+            c.classList.toggle('filter-hidden', !hit);
+            if (hit) { matchInSec = true; c.open = true; }
+          });
+        } else {
+          matchInSec = sec.textContent.toLowerCase().includes(q);
+        }
+        sec.classList.toggle('filter-hidden', !matchInSec);
+        if (matchInSec) visibleSections++;
+      });
+      if (noResults) noResults.hidden = visibleSections > 0 || !q;
+    });
+  }
+
+  // 8. Pure offline Python syntax highlighter
+  const PY_KW = new Set([
+    'False','None','True','and','as','assert','async','await','break','class','continue',
+    'def','del','elif','else','except','finally','for','from','global','if','import','in',
+    'is','lambda','nonlocal','not','or','pass','raise','return','try','while','with','yield',
+    'self','cls','print','len','range','ord','hash','enumerate','isinstance','str','int','list','dict','set','tuple','abs','max','min','sum','type','id','sys'
+  ]);
+  const esc = (s) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const TOKEN_RE = /(#.*$)|(\"{3}[\s\S]*?\"{3}|'{3}[\s\S]*?'{3}|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b\d+(?:\.\d+)?\b)|(\bdef\s+)([A-Za-z_]\w*)|(\bclass\s+)([A-Za-z_]\w*)|(\b[A-Za-z_]\w*\b)/gm;
+  document.querySelectorAll('pre code.language-python, pre code.lang-py').forEach(el => {
+    const raw = el.textContent;
+    let out = '';
+    let last = 0;
+    TOKEN_RE.lastIndex = 0;
+    let m;
+    while ((m = TOKEN_RE.exec(raw)) !== null) {
+      out += esc(raw.slice(last, m.index));
+      if (m[1]) out += '<span class="tok-com">' + esc(m[1]) + '</span>';
+      else if (m[2]) out += '<span class="tok-str">' + esc(m[2]) + '</span>';
+      else if (m[3]) out += '<span class="tok-num">' + esc(m[3]) + '</span>';
+      else if (m[4]) out += '<span class="tok-kw">' + esc(m[4]) + '</span><span class="tok-fn">' + esc(m[5]) + '</span>';
+      else if (m[6]) out += '<span class="tok-kw">' + esc(m[6]) + '</span><span class="tok-cls">' + esc(m[7]) + '</span>';
+      else if (m[8] && PY_KW.has(m[8])) out += '<span class="tok-kw">' + esc(m[8]) + '</span>';
+      else out += esc(m[0]);
+      last = TOKEN_RE.lastIndex;
+    }
+    out += esc(raw.slice(last));
+    el.innerHTML = out;
+  });
+})();
+</script>
+</body>
+</html>

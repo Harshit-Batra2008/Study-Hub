@@ -254,7 +254,46 @@
     setTimeout(() => { btn.textContent = orig; }, 1400);
   });
 
-  // 8. Export & reset progress
+  // 2. Escape key closes mobile drawers & clears active notes search
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (mobileNav && mobileNav.classList.contains("is-open")) {
+      mobileNav.classList.remove("is-open");
+      if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+    }
+    if (sb && sb.classList.contains("is-open")) {
+      sb.classList.remove("is-open");
+      if (sbBtn) sbBtn.setAttribute("aria-expanded", "false");
+    }
+    if (searchInput && searchInput.value) {
+      showChapter(activeCh || (articles[0] && articles[0].id), false);
+    }
+  });
+
+  // 8. Export, Import & reset progress
+  document.addEventListener("change", (e) => {
+    const imp = e.target.closest("[data-import-progress]");
+    if (!imp || !imp.files || !imp.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || "{}"));
+        if (parsed.chapters && typeof parsed.chapters === "object") saveProg(parsed.chapters);
+        if (parsed.dsaRoadmap && typeof parsed.dsaRoadmap === "object") {
+          try { localStorage.setItem("dsa-roadmap-done-v1", JSON.stringify(parsed.dsaRoadmap)); } catch (_) {}
+        }
+        if (Array.isArray(parsed.cppReviewed)) {
+          try { localStorage.setItem("cpp_brocode_reviewed_v1", JSON.stringify(parsed.cppReviewed)); } catch (_) {}
+        }
+        syncProgressUI();
+      } catch (_) {
+        window.alert("Invalid progress JSON file.");
+      }
+      imp.value = "";
+    };
+    reader.readAsText(imp.files[0]);
+  });
+
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-export-progress]")) {
       const payload = {

@@ -126,7 +126,7 @@
             <div class="subject-meta"><span class="badge badge-accent">05</span><span class="badge badge-ok">Verified</span></div>
             <h3>Discrete Structures (DS)</h3>
             <p>Logic, quantifiers, proofs, strong induction, sets, equivalence &amp; poset relations, bijections, combinatorics, recurrences, graphs, and modular math.</p>
-            <div class="subject-stats">6 chapters &middot; 1349 lines &middot; Python-verified &middot; <span data-subj-done="discrete-structures">0</span>/6 done</div>
+            <div class="subject-stats">6 chapters &middot; 1372 lines &middot; Python-verified &middot; <span data-subj-done="discrete-structures">0</span>/6 done</div>
             <div class="subject-links">
               <a class="btn btn-sm btn-primary" href="subjects/discrete-structures.html">Start Reading</a>
               <a class="btn btn-sm" href="research/discrete-structures/sources.md">Sources</a>
@@ -137,7 +137,7 @@
             <div class="subject-meta"><span class="badge badge-accent">06</span><span class="badge badge-ok">Both Verified</span></div>
             <h3>AI Fluency &amp; Prompt Engineering</h3>
             <p>Two complete modules: LLM foundations, hallucinations, safety &amp; 4D Framework (5 ch), plus principled prompting, evaluation &amp; template library (5 ch).</p>
-            <div class="subject-stats">10 chapters &middot; 2603 lines &middot; Anthropic/OpenAI/NIST</div>
+            <div class="subject-stats">10 chapters &middot; 2603 lines &middot; <span data-subj-done="ai-fluency">0</span>/5 AI &middot; <span data-subj-done="prompt-engineering">0</span>/5 PE</div>
             <div class="subject-links">
               <a class="btn btn-sm btn-primary" href="subjects/ai-fluency.html">AI Fluency (5 ch)</a>
               <a class="btn btn-sm" href="subjects/prompt-engineering.html">Prompt Eng (5 ch)</a>
@@ -158,6 +158,105 @@
         </div>
       </section>
 
+      <section class="section" id="coverage" aria-labelledby="cov-title">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Content Coverage Dashboard</span>
+            <h2 id="cov-title">What Exists, What Is Verified, and What Is Missing</h2>
+            <p class="section-desc">Separates content availability, research verification status, and your personal learning progress.</p>
+          </div>
+        </div>
+        <div tabindex="0" role="region" aria-label="Content coverage dashboard" class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Subject</th>
+                <th scope="col">Notes</th>
+                <th scope="col">External Course</th>
+                <th scope="col">Examples &amp; Practice</th>
+                <th scope="col">Revision Sheet</th>
+                <th scope="col">Research Status</th>
+                <th scope="col">Limitations / Missing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><a href="cpp/notes.html">C++</a></strong></td>
+                <td><span class="badge badge-ok">Available (60 ch)</span></td>
+                <td><span class="badge badge-info">Bro Code YT</span></td>
+                <td><span class="badge badge-ok">71 files + 10 Qs</span></td>
+                <td><span class="badge badge-ok">Cheat sheet + 74-term glossary</span></td>
+                <td><span class="badge badge-ok">Compiled 70/70</span></td>
+                <td>22 interactive programs not stdin-tested; 7 files have GCC warnings (counts fixed).</td>
+              </tr>
+              <tr>
+                <td><strong><a href="dsa-python/index.html">DSA in Python</a></strong></td>
+                <td><span class="badge badge-ok">Available (2 sites)</span></td>
+                <td><span class="badge badge-info">FCC / CampusX</span></td>
+                <td><span class="badge badge-ok">12 .py + 24 LC patterns</span></td>
+                <td><span class="badge badge-ok">29-topic roadmap + 20 Qs</span></td>
+                <td><span class="badge badge-warn">V1 reconstructed</span></td>
+                <td>V1 Jovian 502 (verify code vs video); Linked Lists not in V1; DP/Graphs/Heaps/Tries uncovered.</td>
+              </tr>
+              <tr>
+                <td><strong><a href="subjects/git-github.html">Git &amp; GitHub</a></strong></td>
+                <td><span class="badge badge-ok">Available (6 ch)</span></td>
+                <td><span class="badge badge-info">Pro Git / Skills</span></td>
+                <td><span class="badge badge-ok">30 quiz reveals + labs</span></td>
+                <td><span class="badge badge-ok">Ch 06 cheatsheet</span></td>
+                <td><span class="badge badge-ok">Verified (60/60)</span></td>
+                <td>GitHub web UI &amp; live PAT/SSH push verified by docs only.</td>
+              </tr>
+              <tr>
+                <td><strong><a href="subjects/probability-statistics.html">PnS</a></strong></td>
+                <td><span class="badge badge-ok">Available (6 ch)</span></td>
+                <td><span class="badge badge-info">STAT 414 / MIT 18.05</span></td>
+                <td><span class="badge badge-ok">Worked proofs + 18 reveals</span></td>
+                <td><span class="badge badge-ok">Distribution tables</span></td>
+                <td><span class="badge badge-ok">Verified (42/43)</span></td>
+                <td>No college syllabus PDF; Stat 110 WAF 403; Gamma/t/F overview is optional extension.</td>
+              </tr>
+              <tr>
+                <td><strong><a href="subjects/discrete-structures.html">Discrete Structures</a></strong></td>
+                <td><span class="badge badge-ok">Available (6 ch)</span></td>
+                <td><span class="badge badge-info">DMOI3 / MIT 6.042J</span></td>
+                <td><span class="badge badge-ok">Worked proofs + answers</span></td>
+                <td><span class="badge badge-ok">Summary tables</span></td>
+                <td><span class="badge badge-ok">Verified (48/49)</span></td>
+                <td>No college syllabus PDF; Boolean algebra / K-map bridge is optional extension.</td>
+              </tr>
+              <tr>
+                <td><strong><a href="subjects/ai-fluency.html">AI Fluency</a></strong></td>
+                <td><span class="badge badge-ok">Available (5 ch)</span></td>
+                <td><span class="badge badge-info">Claude / OpenAI</span></td>
+                <td><span class="badge badge-ok">Cases + 30 reveals</span></td>
+                <td><span class="badge badge-ok">Checklists per ch</span></td>
+                <td><span class="badge badge-ok">Verified (26/26)</span></td>
+                <td>Gated SCORM/video transcripts uninspected; NIST SI RMF 2.0 is a live draft.</td>
+              </tr>
+              <tr>
+                <td><strong><a href="subjects/prompt-engineering.html">Prompt Engineering</a></strong></td>
+                <td><span class="badge badge-ok">Available (5 ch)</span></td>
+                <td><span class="badge badge-info">Anthropic / DLAI</span></td>
+                <td><span class="badge badge-ok">9 templates + 25 reveals</span></td>
+                <td><span class="badge badge-ok">Ch 05 library</span></td>
+                <td><span class="badge badge-ok">Verified (38/38)</span></td>
+                <td>Illustrative prompts not run on live paid APIs; DLAI gated notebooks uninspected.</td>
+              </tr>
+              <tr>
+                <td><strong><a href="explore-later.html">Explore Later (6 topics)</a></strong></td>
+                <td><span class="badge badge-muted">Not yet prepared</span></td>
+                <td><span class="badge badge-muted">Parked</span></td>
+                <td><span class="badge badge-muted">None</span></td>
+                <td><span class="badge badge-muted">None</span></td>
+                <td><span class="badge badge-muted">Out of scope</span></td>
+                <td>Java, Web Dev, Databases, Linux, Adv. DSA/CP, Adv. AI/MCP intentionally deferred.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section class="section" aria-labelledby="prog-title">
         <div class="section-head">
           <div>
@@ -166,6 +265,7 @@
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button type="button" class="btn btn-sm" data-export-progress>Export JSON</button>
+            <label class="btn btn-sm" style="cursor:pointer">Import JSON<input type="file" accept="application/json" data-import-progress hidden/></label>
             <button type="button" class="btn btn-sm" data-reset-progress>Reset New Chapters</button>
           </div>
         </div>

@@ -64,5 +64,5 @@
   3. `06-graphs-trees-and-modular-arithmetic.md:196`: Added `for $\gcd(a, n) = 1$` condition on Euler's theorem.
   4. `06-graphs-trees-and-modular-arithmetic.md:202`: Unwrapped LaTeX operators from backticks (`$x' = \neg x$`, `$x \cdot y = x \land y$`, `$x + y = x \lor y$`).
   5. `06-graphs-trees-and-modular-arithmetic.md:214`: Removed unused `m(1, 3, 5, 7)` phrasing before the worked `m(0, 2, 4, 5, 6)` K-map.
-- **Automated Checks:** 6 chapters, 1,349 lines / 16,172 words; 0 em-dashes, 0 en-dashes, balanced `$` and `$$` delimiters; all Python logic, induction, combinatorics, recurrence, number-theory, graph, and K-map checks passed with 0 mismatches.
+- **Automated Checks:** 6 chapters, 1,372 lines / 17,962 words; 23 verified `Answer:` lines added across all Practice / Self-Check problems (Ch 01: 3; Ch 02-06: 4 each; Ch 01 keeps its 2 pitfall notes and Practice B hint); 0 em-dashes, 0 en-dashes, balanced `$` and `$$` delimiters, no `\xrightarrow`, no backticked LaTeX; all Python verification checks passed (23/23).
 - **Remaining caveats (logged honestly):** Missing college-specific syllabus PDF, MIT 6.042J individual PDFs not parsed line-by-line (Ch. 8 unavailable on OCW), 6 DMOI3 TOC sections not fetched individually, offline HTML renderer verification pending.

@@ -232,6 +232,9 @@ Premises: (1) $P \to Q$, (2) $\neg R \to \neg Q$, (3) $P \lor S$, (4) $\neg S$. 
 1. **Pitfall**: Negating $P \to Q$ as $P \to \neg Q$. Correct negation: $P \land \neg Q$.
 2. **Pitfall**: Confusing inclusive $\lor$ with exclusive $\oplus$ when translating English "or." In mathematics, "or" defaults to inclusive $\lor$ unless stated otherwise.
 3. **Practice A**: Build the truth table for $(P \to Q) \land (Q \to R)$ vs $P \to R$ to confirm Hypothetical Syllogism holds.
+   - Answer: On all 8 rows of $(P, Q, R)$ in order `TTT, TTF, TFT, TFF, FTT, FTF, FFT, FFF`, $(P \to Q) \land (Q \to R)$ is `T, F, F, F, T, T, T, T` and $P \to R$ is `T, F, T, F, T, T, T, T`. Every row where $(P \to Q) \land (Q \to R)$ is `T` also has $P \to R = T$ (the only rows where $P \to R$ is `F`, namely `TTF` and `TFF`, have the premise `F`), so $((P \to Q) \land (Q \to R)) \to (P \to R)$ is a tautology (all 8 rows `T`).
 4. **Practice B**: Negate $\forall x \in \mathbb{R}\, \exists y \in \mathbb{R}\, (x + y = 1 \land y > 0)$.
    - *Hint*: $\exists x \in \mathbb{R}\, \forall y \in \mathbb{R}\, (x + y \ne 1 \lor y \le 0)$.
+   - Answer: Pushing $\neg$ past $\forall$, $\exists$, and applying De Morgan's law to the conjunction yields $\exists x \in \mathbb{R}\, \forall y \in \mathbb{R}\, (x + y \ne 1 \lor y \le 0)$. Over $\mathbb{R}$, this negation is **true** (for example, $x = 1$ forces any solution of $x + y = 1$ to have $y = 0 \le 0$; in fact any $x \ge 1$ works).
 5. **Practice C**: Given premises $(\neg A \lor B)$, $(A \lor C)$, and $\neg B$, derive $C$ in three lines using Resolution and Disjunctive Syllogism.
+   - Answer: (1) $B \lor C$ by Resolution on premises $(\neg A \lor B)$ and $(A \lor C)$; (2) $\neg B$ (given premise); (3) $C$ by Disjunctive Syllogism on (1) and (2).

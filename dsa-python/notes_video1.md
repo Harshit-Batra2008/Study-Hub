@@ -4,10 +4,10 @@
 **Scope:** Lesson 2 (`02:33:29 - 04:30:33`, `t=9209 - t=16233`) and Assignment 2 (`04:30:33 - 05:16:47`, `t=16233 - t=19007`).  
 **Code Status:** All code blocks are **reconstructed from narration - verify**, because the linked Jovian notebooks returned HTTP 502.  
 **Extracted Runnable Files:**
-- [01_user_database_brute.py](file:///c:/Users/Nidhi/Downloads/python/code/video1/01_user_database_brute.py)
-- [02_binary_tree.py](file:///c:/Users/Nidhi/Downloads/python/code/video1/02_binary_tree.py)
-- [03_bst_and_treemap.py](file:///c:/Users/Nidhi/Downloads/python/code/video1/03_bst_and_treemap.py)
-- [04_hash_tables.py](file:///c:/Users/Nidhi/Downloads/python/code/video1/04_hash_tables.py)
+- [01_user_database_brute.py](file:///code/video1/01_user_database_brute.py)
+- [02_binary_tree.py](file:///code/video1/02_binary_tree.py)
+- [03_bst_and_treemap.py](file:///code/video1/03_bst_and_treemap.py)
+- [04_hash_tables.py](file:///code/video1/04_hash_tables.py)
 
 ---
 
@@ -28,7 +28,7 @@ Linked Lists are **NOT** taught in this video recording.
 | `02:40:18` | `02:47:42` | `t=9618 - t=10062` | Python classes refresher (`User`, `__init__`, methods, `__repr__`, `__str__`) |
 | `02:47:42` | `02:58:09` | `t=10062 - t=10689` | Sample inputs, edge cases, and brute-force sorted list `UserDatabase` |
 | `02:58:09` | `03:04:27` | `t=10689 - t=11067` | Brute-force `O(N)` complexity analysis and 100M-row loop benchmark (~10s) |
-| `03:04:27` | `03:14:00` | `t=11067 - t=11640` | Binary tree & BST theory, `height <= log2(N) + 1` derivation, real-world uses |
+| `03:04:27` | `03:14:00` | `t=11067 - t=11640` | Binary tree & BST theory, `height <= ~1.44 * log2(N + 2) for AVL (complete binary tree lower bound: >= log2(N + 1))` derivation, real-world uses |
 | `03:14:00` | `03:27:16` | `t=11640 - t=12436` | `TreeNode`, `parse_tuple`, `tree_to_tuple`, and `display_keys` |
 | `03:27:16` | `03:36:12` | `t=12436 - t=12972` | Traversals (in-order, pre-order, post-order), `tree_height`, `tree_size`, encapsulation |
 | `03:36:12` | `03:57:31` | `t=12972 - t=14251` | BSTs: `is_bst`, `BSTNode`, `insert`, `find`, `update`, `list_all`, and skewed trees |

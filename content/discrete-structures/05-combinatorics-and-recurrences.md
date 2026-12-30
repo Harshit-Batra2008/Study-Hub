@@ -201,6 +201,10 @@ When outcomes are **not** equally likely, or involve conditional probability, ra
 ## 5.9 Self-Check Practice Problems
 
 1. How many 8-bit strings contain **either** at least two leading `0`s **or** at least two trailing `1`s? *(Use PIE on 2 sets: $2^6 + 2^6 - 2^4 = 112$.)*
+   - Answer: $112$. Let $A$ be strings starting with `00` ($|A| = 2^6 = 64$, 6 free bits) and $B$ be strings ending with `11` ($|B| = 2^6 = 64$). Their overlap $A \cap B$ fixes both ends (`00xxxx11`), so $|A \cap B| = 2^4 = 16$. By PIE, $|A \cup B| = 64 + 64 - 16 = 112$.
 2. Prove algebraically that $\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}$.
+   - Answer: For $1 \le k \le n - 1$, expand the RHS and put over the common denominator $k!(n-k)!$: $\frac{(n-1)!}{(k-1)!(n-k)!} + \frac{(n-1)!}{k!(n-k-1)!} = \frac{k(n-1)! + (n-k)(n-1)!}{k!(n-k)!} = \frac{n(n-1)!}{k!(n-k)!} = \frac{n!}{k!(n-k)!} = \binom{n}{k}$.
 3. Solve $a_n = 4a_{n-1} - 4a_{n-2}$ with $a_0 = 1, a_1 = 4$. *(Repeated root $r = 2 \implies a_n = (1 + n)2^n$.)*
+   - Answer: The characteristic equation is $r^2 - 4r + 4 = (r - 2)^2 = 0$, giving repeated root $r = 2$. Thus $a_n = (A + Bn)2^n$. Plugging in $a_0 = 1$ gives $A = 1$, and $a_1 = 4$ gives $(1 + B) \cdot 2 = 4 \implies B = 1$. Closed form: $a_n = (1 + n)2^n$ (check: $a_2 = 4(4) - 4(1) = 12 = 3 \cdot 2^2$).
 4. Apply the Master Theorem to Strassen's algorithm: $T(n) = 7T(n/2) + \Theta(n^2)$.
+   - Answer: Here $a = 7$, $b = 2$, and $f(n) = \Theta(n^2)$, so $c = \log_2 7 \approx 2.807$. Since $f(n) = O(n^{c - \epsilon})$ for any $0 < \epsilon \le \log_2 7 - 2 \approx 0.807$, **Case 1 (leaf-heavy)** applies, giving $T(n) = \Theta(n^{\log_2 7}) \approx \Theta(n^{2.807})$.

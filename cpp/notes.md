@@ -170,7 +170,7 @@ int main() {
 - Creating a variable has two steps: declaration (type + unique name) and assignment (`name = value;`), which can be combined.
 - `int` stores whole numbers only; assigning a decimal like `7.5` truncates the decimal portion.
 - `double` stores numbers that include a decimal portion (e.g. price, GPA, temperature).
-- `char` stores a single character inside single quotes (`'A'`, `'$'`). Storing multiple characters triggers a warning and keeps only the last character.
+- `char` stores a single character inside single quotes (`'A'`, `'$'`). Storing multiple characters triggers a warning and creates an `int` multi-character literal with an implementation-defined value (GCC `-Wmultichar`) that narrows into `char` with `-Woverflow` (non-portable).
 - `bool` has only two states: `true` or `false` (e.g. student, power, forSale).
 - `std::string` is an object representing a sequence of text inside double quotes; digits inside a string are treated as text, not numbers.
 
@@ -241,7 +241,7 @@ int main() {
 
 **Common mistakes:**
 - Assigning a decimal like `7.5` to an `int` silently truncates the fractional part.
-- Putting multiple characters in a `char` (e.g. `'BC'`) causes a conversion overflow warning and outputs only the last character.
+- Putting multiple characters in a `char` (e.g. `'BC'`) forms an `int` multi-character literal with an **implementation-defined** value (`[lex.ccon]`; GCC 16.1.0 gives `16963` with `-Wmultichar`), and narrowing it to `char` emits `-Woverflow` (`'C'` on GCC, non-portable).
 - Forgetting spaces inside string literals when printing variables (e.g. `"Hello" << name` prints `HelloBro`).
 
 **Added by AI, not from the video:**
@@ -3088,7 +3088,7 @@ bool checkTie(char *spaces) {
 - Forgetting to subtract 1 from the user's 1-9 choice before indexing spaces[0..8].
 
 **Added by AI, not from the video:**
-- Note on operator precedence: writing `!number > 0 || !number < 8` evaluates `!number` first (producing 0 or 1), so use `number < 0 || number > 8` instead. Also call `srand(time(0))` once in `main()` if you want different sequences across fast consecutive calls.
+- Note on operator precedence: writing `!number > 0 || !number < 8` evaluates `!number` first (producing 0 or 1), so use `number < 0 || number > 8` instead. Also call `srand(time(0))` once in `main()` if you want different sequences across runs separated by at least 1 second (`time(0)` has 1-second resolution; fast consecutive calls within the same second produce identical sequences; prefer `<random>` `std::mt19937` for modern C++).
 
 ### 50. Dynamic Memory [CONCEPT] ([04:46:26](https://youtu.be/-TkoO8Z07hI?t=17186))
 

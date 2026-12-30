@@ -86,7 +86,7 @@
             <a class="btn btn-sm" href="discrete-structures.html">Related: Discrete Structures &rarr;</a>
           </div>
         </div>
-        <div class="search-banner" data-search-banner hidden>
+        <div class="search-banner" data-search-banner role="status" aria-live="polite" hidden>
           <span data-search-text></span>
           <button type="button" class="btn btn-sm" data-search-clear>Clear search</button>
         </div>
@@ -105,7 +105,7 @@
 </ul>
 <h4 id="ch-01-set-operations-in-probability-language">Set Operations in Probability Language</h4>
 <p>Let <span class="math-inline">A, B ⊆ S</span> be events. Every Boolean operation on sets corresponds to a logical statement about events:</p>
-<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Set Notation</th><th>Name</th><th>Event Meaning</th></tr></thead><tbody><tr><td><span class="math-inline">A ∪ B</span></td><td>Union</td><td><span class="math-inline">A</span> occurs, or <span class="math-inline">B</span> occurs, or both</td></tr><tr><td><span class="math-inline">A ∩ B</span> (or <span class="math-inline">AB</span>)</td><td>Intersection</td><td>Both <span class="math-inline">A</span> and <span class="math-inline">B</span> occur</td></tr><tr><td><span class="math-inline">A^c</span> (or <span class="math-inline">A&#x27;</span>, <span class="math-inline">Ā</span>)</td><td>Complement</td><td><span class="math-inline">A</span> does not occur (<span class="math-inline">S ∖ A</span>)</td></tr><tr><td><span class="math-inline">A ∖ B = A ∩ B^c</span></td><td>Difference</td><td><span class="math-inline">A</span> occurs, and <span class="math-inline">B</span> does not occur</td></tr><tr><td><span class="math-inline">A ∩ B = ∅</span></td><td>Mutually exclusive (disjoint)</td><td><span class="math-inline">A</span> and <span class="math-inline">B</span> cannot occur together</td></tr><tr><td><span class="math-inline">A ⊆ B</span></td><td>Subset</td><td>Whenever <span class="math-inline">A</span> occurs, <span class="math-inline">B</span> must occur</td></tr></tbody></table></div>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Set Notation</th><th scope="col">Name</th><th scope="col">Event Meaning</th></tr></thead><tbody><tr><td><span class="math-inline">A ∪ B</span></td><td>Union</td><td><span class="math-inline">A</span> occurs, or <span class="math-inline">B</span> occurs, or both</td></tr><tr><td><span class="math-inline">A ∩ B</span> (or <span class="math-inline">AB</span>)</td><td>Intersection</td><td>Both <span class="math-inline">A</span> and <span class="math-inline">B</span> occur</td></tr><tr><td><span class="math-inline">A^c</span> (or <span class="math-inline">A&#x27;</span>, <span class="math-inline">Ā</span>)</td><td>Complement</td><td><span class="math-inline">A</span> does not occur (<span class="math-inline">S ∖ A</span>)</td></tr><tr><td><span class="math-inline">A ∖ B = A ∩ B^c</span></td><td>Difference</td><td><span class="math-inline">A</span> occurs, and <span class="math-inline">B</span> does not occur</td></tr><tr><td><span class="math-inline">A ∩ B = ∅</span></td><td>Mutually exclusive (disjoint)</td><td><span class="math-inline">A</span> and <span class="math-inline">B</span> cannot occur together</td></tr><tr><td><span class="math-inline">A ⊆ B</span></td><td>Subset</td><td>Whenever <span class="math-inline">A</span> occurs, <span class="math-inline">B</span> must occur</td></tr></tbody></table></div>
 <p>A collection of events <span class="math-inline">B_1, B_2, …, B_k</span> forms a <strong>partition</strong> of <span class="math-inline">S</span> if:</p>
 <ol>
 <li>They are pairwise mutually exclusive: <span class="math-inline">B_i ∩ B_j = ∅</span> for all <span class="math-inline">i ≠ j</span>.</li>
@@ -252,7 +252,7 @@
 <li>Apply LTP:</li>
 </ol>
 <div class="math-block">P(+) = P(+ | D)P(D) + P(+ | D^c)P(D^c) = (0.95)(0.01) + (0.05)(0.99) = 0.0095 + 0.0495 = 0.059.</div>
-<ol>
+<ol start="2">
 <li>Apply Bayes&#x27; Theorem:</li>
 </ol>
 <div class="math-block">P(D | +) = (0.0095) / (0.059) = (19) / (118) ≈ 0.1610 (16.1%).</div>
@@ -300,7 +300,7 @@
 <li><span class="math-inline">P(B | D) = (0.009) / (0.029) = (9) / (29) ≈ 0.3103</span> (31.0%).</li>
 <li><span class="math-inline">P(C | D) = (0.010) / (0.029) = (10) / (29) ≈ 0.3448</span> (34.5%).</li>
 </ul>
-<ol>
+<ol start="3">
 <li>Sanity check: <span class="math-inline">(10 + 9 + 10) / (29) = 1</span>. Notice Machine C makes only 20% of output yet accounts for the same share of defects as Machine A (50% of output).</li>
 </ol>
 <h3 id="ch-01-1-8-common-mistakes-pitfalls">1.8 Common Mistakes &amp; Pitfalls</h3>
@@ -309,7 +309,7 @@
 <li><strong>Confusing mutual exclusivity with independence:</strong> Non-trivial disjoint events are strictly <em>dependent</em>.</li>
 <li><strong>Assuming <span class="math-inline">|A|/|S|</span> without checking equal likelihood:</strong> Always verify symmetry of elementary outcomes.</li>
 <li><strong>Assuming pairwise independence implies mutual independence:</strong> For 3+ events, check all subsets.</li>
-<li>**Forgetting to condition on the <em>mechanism</em> in Bayes problems:** As the Monty Hall random-door variant shows, the exact data-generating rule determines <span class="math-inline">P(evidence | H)</span>.</li>
+<li><strong>Forgetting to condition on the <em>mechanism</em> in Bayes problems:</strong> As the Monty Hall random-door variant shows, the exact data-generating rule determines <span class="math-inline">P(evidence | H)</span>.</li>
 </ol>
 <h3 id="ch-01-1-9-quick-self-check-questions">1.9 Quick Self-Check Questions</h3>
 <ol>
@@ -351,18 +351,18 @@
 <li><strong>All <span class="math-inline">n</span> distinct objects in a line:</strong></li>
 </ol>
 <div class="math-block">n! = n(n-1)⋯ 1.</div>
-<ol>
+<ol start="2">
 <li><strong><span class="math-inline">k</span>-permutations (choosing and ordering <span class="math-inline">k</span> out of <span class="math-inline">n</span> distinct objects, without replacement):</strong></li>
 </ol>
 <div class="math-block">P(n, k) = (n!) / ((n - k)!) = n(n-1)⋯(n-k+1), 0 ≤ k ≤ n.</div>
 <p><em>Intuition:</em> Fill <span class="math-inline">k</span> distinct slots one by one using the multiplication principle.</p>
-<ol>
+<ol start="3">
 <li><strong>Permutations with repeated (indistinguishable) objects (Multinomial coefficient):</strong></li>
 </ol>
 <p>Given <span class="math-inline">n</span> total objects made of <span class="math-inline">r</span> distinct types with counts <span class="math-inline">n_1, n_2, …, n_r</span> satisfying <span class="math-inline">n_1 + n_2 + ⋯ + n_r = n</span>, the number of distinguishable linear arrangements is:</p>
 <div class="math-block">C(n, n_1, n_2, …, n_r) = (n!) / (n_1! n_2!⋯ n_r!).</div>
 <p><em>Proof:</em> Temporarily label all <span class="math-inline">n</span> objects distinct, giving <span class="math-inline">n!</span> arrangements. Each distinguishable arrangement is overcounted because identical items of type <span class="math-inline">j</span> can be permuted among themselves in <span class="math-inline">n_j!</span> ways without changing the visible pattern. Dividing out <span class="math-inline">∏_j=1^r n_j!</span> removes the overcount. <span class="math-inline">∎</span></p>
-<ol>
+<ol start="4">
 <li><strong>Circular permutations:</strong> Arranging <span class="math-inline">n</span> distinct people around a circular table where only relative seating (rotations considered identical) matters:</li>
 </ol>
 <div class="math-block">(n - 1)!</div>
@@ -386,12 +386,12 @@
 <li><strong>Symmetry:</strong> <span class="math-inline">C(n, k) = C(n, n - k)</span>.</li>
 </ol>
 <p><em>Proof:</em> Choosing <span class="math-inline">k</span> elements to <em>include</em> uniquely determines the <span class="math-inline">n - k</span> elements to <em>exclude</em>.</p>
-<ol>
+<ol start="2">
 <li><strong>Pascal&#x27;s Identity:</strong> For <span class="math-inline">1 ≤ k ≤ n</span>:</li>
 </ol>
 <div class="math-block">C(n, k) = C(n-1, k-1) + C(n-1, k).</div>
 <p><em>Combinatorial proof:</em> Fix one special element <span class="math-inline">x</span> among <span class="math-inline">n</span> items. A <span class="math-inline">k</span>-subset either <strong>contains <span class="math-inline">x</span></strong> (choose the other <span class="math-inline">k-1</span> from <span class="math-inline">n-1</span> in <span class="math-inline">C(n-1, k-1)</span> ways) or <strong>excludes <span class="math-inline">x</span></strong> (choose all <span class="math-inline">k</span> from <span class="math-inline">n-1</span> in <span class="math-inline">C(n-1, k)</span> ways). These cases are disjoint and exhaustive.</p>
-<ol>
+<ol start="3">
 <li><strong>Vandermonde&#x27;s Identity:</strong> For <span class="math-inline">0 ≤ k ≤ m + n</span>:</li>
 </ol>
 <div class="math-block">C(m + n, k) = ∑_j=0^k C(m, j) C(n, k - j).</div>
@@ -423,7 +423,7 @@
 </ol>
 <div class="math-block">C(n + k - 1, k - 1) = C(n + k - 1, n).</div>
 <p><em>Bijection proof:</em> Represent the <span class="math-inline">n</span> items as <span class="math-inline">n</span> stars (<code>*</code>) and separate the <span class="math-inline">k</span> bins using <span class="math-inline">k - 1</span> bars (<code>|</code>). Any sequence of <span class="math-inline">n</span> stars and <span class="math-inline">k - 1</span> bars uniquely specifies how many items go into each bin (stars between bars; adjacent bars mean an empty bin). There are <span class="math-inline">n + k - 1</span> total slots, and choosing which <span class="math-inline">k - 1</span> hold bars gives <span class="math-inline">C(n+k-1, k-1)</span>. <span class="math-inline">∎</span></p>
-<ol>
+<ol start="2">
 <li><strong>Positive integer solutions (<span class="math-inline">x_i ≥ 1</span>, every bin gets at least 1, <span class="math-inline">n ≥ k</span>):</strong></li>
 </ol>
 <div class="math-block">C(n - 1, k - 1).</div>
@@ -437,7 +437,7 @@
 <p><em>(Subtle CS note: These count distinguishable <strong>allocation vectors</strong> <span class="math-inline">(x_1, x_2, x_3, x_4)</span>. In probability, if each job independently chooses a server uniformly at random, the allocation vectors are NOT equally likely; the <span class="math-inline">4^10</span> labeled sequences are!)</em></p>
 <h3 id="ch-02-2-5-sampling-summary-table-and-decision-guide">2.5 Sampling Summary Table and Decision Guide</h3>
 <p>Choosing <span class="math-inline">k</span> objects from a pool of <span class="math-inline">n</span> distinct objects:</p>
-<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th></th><th><strong>Order Matters</strong> (sequence / tuple)</th><th><strong>Order Does Not Matter</strong> (subset / multiset)</th></tr></thead><tbody><tr><td><strong>With Replacement</strong> (repeats allowed)</td><td><span class="math-inline">n^k</span></td><td><span class="math-inline">C(n + k - 1, k)</span> (Stars &amp; Bars)</td></tr><tr><td><strong>Without Replacement</strong> (no repeats)</td><td><span class="math-inline">P(n, k) = (n!) / ((n - k)!)</span></td><td><span class="math-inline">C(n, k) = (n!) / (k! (n - k)!)</span></td></tr></tbody></table></div>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th scope="col"></th><th scope="col"><strong>Order Matters</strong> (sequence / tuple)</th><th scope="col"><strong>Order Does Not Matter</strong> (subset / multiset)</th></tr></thead><tbody><tr><td><strong>With Replacement</strong> (repeats allowed)</td><td><span class="math-inline">n^k</span></td><td><span class="math-inline">C(n + k - 1, k)</span> (Stars &amp; Bars)</td></tr><tr><td><strong>Without Replacement</strong> (no repeats)</td><td><span class="math-inline">P(n, k) = (n!) / ((n - k)!)</span></td><td><span class="math-inline">C(n, k) = (n!) / (k! (n - k)!)</span></td></tr></tbody></table></div>
 <p><em>Watch the variable role in the bottom-right vs top-right:</em> In the top-right cell, we pick <span class="math-inline">k</span> items <em>with repetition</em> from <span class="math-inline">n</span> <em>distinct types</em>, so <span class="math-inline">k</span> acts as the number of stars and <span class="math-inline">n</span> as the number of bins.</p>
 <h4 id="ch-02-quick-decision-flowchart">Quick Decision Flowchart</h4>
 <ol>
@@ -462,7 +462,7 @@
 <li>Count: <span class="math-inline">13 × 4 × 12 × 6 = 3{,}744</span>.</li>
 <li>Probability: <span class="math-inline">(3{,}744) / (2{,}598{,}960) = (6) / (4165) ≈ 0.001441</span> (about 1 in 694 hands).</li>
 </ul>
-<ol>
+<ol start="2">
 <li><strong>Flush</strong> (all 5 cards of the same suit):</li>
 </ol>
 <ul>
@@ -478,7 +478,7 @@
 <p>Therefore <span class="math-inline">P(at least one match) = 1 - (P(365, n)) / (365^n)</span>.</p>
 <p><strong>Useful exponential approximation:</strong> Using <span class="math-inline">1 - x ≈ e^-x</span> for small <span class="math-inline">x</span>:</p>
 <div class="math-block">P(all distinct) ≈ exp (-∑_j=0^n-1 (j) / (365)) = exp (-(n(n-1)) / (730)) ⇒ P(match) ≈ 1 - e^-n(n-1)/730.</div>
-<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Group size <span class="math-inline">n</span></th><th>Exact <span class="math-inline">P(all distinct)</span></th><th>Exact <span class="math-inline">P(match)</span></th><th>Exponential approx</th></tr></thead><tbody><tr><td>10</td><td>0.8831</td><td>0.1169</td><td>0.1160</td></tr><tr><td>22</td><td>0.5243</td><td>0.4757</td><td>0.4689</td></tr><tr><td><strong>23</strong></td><td><strong>0.4927</strong></td><td><strong>0.5073</strong></td><td><strong>0.5000</strong></td></tr><tr><td>30</td><td>0.2937</td><td>0.7063</td><td>0.6963</td></tr><tr><td>50</td><td>0.0296</td><td>0.9704</td><td>0.9651</td></tr><tr><td>70</td><td>0.00084</td><td>0.9992</td><td>0.9987</td></tr></tbody></table></div>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Group size <span class="math-inline">n</span></th><th scope="col">Exact <span class="math-inline">P(all distinct)</span></th><th scope="col">Exact <span class="math-inline">P(match)</span></th><th scope="col">Exponential approx</th></tr></thead><tbody><tr><td>10</td><td>0.8831</td><td>0.1169</td><td>0.1160</td></tr><tr><td>22</td><td>0.5243</td><td>0.4757</td><td>0.4689</td></tr><tr><td><strong>23</strong></td><td><strong>0.4927</strong></td><td><strong>0.5073</strong></td><td><strong>0.5000</strong></td></tr><tr><td>30</td><td>0.2937</td><td>0.7063</td><td>0.6963</td></tr><tr><td>50</td><td>0.0296</td><td>0.9704</td><td>0.9651</td></tr><tr><td>70</td><td>0.00084</td><td>0.9992</td><td>0.9987</td></tr></tbody></table></div>
 <p>With just <strong>23 people</strong>, there are <span class="math-inline">C(23, 2) = 253</span> distinct <em>pairs</em> of people, pushing the match probability past 50%!</p>
 <h4 id="ch-02-solved-example-8-hash-table-collision-preview-cs-applica">Solved Example 8: Hash Table Collision Preview (CS Application)</h4>
 <p>The birthday paradox governs hash collisions directly: hashing <span class="math-inline">k</span> keys uniformly into <span class="math-inline">m</span> buckets has collision probability</p>
@@ -496,7 +496,7 @@
 </ol>
 <div class="math-block">P = ( C(3, 2) · 5^2 · 7) / (12^3) = (525) / (1728) = (175) / (576) ≈ 0.3038.</div>
 <p>(This is the Binomial distribution, Chapter 4.)</p>
-<ol>
+<ol start="2">
 <li><strong>Without replacement:</strong> Unordered subsets of size 3:</li>
 </ol>
 <div class="math-block">P = ( C(5, 2) C(7, 1)) / ( C(12, 3)) = (10 × 7) / (220) = (70) / (220) = (7) / (22) ≈ 0.3182.</div>
@@ -506,7 +506,7 @@
 <li><strong>Overcounting by choosing sequentially without dividing out symmetry:</strong> Picking two cards of the same rank as <span class="math-inline">13 × 4 × 3</span> counts <code>A-spade, A-heart</code> and <code>A-heart, A-spade</code> separately; divide by <span class="math-inline">2!</span> if unordered.</li>
 <li><strong>Mixing ordered numerator with unordered denominator:</strong> Keep both <span class="math-inline">|A|</span> and <span class="math-inline">|S|</span> consistently ordered or consistently unordered.</li>
 <li><strong>Treating indistinguishable stars-and-bars configurations as equally likely in probability:</strong> Only labeled trajectories (<span class="math-inline">k^n</span>) are equally likely when items are dropped independently.</li>
-<li>**Confusing &quot;no match with <em>me</em>&quot; vs &quot;any two people match&quot;:** With 23 people, matching <em>your</em> birthday has probability <span class="math-inline">1 - (364/365)^22 ≈ 0.0586</span>, far below <span class="math-inline">0.5073</span>!</li>
+<li><strong>Confusing &quot;no match with <em>me</em>&quot; vs &quot;any two people match&quot;:</strong> With 23 people, matching <em>your</em> birthday has probability <span class="math-inline">1 - (364/365)^22 ≈ 0.0586</span>, far below <span class="math-inline">0.5073</span>!</li>
 </ol>
 <h3 id="ch-02-2-8-quick-self-check-questions">2.8 Quick Self-Check Questions</h3>
 <ol>
@@ -549,7 +549,7 @@
 <div class="math-block">P(X = c) = lim _ε → 0^+ P(c - ε ≤ X ≤ c + ε) = lim _ε → 0^+ ∫_c - ε^c + ε f_X(x) dx = 0.</div>
 <p><em>Key intuition:</em> Zero probability does <strong>not</strong> mean &quot;impossible&quot; on a continuous space! When a spinner lands somewhere in <span class="math-inline">[0, 1)</span>, it <em>must</em> hit one exact point, yet each individual point carries zero width and zero area. As a direct consequence, strict and non-strict inequalities match:</p>
 <div class="math-block">P(a ≤ X ≤ b) = P(a &lt; X ≤ b) = P(a ≤ X &lt; b) = P(a &lt; X &lt; b).</div>
-<ol>
+<ol start="2">
 <li><strong>Why <span class="math-inline">f_X(x)</span> CAN exceed <span class="math-inline">1</span>:</strong></li>
 </ol>
 <p><span class="math-inline">f_X(x)</span> is probability <strong>per unit length</strong> (density), not a probability! For a very small interval of width <span class="math-inline">dx</span>, <span class="math-inline">P(x ≤ X ≤ x + dx) ≈ f_X(x) dx</span>. As long as <span class="math-inline">f_X(x)</span> stays non-negative and the <strong>total area</strong> equals <span class="math-inline">1</span>, the height <span class="math-inline">f_X(x)</span> can be arbitrarily large (for example, Uniform on <span class="math-inline">[0, 0.2]</span> has constant height <span class="math-inline">f(x) = 5</span>!).</p>
@@ -561,15 +561,15 @@
 <li><strong>Non-decreasing:</strong> If <span class="math-inline">x_1 ≤ x_2</span>, then <span class="math-inline">F_X(x_1) ≤ F_X(x_2)</span>.</li>
 </ol>
 <p><em>Proof:</em> <span class="math-inline">{X ≤ x_1} ⊆ {X ≤ x_2}</span>, so monotonicity (Theorem 1.5) gives <span class="math-inline">P(X ≤ x_1) ≤ P(X ≤ x_2)</span>.</p>
-<ol>
+<ol start="2">
 <li><strong>Limits at infinity:</strong> <span class="math-inline">lim _x → -∞ F_X(x) = 0</span> and <span class="math-inline">lim _x → +∞ F_X(x) = 1</span>.</li>
 </ol>
 <p><em>Proof sketch:</em> As <span class="math-inline">x → -∞</span>, the nested events <span class="math-inline">{X ≤ x}</span> shrink to <span class="math-inline">∅</span>; as <span class="math-inline">x → +∞</span>, they grow to <span class="math-inline">S</span>. By continuity of probability (a consequence of Axiom 3), the limits are <span class="math-inline">P(∅) = 0</span> and <span class="math-inline">P(S) = 1</span>.</p>
-<ol>
+<ol start="3">
 <li><strong>Right-continuity:</strong> <span class="math-inline">lim _h → 0^+ F_X(x + h) = F_X(x)</span> for every <span class="math-inline">x ∈ ℝ</span>.</li>
 </ol>
 <p><em>Proof sketch:</em> The nested events <span class="math-inline">{X ≤ x + 1/n}</span> decrease to <span class="math-inline">⋂_n=1^∞ {X ≤ x + 1/n} = {X ≤ x}</span>, so their probabilities converge to <span class="math-inline">P(X ≤ x) = F_X(x)</span>.</p>
-<ol>
+<ol start="4">
 <li><strong>Interval probability:</strong> For <span class="math-inline">a &lt; b</span>, <span class="math-inline">P(a &lt; X ≤ b) = F_X(b) - F_X(a)</span>.</li>
 </ol>
 <p><em>Proof:</em> <span class="math-inline">{X ≤ b} = {X ≤ a} ∪ {a &lt; X ≤ b}</span> is a disjoint union, so finite additivity gives <span class="math-inline">F_X(b) = F_X(a) + P(a &lt; X ≤ b)</span>.</p>
@@ -655,12 +655,12 @@
 </ol>
 <div class="math-block">M_X^(r)(0) = E[X^r] (r = 1, 2, 3, …).</div>
 <p>In particular, <span class="math-inline">E[X] = M_X&#x27;(0)</span> and <span class="math-inline">E[X^2] = M_X&#x27;&#x27;(0)</span>, so <span class="math-inline">Var(X) = M_X&#x27;&#x27;(0) - (M_X&#x27;(0))^2</span>.</p>
-<ol>
+<ol start="2">
 <li><strong>Linear transformation:</strong> <span class="math-inline">M_aX + b(t) = E[e^t(aX + b)] = e^bt E[e^(at)X] = e^bt M_X(at)</span>.</li>
 <li><strong>Sums of independent RVs:</strong> If <span class="math-inline">X</span> and <span class="math-inline">Y</span> are independent, then <span class="math-inline">e^tX</span> and <span class="math-inline">e^tY</span> are independent, so:</li>
 </ol>
 <div class="math-block">M_X+Y(t) = E[e^tX e^tY] = E[e^tX] E[e^tY] = M_X(t) M_Y(t).</div>
-<ol>
+<ol start="4">
 <li><strong>Uniqueness theorem (stated without proof):</strong> If <span class="math-inline">M_X(t) = M_Y(t) &lt; ∞</span> for all <span class="math-inline">t ∈ (-h, h)</span> with <span class="math-inline">h &gt; 0</span>, then <span class="math-inline">X</span> and <span class="math-inline">Y</span> have the <strong>exact same distribution</strong> (same CDF). This makes MGFs a powerful tool for proving facts like &quot;the sum of independent Poissons is Poisson.&quot;</li>
 </ol>
 <h3 id="ch-03-3-8-solved-numerical-examples">3.8 Solved Numerical Examples</h3>
@@ -695,7 +695,7 @@
 <li><strong>Hat-Check (Matching) Problem:</strong> <span class="math-inline">n</span> guests leave hats and each receives a uniformly random hat back. Let <span class="math-inline">X</span> be the number of guests receiving their <em>own</em> hat. Write <span class="math-inline">X = ∑_i=1^n I_i</span>, where <span class="math-inline">I_i = 1</span> if guest <span class="math-inline">i</span> gets their own hat. Even though the <span class="math-inline">I_i</span> are dependent, <span class="math-inline">E[I_i] = P(guest i matches) = (1) / (n)</span>, so by linearity:</li>
 </ol>
 <div class="math-block">E[X] = ∑_i=1^n (1) / (n) = 1 for every n ≥ 1!</div>
-<ol>
+<ol start="2">
 <li><strong>Coupon Collector (Fair 6-Sided Die):</strong> How many rolls <span class="math-inline">T</span> on average until all 6 faces have appeared at least once? Let <span class="math-inline">T_k</span> be the additional rolls needed to see a <em>new</em> face when <span class="math-inline">k - 1</span> distinct faces have already been seen (<span class="math-inline">k = 1, …, 6</span>). On each roll, success probability is <span class="math-inline">p_k = (7 - k) / (6)</span>, so (using Chapter 4&#x27;s Geometric mean <span class="math-inline">1/p_k</span>) <span class="math-inline">E[T_k] = (6) / (7 - k)</span>. By linearity:</li>
 </ol>
 <div class="math-block">E[T] = ∑_k=1^6 (6) / (7 - k) = 6(1 + (1) / (2) + (1) / (3) + (1) / (4) + (1) / (5) + (1) / (6)) = 6 · (49) / (20) = (147) / (10) = 14.7 rolls.</div>
@@ -705,7 +705,7 @@
 <li><strong>Markov&#x27;s inequality</strong> (uses only <span class="math-inline">X ≥ 0</span> and <span class="math-inline">μ = 50</span>):</li>
 </ol>
 <div class="math-block">P(X ≥ 80) ≤ (50) / (80) = 0.625 (62.5%).</div>
-<ol>
+<ol start="2">
 <li><strong>Chebyshev&#x27;s inequality</strong> (also uses <span class="math-inline">σ = 10</span>; notice <span class="math-inline">X ≥ 80 ⇒ |X - 50| ≥ 30</span>):</li>
 </ol>
 <div class="math-block">P(X ≥ 80) ≤ P(|X - 50| ≥ 30) ≤ (10^2) / (30^2) = (100) / (900) = (1) / (9) ≈ 0.1111 (11.1%).</div>
@@ -789,7 +789,7 @@
 </ul>
 <h3 id="ch-04-4-3-geometric-distribution-mathrm-geom-p">4.3 Geometric Distribution: <span class="math-inline">Geom(p)</span></h3>
 <div class="callout"><p><strong>Convention Alert (CRITICAL!):</strong> Textbooks disagree on whether a Geometric random variable counts the <em>total trials including the first success</em> or only the <em>failures strictly before the first success</em>. Always state which convention you are using!</p></div>
-<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Property</th><th><strong>Convention A: Trials until 1st success</strong> (<span class="math-inline">X</span>)</th><th><strong>Convention B: Failures before 1st success</strong> (<span class="math-inline">Y</span>)</th></tr></thead><tbody><tr><td><strong>Relation</strong></td><td><span class="math-inline">X = Y + 1</span></td><td><span class="math-inline">Y = X - 1</span></td></tr><tr><td><strong>Support</strong></td><td><span class="math-inline">{1, 2, 3, …}</span></td><td><span class="math-inline">{0, 1, 2, …}</span></td></tr><tr><td><strong>PMF</strong></td><td><span class="math-inline">P(X = x) = (1 - p)^x - 1 p</span></td><td><span class="math-inline">P(Y = k) = (1 - p)^k p</span></td></tr><tr><td><strong>CDF</strong></td><td><span class="math-inline">F_X(x) = 1 - (1 - p)^⌊ x ⌋</span> (<span class="math-inline">x ≥ 1</span>)</td><td><span class="math-inline">F_Y(k) = 1 - (1 - p)^⌊ k ⌋ + 1</span> (<span class="math-inline">k ≥ 0</span>)</td></tr><tr><td><strong>Survival</strong></td><td><span class="math-inline">P(X &gt; x) = (1 - p)^x</span> (<span class="math-inline">x = 0, 1, 2, …</span>)</td><td><span class="math-inline">P(Y ≥ k) = (1 - p)^k</span> (<span class="math-inline">k = 0, 1, 2, …</span>)</td></tr><tr><td><strong>Mean</strong></td><td><span class="math-inline">E[X] = (1) / (p)</span></td><td><span class="math-inline">E[Y] = (1 - p) / (p)</span></td></tr><tr><td><strong>Variance</strong></td><td><span class="math-inline">Var(X) = (1 - p) / (p^2)</span></td><td><span class="math-inline">Var(Y) = (1 - p) / (p^2)</span></td></tr><tr><td><strong>Used by</strong></td><td>Penn State STAT 414 (<code>Def. 11.1</code>), Study Hub, B&amp;H &quot;First Success&quot; <span class="math-inline">FS(p)</span>, <code>scipy.stats.geom(p, loc=0)</code></td><td>Blitzstein &amp; Hwang <span class="math-inline">Geom(p)</span>, R <code>dgeom</code>, <code>scipy.stats.geom(p, loc=-1)</code></td></tr></tbody></table></div>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Property</th><th scope="col"><strong>Convention A: Trials until 1st success</strong> (<span class="math-inline">X</span>)</th><th scope="col"><strong>Convention B: Failures before 1st success</strong> (<span class="math-inline">Y</span>)</th></tr></thead><tbody><tr><td><strong>Relation</strong></td><td><span class="math-inline">X = Y + 1</span></td><td><span class="math-inline">Y = X - 1</span></td></tr><tr><td><strong>Support</strong></td><td><span class="math-inline">{1, 2, 3, …}</span></td><td><span class="math-inline">{0, 1, 2, …}</span></td></tr><tr><td><strong>PMF</strong></td><td><span class="math-inline">P(X = x) = (1 - p)^x - 1 p</span></td><td><span class="math-inline">P(Y = k) = (1 - p)^k p</span></td></tr><tr><td><strong>CDF</strong></td><td><span class="math-inline">F_X(x) = 1 - (1 - p)^⌊ x ⌋</span> (<span class="math-inline">x ≥ 1</span>)</td><td><span class="math-inline">F_Y(k) = 1 - (1 - p)^⌊ k ⌋ + 1</span> (<span class="math-inline">k ≥ 0</span>)</td></tr><tr><td><strong>Survival</strong></td><td><span class="math-inline">P(X &gt; x) = (1 - p)^x</span> (<span class="math-inline">x = 0, 1, 2, …</span>)</td><td><span class="math-inline">P(Y ≥ k) = (1 - p)^k</span> (<span class="math-inline">k = 0, 1, 2, …</span>)</td></tr><tr><td><strong>Mean</strong></td><td><span class="math-inline">E[X] = (1) / (p)</span></td><td><span class="math-inline">E[Y] = (1 - p) / (p)</span></td></tr><tr><td><strong>Variance</strong></td><td><span class="math-inline">Var(X) = (1 - p) / (p^2)</span></td><td><span class="math-inline">Var(Y) = (1 - p) / (p^2)</span></td></tr><tr><td><strong>Used by</strong></td><td>Penn State STAT 414 (<code>Def. 11.1</code>), Study Hub, B&amp;H &quot;First Success&quot; <span class="math-inline">FS(p)</span>, <code>scipy.stats.geom(p, loc=0)</code></td><td>Blitzstein &amp; Hwang <span class="math-inline">Geom(p)</span>, R <code>dgeom</code>, <code>scipy.stats.geom(p, loc=-1)</code></td></tr></tbody></table></div>
 <p>Notice that <strong>variance is identical</strong> under both conventions because shifting by <span class="math-inline">+1</span> leaves variance unchanged. Below we use <strong>Convention A (<span class="math-inline">X ∈ {1, 2, …}</span>)</strong> as our primary form (matching existing Study Hub notes and STAT 414).</p>
 <ul>
 <li><strong>Conditions:</strong> Independent Bernoulli trials with constant <span class="math-inline">p ∈ (0, 1)</span>, continuing until the <strong>first success</strong> occurs (number of trials is random, not fixed!).</li>
@@ -915,7 +915,7 @@
 <li><span class="math-inline">P(X = 3) = (e^-4 4^3) / (3!) = (64 e^-4) / (6) ≈ 0.1954</span>.</li>
 <li><span class="math-inline">P(X ≥ 2) = 1 - P(X=0) - P(X=1) = 1 - e^-4(1 + 4) = 1 - 5e^-4 ≈ 0.9084</span>.</li>
 </ul>
-<ol>
+<ol start="2">
 <li><strong>In 2 seconds (<span class="math-inline">λ = 4 × 2 = 8</span>):</strong></li>
 </ol>
 <ul>
@@ -923,10 +923,10 @@
 </ul>
 <h4 id="ch-04-solved-example-9-poisson-approximation-to-binomial-defec">Solved Example 9: Poisson Approximation to Binomial (Defective Bulbs)</h4>
 <p>Matching Penn State STAT 414 (<code>Ex. 12.3</code>), suppose <span class="math-inline">5%</span> of bulbs are defective (<span class="math-inline">p = 0.05</span>) and we inspect <span class="math-inline">n = 100</span> bulbs independently. Find <span class="math-inline">P(X ≤ 3)</span>. Set <span class="math-inline">λ = np = 100(0.05) = 5</span>:</p>
-<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th><span class="math-inline">k</span></th><th>Exact <span class="math-inline">Bin(100, 0.05)</span></th><th>Approx <span class="math-inline">Pois(5)</span></th></tr></thead><tbody><tr><td>0</td><td>0.005921</td><td>0.006738</td></tr><tr><td>1</td><td>0.031161</td><td>0.033690</td></tr><tr><td>2</td><td>0.081182</td><td>0.084224</td></tr><tr><td>3</td><td>0.139576</td><td>0.140374</td></tr><tr><td><strong>Sum <span class="math-inline">P(X ≤ 3)</span></strong></td><td><strong>0.257839</strong></td><td><strong>0.265026</strong></td></tr></tbody></table></div>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th scope="col"><span class="math-inline">k</span></th><th scope="col">Exact <span class="math-inline">Bin(100, 0.05)</span></th><th scope="col">Approx <span class="math-inline">Pois(5)</span></th></tr></thead><tbody><tr><td>0</td><td>0.005921</td><td>0.006738</td></tr><tr><td>1</td><td>0.031161</td><td>0.033690</td></tr><tr><td>2</td><td>0.081182</td><td>0.084224</td></tr><tr><td>3</td><td>0.139576</td><td>0.140374</td></tr><tr><td><strong>Sum <span class="math-inline">P(X ≤ 3)</span></strong></td><td><strong>0.257839</strong></td><td><strong>0.265026</strong></td></tr></tbody></table></div>
 <p>The absolute error is <span class="math-inline">0.007187</span> (only <span class="math-inline">0.72</span> percentage points)!</p>
 <h3 id="ch-04-4-7-master-comparison-table-how-to-distinguish-similar-d">4.7 Master Comparison Table &amp; How to Distinguish Similar Distributions</h3>
-<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Distribution</th><th>Support</th><th>Random Quantity</th><th>Replacement / Independence</th><th><span class="math-inline">E[X]</span></th><th><span class="math-inline">Var(X)</span></th></tr></thead><tbody><tr><td><span class="math-inline">Bernoulli(p)</span></td><td><span class="math-inline">{0, 1}</span></td><td>1 trial outcome</td><td>Single trial</td><td><span class="math-inline">p</span></td><td><span class="math-inline">p(1-p)</span></td></tr><tr><td><span class="math-inline">Bin(n, p)</span></td><td><span class="math-inline">{0, …, n}</span></td><td># successes in fixed <span class="math-inline">n</span></td><td>Indep. / with replacement</td><td><span class="math-inline">np</span></td><td><span class="math-inline">np(1-p)</span></td></tr><tr><td><span class="math-inline">Geom(p)</span> (Conv. A)</td><td><span class="math-inline">{1, 2, …}</span></td><td>Trials to 1st success</td><td>Indep. trials, random <span class="math-inline">n</span></td><td><span class="math-inline">1/p</span></td><td><span class="math-inline">(1-p)/p^2</span></td></tr><tr><td><span class="math-inline">NegBin(r, p)</span> (Conv. A)</td><td><span class="math-inline">{r, r+1, …}</span></td><td>Trials to <span class="math-inline">r</span>-th success</td><td>Indep. trials, random <span class="math-inline">n</span></td><td><span class="math-inline">r/p</span></td><td><span class="math-inline">r(1-p)/p^2</span></td></tr><tr><td><span class="math-inline">HyperGeom(N, K, n)</span></td><td>bounded subset</td><td># successes in sample <span class="math-inline">n</span></td><td><strong>Without</strong> replacement</td><td><span class="math-inline">nK/N</span></td><td><span class="math-inline">n(K) / (N)(1-(K) / (N))(N-n) / (N-1)</span></td></tr><tr><td><span class="math-inline">Pois(λ)</span></td><td><span class="math-inline">{0, 1, 2, …}</span></td><td># events in fixed interval</td><td>Indep. rare arrivals, no fixed <span class="math-inline">n</span></td><td><span class="math-inline">λ</span></td><td><span class="math-inline">λ</span></td></tr></tbody></table></div>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Distribution</th><th scope="col">Support</th><th scope="col">Random Quantity</th><th scope="col">Replacement / Independence</th><th scope="col"><span class="math-inline">E[X]</span></th><th scope="col"><span class="math-inline">Var(X)</span></th></tr></thead><tbody><tr><td><span class="math-inline">Bernoulli(p)</span></td><td><span class="math-inline">{0, 1}</span></td><td>1 trial outcome</td><td>Single trial</td><td><span class="math-inline">p</span></td><td><span class="math-inline">p(1-p)</span></td></tr><tr><td><span class="math-inline">Bin(n, p)</span></td><td><span class="math-inline">{0, …, n}</span></td><td># successes in fixed <span class="math-inline">n</span></td><td>Indep. / with replacement</td><td><span class="math-inline">np</span></td><td><span class="math-inline">np(1-p)</span></td></tr><tr><td><span class="math-inline">Geom(p)</span> (Conv. A)</td><td><span class="math-inline">{1, 2, …}</span></td><td>Trials to 1st success</td><td>Indep. trials, random <span class="math-inline">n</span></td><td><span class="math-inline">1/p</span></td><td><span class="math-inline">(1-p)/p^2</span></td></tr><tr><td><span class="math-inline">NegBin(r, p)</span> (Conv. A)</td><td><span class="math-inline">{r, r+1, …}</span></td><td>Trials to <span class="math-inline">r</span>-th success</td><td>Indep. trials, random <span class="math-inline">n</span></td><td><span class="math-inline">r/p</span></td><td><span class="math-inline">r(1-p)/p^2</span></td></tr><tr><td><span class="math-inline">HyperGeom(N, K, n)</span></td><td>bounded subset</td><td># successes in sample <span class="math-inline">n</span></td><td><strong>Without</strong> replacement</td><td><span class="math-inline">nK/N</span></td><td><span class="math-inline">n(K) / (N)(1-(K) / (N))(N-n) / (N-1)</span></td></tr><tr><td><span class="math-inline">Pois(λ)</span></td><td><span class="math-inline">{0, 1, 2, …}</span></td><td># events in fixed interval</td><td>Indep. rare arrivals, no fixed <span class="math-inline">n</span></td><td><span class="math-inline">λ</span></td><td><span class="math-inline">λ</span></td></tr></tbody></table></div>
 <h4 id="ch-04-how-to-pick-the-right-distribution-diagnostic-pairs">How to Pick the Right Distribution (Diagnostic Pairs)</h4>
 <ol>
 <li><strong>Binomial vs. Hypergeometric:</strong> Both count successes in a fixed sample of size <span class="math-inline">n</span>. Ask: <em>Is sampling with replacement (or from an effectively infinite population, <span class="math-inline">n/N ≤ 0.05</span>)?</em> Yes <span class="math-inline">→</span> Binomial. No (finite <span class="math-inline">N</span>, no replacement) <span class="math-inline">→</span> Hypergeometric.</li>
@@ -1014,7 +1014,7 @@
 <li><span class="math-inline">P(T &gt; 1) = e^-3 ≈ 0.0498</span> (5.0%).</li>
 <li>Given no ticket arrived in the first hour, <span class="math-inline">P(T &gt; 1.5 | T &gt; 1) = P(T &gt; 0.5) = e^-1.5 ≈ 0.2231</span>.</li>
 </ul>
-<ol>
+<ol start="2">
 <li>A series system uses two independent components with failure rates <span class="math-inline">λ_1 = 0.02</span>/day and <span class="math-inline">λ_2 = 0.03</span>/day. The time to first failure is <span class="math-inline">M ∼ Exp(0.05)</span>:</li>
 </ol>
 <ul>
@@ -1073,7 +1073,7 @@
 <li><strong>Probability between 60 and 80:</strong> <span class="math-inline">z_1 = (60 - 72) / (8) = -1.5</span>, <span class="math-inline">z_2 = (80 - 72) / (8) = 1.0</span>.</li>
 </ol>
 <div class="math-block">P(60 ≤ X ≤ 80) = Φ(1.0) - Φ(-1.5) ≈ 0.8413 - 0.0668 = 0.7745 (77.5%).</div>
-<ol>
+<ol start="3">
 <li><strong>Cutoff for the top 10% (90th percentile):</strong> Find <span class="math-inline">z_0.10</span> with <span class="math-inline">Φ(z) = 0.90 ⇒ z ≈ 1.2816</span>.</li>
 </ol>
 <div class="math-block">x = μ + zσ = 72 + 1.2816(8) ≈ 82.25.</div>
@@ -1086,7 +1086,7 @@
 </ul>
 <h4 id="ch-05-why-the-pm-0-5-continuity-correction-matters">Why the <span class="math-inline">± 0.5</span> Continuity Correction Matters</h4>
 <p>A discrete histogram places a unit-width bar centered at each integer <span class="math-inline">k</span>, spanning <span class="math-inline">[k - 0.5, k + 0.5]</span>. Treating a discrete probability <span class="math-inline">P(X = k)</span> as a single point on a Normal curve would give <span class="math-inline">0</span>! Including the full bar width gives:</p>
-<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Discrete Probability (integer <span class="math-inline">a, b, k</span>)</th><th>Continuity-Corrected Normal Approximation</th></tr></thead><tbody><tr><td><span class="math-inline">P(X = k)</span></td><td><span class="math-inline">P(k - 0.5 ≤ Y ≤ k + 0.5)</span></td></tr><tr><td><span class="math-inline">P(X ≤ k)</span></td><td><span class="math-inline">P(Y ≤ k + 0.5)</span></td></tr><tr><td><span class="math-inline">P(X &lt; k)</span> (i.e., <span class="math-inline">X ≤ k - 1</span>)</td><td><span class="math-inline">P(Y ≤ k - 0.5)</span></td></tr><tr><td><span class="math-inline">P(X ≥ k)</span></td><td><span class="math-inline">P(Y ≥ k - 0.5)</span></td></tr><tr><td><span class="math-inline">P(X &gt; k)</span> (i.e., <span class="math-inline">X ≥ k + 1</span>)</td><td><span class="math-inline">P(Y ≥ k + 0.5)</span></td></tr><tr><td><span class="math-inline">P(a ≤ X ≤ b)</span></td><td><span class="math-inline">P(a - 0.5 ≤ Y ≤ b + 0.5)</span></td></tr></tbody></table></div>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Discrete Probability (integer <span class="math-inline">a, b, k</span>)</th><th scope="col">Continuity-Corrected Normal Approximation</th></tr></thead><tbody><tr><td><span class="math-inline">P(X = k)</span></td><td><span class="math-inline">P(k - 0.5 ≤ Y ≤ k + 0.5)</span></td></tr><tr><td><span class="math-inline">P(X ≤ k)</span></td><td><span class="math-inline">P(Y ≤ k + 0.5)</span></td></tr><tr><td><span class="math-inline">P(X &lt; k)</span> (i.e., <span class="math-inline">X ≤ k - 1</span>)</td><td><span class="math-inline">P(Y ≤ k - 0.5)</span></td></tr><tr><td><span class="math-inline">P(X ≥ k)</span></td><td><span class="math-inline">P(Y ≥ k - 0.5)</span></td></tr><tr><td><span class="math-inline">P(X &gt; k)</span> (i.e., <span class="math-inline">X ≥ k + 1</span>)</td><td><span class="math-inline">P(Y ≥ k + 0.5)</span></td></tr><tr><td><span class="math-inline">P(a ≤ X ≤ b)</span></td><td><span class="math-inline">P(a - 0.5 ≤ Y ≤ b + 0.5)</span></td></tr></tbody></table></div>
 <h4 id="ch-05-solved-example-5-fair-coin-tosses-with-vs-without-contin">Solved Example 5: Fair Coin Tosses (With vs. Without Continuity Correction)</h4>
 <p>Toss a fair coin <span class="math-inline">n = 100</span> times: <span class="math-inline">X ∼ Bin(100, 0.5)</span>, so <span class="math-inline">μ = 50</span>, <span class="math-inline">σ = √(100(0.5)(0.5)) = 5</span>. (Here <span class="math-inline">np = n(1-p) = 50 ≫ 10</span>.)</p>
 <ol>
@@ -1097,7 +1097,7 @@
 <li><strong>Normal WITH continuity correction:</strong> <span class="math-inline">P(44.5 ≤ Y ≤ 55.5) = Φ(1.1) - Φ(-1.1) = 0.728668</span> (error: <span class="math-inline">0.00008</span>!).</li>
 <li><strong>Normal WITHOUT continuity correction:</strong> <span class="math-inline">P(45 ≤ Y ≤ 55) = Φ(1.0) - Φ(-1.0) = 0.682689</span> (off by 4.6 percentage points!).</li>
 </ul>
-<ol>
+<ol start="2">
 <li><strong><span class="math-inline">P(X = 50)</span>:</strong></li>
 </ol>
 <ul>
@@ -1113,9 +1113,9 @@
 </ul>
 <h3 id="ch-05-5-5-extensions-flagged-beyond-first-pass-core">5.5 Extensions (Flagged: Beyond First-Pass Core)</h3>
 <p>These continuous families appear in later Probability &amp; Mathematical Statistics units (STAT 414 Lessons 15, 23, 26; MIT 18.05 Classes 15, 18, 19) and are summarized here for reference:</p>
-<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Distribution</th><th>Key Relationship / Definition</th><th>Mean</th><th>Variance</th><th>Typical Use</th></tr></thead><tbody><tr><td><strong>Gamma(<span class="math-inline">α, λ</span>)</strong> (rate)</td><td>Sum of <span class="math-inline">α</span> i.i.d. <span class="math-inline">Exp(λ)</span> when <span class="math-inline">α ∈ ℤ^+</span> (Erlang). Uses <span class="math-inline">Γ(α) = ∫_0^∞ u^α-1 e^-u du</span>.</td><td><span class="math-inline">α/λ</span></td><td><span class="math-inline">α/λ^2</span></td><td>Wait time for <span class="math-inline">α</span>-th Poisson event</td></tr><tr><td><strong>Chi-Square (<span class="math-inline">χ^2_ν</span>)</strong></td><td><span class="math-inline">Z_1^2 + ⋯ + Z_ν^2</span> for i.i.d. <span class="math-inline">N(0,1)</span>; equals <span class="math-inline">Gamma(ν/2, 1/2)</span></td><td><span class="math-inline">ν</span></td><td><span class="math-inline">2ν</span></td><td>Sample variance <span class="math-inline">S^2</span>, goodness-of-fit tests</td></tr><tr><td><strong>Student&#x27;s <span class="math-inline">t(ν)</span></strong></td><td><span class="math-inline">Z / √(χ^2_ν / ν)</span> (independent <span class="math-inline">Z, χ^2_ν</span>); symmetric, heavier tails than <span class="math-inline">N(0,1)</span>, converges to <span class="math-inline">N(0,1)</span> as <span class="math-inline">ν → ∞</span></td><td><span class="math-inline">0</span> (<span class="math-inline">ν &gt; 1</span>)</td><td><span class="math-inline">(ν) / (ν-2)</span> (<span class="math-inline">ν &gt; 2</span>)</td><td>Confidence intervals &amp; tests when <span class="math-inline">σ</span> is unknown</td></tr><tr><td><strong>Beta / <span class="math-inline">F</span></strong></td><td>Beta lives on <span class="math-inline">[0, 1]</span> (conjugate prior for Bernoulli/Binomial); <span class="math-inline">F_ν_1, ν_2</span> is ratio of scaled <span class="math-inline">χ^2</span> RVs</td><td>varies</td><td>varies</td><td>Bayesian inference, ANOVA / variance ratios</td></tr></tbody></table></div>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Distribution</th><th scope="col">Key Relationship / Definition</th><th scope="col">Mean</th><th scope="col">Variance</th><th scope="col">Typical Use</th></tr></thead><tbody><tr><td><strong>Gamma(<span class="math-inline">α, λ</span>)</strong> (rate)</td><td>Sum of <span class="math-inline">α</span> i.i.d. <span class="math-inline">Exp(λ)</span> when <span class="math-inline">α ∈ ℤ^+</span> (Erlang). Uses <span class="math-inline">Γ(α) = ∫_0^∞ u^α-1 e^-u du</span>.</td><td><span class="math-inline">α/λ</span></td><td><span class="math-inline">α/λ^2</span></td><td>Wait time for <span class="math-inline">α</span>-th Poisson event</td></tr><tr><td><strong>Chi-Square (<span class="math-inline">χ^2_ν</span>)</strong></td><td><span class="math-inline">Z_1^2 + ⋯ + Z_ν^2</span> for i.i.d. <span class="math-inline">N(0,1)</span>; equals <span class="math-inline">Gamma(ν/2, 1/2)</span></td><td><span class="math-inline">ν</span></td><td><span class="math-inline">2ν</span></td><td>Sample variance <span class="math-inline">S^2</span>, goodness-of-fit tests</td></tr><tr><td><strong>Student&#x27;s <span class="math-inline">t(ν)</span></strong></td><td><span class="math-inline">Z / √(χ^2_ν / ν)</span> (independent <span class="math-inline">Z, χ^2_ν</span>); symmetric, heavier tails than <span class="math-inline">N(0,1)</span>, converges to <span class="math-inline">N(0,1)</span> as <span class="math-inline">ν → ∞</span></td><td><span class="math-inline">0</span> (<span class="math-inline">ν &gt; 1</span>)</td><td><span class="math-inline">(ν) / (ν-2)</span> (<span class="math-inline">ν &gt; 2</span>)</td><td>Confidence intervals &amp; tests when <span class="math-inline">σ</span> is unknown</td></tr><tr><td><strong>Beta / <span class="math-inline">F</span></strong></td><td>Beta lives on <span class="math-inline">[0, 1]</span> (conjugate prior for Bernoulli/Binomial); <span class="math-inline">F_ν_1, ν_2</span> is ratio of scaled <span class="math-inline">χ^2</span> RVs</td><td>varies</td><td>varies</td><td>Bayesian inference, ANOVA / variance ratios</td></tr></tbody></table></div>
 <h3 id="ch-05-5-6-master-comparison-table-core-continuous-distribution">5.6 Master Comparison Table (Core Continuous Distributions)</h3>
-<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Distribution</th><th>Support</th><th>PDF <span class="math-inline">f(x)</span></th><th>CDF <span class="math-inline">F(x)</span></th><th><span class="math-inline">E[X]</span></th><th><span class="math-inline">Var(X)</span></th><th>Defining Property</th></tr></thead><tbody><tr><td><span class="math-inline">U(a, b)</span></td><td><span class="math-inline">[a, b]</span></td><td><span class="math-inline">(1) / (b-a)</span></td><td><span class="math-inline">(x-a) / (b-a)</span></td><td><span class="math-inline">(a+b) / (2)</span></td><td><span class="math-inline">((b-a)^2) / (12)</span></td><td>Equal density everywhere</td></tr><tr><td><span class="math-inline">Exp(λ)</span> (rate)</td><td><span class="math-inline">[0, ∞)</span></td><td><span class="math-inline">λ e^-λ x</span></td><td><span class="math-inline">1 - e^-λ x</span></td><td><span class="math-inline">1/λ</span></td><td><span class="math-inline">1/λ^2</span></td><td>Memoryless; Poisson wait</td></tr><tr><td><span class="math-inline">N(μ, σ^2)</span></td><td><span class="math-inline">(-∞, ∞)</span></td><td><span class="math-inline">(1) / (σ√(2π)) e^-((x-μ)^2) / (2σ^2)</span></td><td><span class="math-inline">Φ((x-μ) / (σ))</span></td><td><span class="math-inline">μ</span></td><td><span class="math-inline">σ^2</span></td><td>Symmetric bell; CLT limit</td></tr></tbody></table></div>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Distribution</th><th scope="col">Support</th><th scope="col">PDF <span class="math-inline">f(x)</span></th><th scope="col">CDF <span class="math-inline">F(x)</span></th><th scope="col"><span class="math-inline">E[X]</span></th><th scope="col"><span class="math-inline">Var(X)</span></th><th scope="col">Defining Property</th></tr></thead><tbody><tr><td><span class="math-inline">U(a, b)</span></td><td><span class="math-inline">[a, b]</span></td><td><span class="math-inline">(1) / (b-a)</span></td><td><span class="math-inline">(x-a) / (b-a)</span></td><td><span class="math-inline">(a+b) / (2)</span></td><td><span class="math-inline">((b-a)^2) / (12)</span></td><td>Equal density everywhere</td></tr><tr><td><span class="math-inline">Exp(λ)</span> (rate)</td><td><span class="math-inline">[0, ∞)</span></td><td><span class="math-inline">λ e^-λ x</span></td><td><span class="math-inline">1 - e^-λ x</span></td><td><span class="math-inline">1/λ</span></td><td><span class="math-inline">1/λ^2</span></td><td>Memoryless; Poisson wait</td></tr><tr><td><span class="math-inline">N(μ, σ^2)</span></td><td><span class="math-inline">(-∞, ∞)</span></td><td><span class="math-inline">(1) / (σ√(2π)) e^-((x-μ)^2) / (2σ^2)</span></td><td><span class="math-inline">Φ((x-μ) / (σ))</span></td><td><span class="math-inline">μ</span></td><td><span class="math-inline">σ^2</span></td><td>Symmetric bell; CLT limit</td></tr></tbody></table></div>
 <h3 id="ch-05-5-7-common-mistakes-pitfalls">5.7 Common Mistakes &amp; Pitfalls</h3>
 <ol>
 <li><strong>Confusing variance <span class="math-inline">σ^2</span> with standard deviation <span class="math-inline">σ</span> in <span class="math-inline">N(μ, σ^2)</span>:</strong> In <span class="math-inline">N(72, 64)</span>, <span class="math-inline">σ = 8</span>, not <span class="math-inline">64</span>!</li>
@@ -1132,7 +1132,7 @@
 </ol></div><div class="ch-pager"><button type="button" class="btn btn-sm" data-show-ch="ch-04">&larr; 04. Previous</button><button type="button" class="btn btn-sm btn-primary" data-show-ch="ch-06">Next: 06 &rarr;</button></div></article><article class="chapter-article" id="ch-06"><div class="ch-topbar"><div><span class="badge badge-muted">Chapter 06 of 6</span><h2>Chapter 6: Joint Distributions, Limit Theorems, and Statistical Inference</h2></div><div class="ch-tools"><select class="status-select" data-ch-status="probability-statistics/06-joint-distributions-and-statistics.md" data-val="not-started" aria-label="Status for Chapter 6: Joint Distributions, Limit Theorems, and Statistical Inference"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="completed">Completed</option></select><a class="btn btn-sm" href="../content/probability-statistics/06-joint-distributions-and-statistics.md" download>Download .md</a></div></div><div class="ch-toc"><div class="ch-toc-title">In this chapter</div><ul class="ch-toc-list"><li><a href="#ch-06-6-1-joint-marginal-and-conditional-distributions">6.1 Joint, Marginal, and Conditional Distributions</a></li><li><a href="#ch-06-6-2-covariance-correlation-and-mathrm-var-x-y">6.2 Covariance, Correlation, and <span class="math-inline">Var(X + Y)</span></a></li><li><a href="#ch-06-6-3-transformations-of-a-single-random-variable-y-g-x">6.3 Transformations of a Single Random Variable: <span class="math-inline">Y = g(X)</span></a></li><li><a href="#ch-06-6-4-sampling-distributions-and-bessel-s-correction">6.4 Sampling Distributions and Bessel&#x27;s Correction</a></li><li><a href="#ch-06-6-5-weak-law-of-large-numbers-wlln-and-central-limit-the">6.5 Weak Law of Large Numbers (WLLN) and Central Limit Theorem (CLT)</a></li><li><a href="#ch-06-6-6-point-estimation-and-maximum-likelihood-mle">6.6 Point Estimation and Maximum Likelihood (MLE)</a></li><li><a href="#ch-06-6-7-confidence-intervals-z-and-t">6.7 Confidence Intervals (Z and t)</a></li><li><a href="#ch-06-6-8-hypothesis-testing-foundations-nhst">6.8 Hypothesis Testing Foundations (NHST)</a></li><li><a href="#ch-06-6-9-common-mistakes-pitfalls">6.9 Common Mistakes &amp; Pitfalls</a></li><li><a href="#ch-06-6-10-quick-self-check-questions">6.10 Quick Self-Check Questions</a></li></ul></div><div class="prose"><div class="callout"><p><strong>Prerequisites:</strong> Chapters 1 to 5, multivariable calculus basics (double integrals, partial derivatives) for continuous joint PDFs. <strong>Primary Alignment:</strong> Penn State STAT 414 (Lessons 17, 18, 19, 20, 22, 24, 26, 27); MIT 18.05 (Classes 6b, 7, 10, 17-18, 22-23); Blitzstein &amp; Hwang (Chapters 7, 8, 9, 10).</p></div>
 <h3 id="ch-06-6-1-joint-marginal-and-conditional-distributions">6.1 Joint, Marginal, and Conditional Distributions</h3>
 <p>When two random variables <span class="math-inline">X</span> and <span class="math-inline">Y</span> live on the same probability space, their simultaneous behavior is governed by their <strong>joint distribution</strong>:</p>
-<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Concept</th><th>Discrete (<span class="math-inline">X, Y</span>)</th><th>Continuous (<span class="math-inline">X, Y</span>)</th></tr></thead><tbody><tr><td><strong>Joint function</strong></td><td><span class="math-inline">p(x, y) = P(X = x, Y = y) ≥ 0</span></td><td><span class="math-inline">f(x, y) ≥ 0</span></td></tr><tr><td><strong>Normalization</strong></td><td><span class="math-inline">∑_x ∑_y p(x, y) = 1</span></td><td><span class="math-inline">∫_-∞^∞∫_-∞^∞ f(x, y) dx dy = 1</span></td></tr><tr><td><strong>Region probability</strong></td><td><span class="math-inline">P((X, Y) ∈ R) = ∑_(x,y)∈ R p(x, y)</span></td><td><span class="math-inline">P((X, Y) ∈ R) = ∬_R f(x, y) dx dy</span></td></tr><tr><td><strong>Marginal of <span class="math-inline">X</span></strong></td><td><span class="math-inline">p_X(x) = ∑_y p(x, y)</span></td><td><span class="math-inline">f_X(x) = ∫_-∞^∞ f(x, y) dy</span></td></tr><tr><td><strong>Marginal of <span class="math-inline">Y</span></strong></td><td><span class="math-inline">p_Y(y) = ∑_x p(x, y)</span></td><td><span class="math-inline">f_Y(y) = ∫_-∞^∞ f(x, y) dx</span></td></tr><tr><td><strong>Conditional of <span class="math-inline">X | Y = y</span></strong></td><td><span class="math-inline">p_X | Y(x | y) = (p(x, y)) / (p_Y(y))</span> (<span class="math-inline">p_Y(y) &gt; 0</span>)</td><td><span class="math-inline">f_X | Y(x | y) = (f(x, y)) / (f_Y(y))</span> (<span class="math-inline">f_Y(y) &gt; 0</span>)</td></tr></tbody></table></div>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Concept</th><th scope="col">Discrete (<span class="math-inline">X, Y</span>)</th><th scope="col">Continuous (<span class="math-inline">X, Y</span>)</th></tr></thead><tbody><tr><td><strong>Joint function</strong></td><td><span class="math-inline">p(x, y) = P(X = x, Y = y) ≥ 0</span></td><td><span class="math-inline">f(x, y) ≥ 0</span></td></tr><tr><td><strong>Normalization</strong></td><td><span class="math-inline">∑_x ∑_y p(x, y) = 1</span></td><td><span class="math-inline">∫_-∞^∞∫_-∞^∞ f(x, y) dx dy = 1</span></td></tr><tr><td><strong>Region probability</strong></td><td><span class="math-inline">P((X, Y) ∈ R) = ∑_(x,y)∈ R p(x, y)</span></td><td><span class="math-inline">P((X, Y) ∈ R) = ∬_R f(x, y) dx dy</span></td></tr><tr><td><strong>Marginal of <span class="math-inline">X</span></strong></td><td><span class="math-inline">p_X(x) = ∑_y p(x, y)</span></td><td><span class="math-inline">f_X(x) = ∫_-∞^∞ f(x, y) dy</span></td></tr><tr><td><strong>Marginal of <span class="math-inline">Y</span></strong></td><td><span class="math-inline">p_Y(y) = ∑_x p(x, y)</span></td><td><span class="math-inline">f_Y(y) = ∫_-∞^∞ f(x, y) dx</span></td></tr><tr><td><strong>Conditional of <span class="math-inline">X | Y = y</span></strong></td><td><span class="math-inline">p_X | Y(x | y) = (p(x, y)) / (p_Y(y))</span> (<span class="math-inline">p_Y(y) &gt; 0</span>)</td><td><span class="math-inline">f_X | Y(x | y) = (f(x, y)) / (f_Y(y))</span> (<span class="math-inline">f_Y(y) &gt; 0</span>)</td></tr></tbody></table></div>
 <p><em>(Intuition: &quot;Marginalizing&quot; sums or integrates out the unwanted variable. Notice that for continuous RVs, <span class="math-inline">P(Y = y) = 0</span>, yet the conditional density <span class="math-inline">f_X | Y(x | y) = f(x, y)/f_Y(y)</span> is still a valid density in <span class="math-inline">x</span> because <span class="math-inline">∫ f(x, y) dx = f_Y(y)</span>.)</em></p>
 <ul>
 <li><strong>2D LOTUS:</strong> <span class="math-inline">E[g(X, Y)] = ∑_x ∑_y g(x, y) p(x, y)</span> (discrete) or <span class="math-inline">∬ g(x, y) f(x, y) dx dy</span> (continuous).</li>
@@ -1181,7 +1181,7 @@
 <p><strong>Takeaway:</strong> <span class="math-inline">ρ_XY = 0</span> only rules out a <em>linear</em> relationship; nonlinear dependence can still be total. Also remember <strong>correlation <span class="math-inline">≠</span> causation</strong> (confounders or reverse causality can produce high <span class="math-inline">|ρ|</span>).</p>
 <h4 id="ch-06-solved-example-1-joint-discrete-pmf-table">Solved Example 1: Joint Discrete PMF Table</h4>
 <p>Let <span class="math-inline">(X, Y)</span> have support <span class="math-inline">{0, 1} × {1, 2, 3}</span> with joint PMF:</p>
-<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th><span class="math-inline">X ∖ Y</span></th><th><span class="math-inline">y = 1</span></th><th><span class="math-inline">y = 2</span></th><th><span class="math-inline">y = 3</span></th><th>Marginal <span class="math-inline">p_X(x)</span></th></tr></thead><tbody><tr><td><span class="math-inline">x = 0</span></td><td><span class="math-inline">0.1</span></td><td><span class="math-inline">0.2</span></td><td><span class="math-inline">0.1</span></td><td><strong><span class="math-inline">0.4</span> (<span class="math-inline">2/5</span>)</strong></td></tr><tr><td><span class="math-inline">x = 1</span></td><td><span class="math-inline">0.1</span></td><td><span class="math-inline">0.2</span></td><td><span class="math-inline">0.3</span></td><td><strong><span class="math-inline">0.6</span> (<span class="math-inline">3/5</span>)</strong></td></tr><tr><td><strong>Marginal <span class="math-inline">p_Y(y)</span></strong></td><td><strong><span class="math-inline">0.2</span> (<span class="math-inline">1/5</span>)</strong></td><td><strong><span class="math-inline">0.4</span> (<span class="math-inline">2/5</span>)</strong></td><td><strong><span class="math-inline">0.4</span> (<span class="math-inline">2/5</span>)</strong></td><td><strong><span class="math-inline">1.0</span></strong></td></tr></tbody></table></div>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th scope="col"><span class="math-inline">X ∖ Y</span></th><th scope="col"><span class="math-inline">y = 1</span></th><th scope="col"><span class="math-inline">y = 2</span></th><th scope="col"><span class="math-inline">y = 3</span></th><th scope="col">Marginal <span class="math-inline">p_X(x)</span></th></tr></thead><tbody><tr><td><span class="math-inline">x = 0</span></td><td><span class="math-inline">0.1</span></td><td><span class="math-inline">0.2</span></td><td><span class="math-inline">0.1</span></td><td><strong><span class="math-inline">0.4</span> (<span class="math-inline">2/5</span>)</strong></td></tr><tr><td><span class="math-inline">x = 1</span></td><td><span class="math-inline">0.1</span></td><td><span class="math-inline">0.2</span></td><td><span class="math-inline">0.3</span></td><td><strong><span class="math-inline">0.6</span> (<span class="math-inline">3/5</span>)</strong></td></tr><tr><td><strong>Marginal <span class="math-inline">p_Y(y)</span></strong></td><td><strong><span class="math-inline">0.2</span> (<span class="math-inline">1/5</span>)</strong></td><td><strong><span class="math-inline">0.4</span> (<span class="math-inline">2/5</span>)</strong></td><td><strong><span class="math-inline">0.4</span> (<span class="math-inline">2/5</span>)</strong></td><td><strong><span class="math-inline">1.0</span></strong></td></tr></tbody></table></div>
 <ol>
 <li><strong>Conditional:</strong> <span class="math-inline">P(Y = 2 | X = 1) = (0.2) / (0.6) = (1) / (3)</span>.</li>
 <li><strong>Independence check:</strong> <span class="math-inline">p(1, 3) = 0.3 ≠ p_X(1)p_Y(3) = (0.6)(0.4) = 0.24 ⇒</span> <strong>dependent</strong>.</li>
@@ -1191,7 +1191,7 @@
 <li><span class="math-inline">E[X] = 0(0.4) + 1(0.6) = 3/5 = 0.6</span>; <span class="math-inline">Var(X) = (0.6)(0.4) = 6/25 = 0.24</span>.</li>
 <li><span class="math-inline">E[Y] = 1(0.2) + 2(0.4) + 3(0.4) = 11/5 = 2.2</span>; <span class="math-inline">E[Y^2] = 1(0.2) + 4(0.4) + 9(0.4) = 5.4</span>; <span class="math-inline">Var(Y) = 5.4 - 2.2^2 = 0.56 = 14/25</span>.</li>
 </ul>
-<ol>
+<ol start="4">
 <li><strong>Covariance &amp; Correlation:</strong></li>
 </ol>
 <ul>
@@ -1199,7 +1199,7 @@
 <li><span class="math-inline">Cov(X, Y) = 7/5 - (3/5)(11/5) = 35/25 - 33/25 = 2/25 = 0.08</span>.</li>
 <li><span class="math-inline">ρ_XY = (0.08) / (√(0.24 × 0.56)) = (2) / (√(84)) ≈ 0.2182</span>.</li>
 </ul>
-<ol>
+<ol start="5">
 <li><strong>Sum variance:</strong> <span class="math-inline">Var(X + Y) = (6) / (25) + (14) / (25) + 2((2) / (25)) = (24) / (25) = 0.96</span>.</li>
 </ol>
 <h4 id="ch-06-solved-example-2-continuous-joint-pdf-on-a-triangle">Solved Example 2: Continuous Joint PDF on a Triangle</h4>
@@ -1212,7 +1212,7 @@
 <li><span class="math-inline">f_X(x) = ∫_x^1 8xy dy = 4x[y^2]_x^1 = 4x(1 - x^2)</span> for <span class="math-inline">0 ≤ x ≤ 1</span>.</li>
 <li><span class="math-inline">f_Y(y) = ∫_0^y 8xy dx = 4y^3</span> for <span class="math-inline">0 ≤ y ≤ 1</span>.</li>
 </ul>
-<ol>
+<ol start="3">
 <li><strong>Not independent:</strong> Triangular support (and <span class="math-inline">f_X(x)f_Y(y) = 16xy^3(1-x^2) ≠ 8xy</span>).</li>
 <li><strong>Conditional PDF:</strong> <span class="math-inline">f_X | Y(x | y) = (8xy) / (4y^3) = (2x) / (y^2)</span> for <span class="math-inline">0 ≤ x ≤ y</span> (valid density in <span class="math-inline">x</span>: <span class="math-inline">∫_0^y (2x) / (y^2) dx = 1</span>).</li>
 <li><strong>Moments &amp; Correlation:</strong></li>
@@ -1245,7 +1245,7 @@
 <li>For <span class="math-inline">0 &lt; y &lt; 1</span>:</li>
 </ol>
 <div class="math-block">F_Y(y) = P(X^2 ≤ y) = P(-√(y) ≤ X ≤ √(y)) = F_X(√(y)) - F_X(-√(y)) = (√(y) + 1) / (2) - (-√(y) + 1) / (2) = √(y).</div>
-<ol>
+<ol start="3">
 <li>Differentiate: <span class="math-inline">f_Y(y) = (1) / (2√(y))</span> for <span class="math-inline">0 &lt; y &lt; 1</span> (and <span class="math-inline">0</span> otherwise).</li>
 <li>Sanity checks: <span class="math-inline">∫_0^1 (1) / (2√(y)) dy = [√(y)]_0^1 = 1</span>; <span class="math-inline">E[Y] = ∫_0^1 (1) / (2)√(y) dy = (1) / (3)</span>, matching <span class="math-inline">E[X^2] = Var(X) = (2^2) / (12) = (1) / (3)</span>!</li>
 </ol>
@@ -1311,13 +1311,13 @@
 <li>Differentiate and set to <span class="math-inline">0</span>:</li>
 </ol>
 <div class="math-block">ℓ&#x27;(p) = (18) / (p) - (7) / (1 - p) = 0 ⇒ 18(1 - p) = 7p ⇒ 25p = 18 ⇒ p̂_MLE = (18) / (25) = 0.72.</div>
-<ol>
+<ol start="4">
 <li>Check second derivative: <span class="math-inline">ℓ&#x27;&#x27;(p) = -(18) / (p^2) - (7) / ((1-p)^2) &lt; 0</span> everywhere on <span class="math-inline">(0, 1)</span>, confirming a unique global maximum!</li>
 </ol>
 <p><em>(Quick bonus: For i.i.d. <span class="math-inline">X_1, …, X_n ∼ Exp(λ)</span>, <span class="math-inline">ℓ(λ) = nln λ - λ∑ x_i</span>, yielding <span class="math-inline">λ̂_MLE = 1/x̄</span>.)</em></p>
 <h3 id="ch-06-6-7-confidence-intervals-z-and-t">6.7 Confidence Intervals (Z and t)</h3>
 <p>A <span class="math-inline">(1 - α)</span> <strong>confidence interval (CI)</strong> brackets an unknown parameter <span class="math-inline">μ</span> using sample data:</p>
-<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Case</th><th>Conditions</th><th><span class="math-inline">(1 - α)</span> Confidence Interval</th><th>Critical Value</th></tr></thead><tbody><tr><td><strong>Z-interval</strong></td><td><span class="math-inline">σ</span> known; Normal data or large <span class="math-inline">n</span> (CLT)</td><td><span class="math-inline">x̄ ± z_α/2 (σ) / (√(n))</span></td><td><span class="math-inline">z_0.025 ≈ 1.960</span> (95%)</td></tr><tr><td><strong>t-interval</strong></td><td><span class="math-inline">σ</span> unknown (use sample SD <span class="math-inline">s</span>); Normal data or large <span class="math-inline">n</span></td><td><span class="math-inline">x̄ ± t_α/2, n-1 (s) / (√(n))</span></td><td>Student&#x27;s <span class="math-inline">t</span> with <span class="math-inline">df = n - 1</span></td></tr></tbody></table></div>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Case</th><th scope="col">Conditions</th><th scope="col"><span class="math-inline">(1 - α)</span> Confidence Interval</th><th scope="col">Critical Value</th></tr></thead><tbody><tr><td><strong>Z-interval</strong></td><td><span class="math-inline">σ</span> known; Normal data or large <span class="math-inline">n</span> (CLT)</td><td><span class="math-inline">x̄ ± z_α/2 (σ) / (√(n))</span></td><td><span class="math-inline">z_0.025 ≈ 1.960</span> (95%)</td></tr><tr><td><strong>t-interval</strong></td><td><span class="math-inline">σ</span> unknown (use sample SD <span class="math-inline">s</span>); Normal data or large <span class="math-inline">n</span></td><td><span class="math-inline">x̄ ± t_α/2, n-1 (s) / (√(n))</span></td><td>Student&#x27;s <span class="math-inline">t</span> with <span class="math-inline">df = n - 1</span></td></tr></tbody></table></div>
 <p><strong>Correct Frequentist Interpretation:</strong> A 95% confidence interval does <strong>not</strong> mean &quot;there is a 95% probability that the fixed constant <span class="math-inline">μ</span> lies inside this specific interval <span class="math-inline">[a, b]</span>.&quot; Once computed, <span class="math-inline">[a, b]</span> either contains <span class="math-inline">μ</span> or it does not. Rather, the <em>random procedure</em> covers the true <span class="math-inline">μ</span> in <strong>95% of repeated independent samples</strong>.</p>
 <p><strong>Sample Size Planning (for margin of error <span class="math-inline">E</span> with known <span class="math-inline">σ</span>):</strong> Require <span class="math-inline">z_α/2(σ) / (√(n)) ≤ E ⇒ n ≥ ((z_α/2σ) / (E))^2</span>, always rounding <strong>up</strong> to the next integer.</p>
 <h4 id="ch-06-solved-example-6-z-interval-t-interval-and-sample-size">Solved Example 6: Z-Interval, t-Interval, and Sample Size</h4>
@@ -1325,12 +1325,12 @@
 <li><strong>95% Z-interval:</strong> Given <span class="math-inline">σ = 12, n = 36, x̄ = 104.5</span>:</li>
 </ol>
 <div class="math-block">ME = 1.960 · (12) / (√(36)) = 1.960(2) = 3.92 ⇒ [100.58, 108.42].</div>
-<ol>
+<ol start="2">
 <li><strong>95% t-interval:</strong> Given unknown <span class="math-inline">σ</span>, <span class="math-inline">n = 16</span>, <span class="math-inline">x̄ = 52.4</span>, <span class="math-inline">s = 6.0</span> (<span class="math-inline">df = 15</span>, <span class="math-inline">t_0.025, 15 ≈ 2.13145</span>):</li>
 </ol>
 <div class="math-block">ME = 2.13145 · (6.0) / (√(16)) = 2.13145(1.5) ≈ 3.1972 ⇒ [49.20, 55.60].</div>
 <p><em>(Notice <span class="math-inline">t_0.025, 15 ≈ 2.13145 &gt; 1.960</span>, widening the interval to reflect uncertainty in estimating <span class="math-inline">σ</span> by <span class="math-inline">s</span>.)</em></p>
-<ol>
+<ol start="3">
 <li><strong>Sample size:</strong> To shrink the Z-interval margin of error (with <span class="math-inline">σ = 12</span>, 95% confidence) to <span class="math-inline">E = 3</span>:</li>
 </ol>
 <div class="math-block">n ≥ ((1.960 × 12) / (3))^2 = (7.84)^2 = 61.4656 ⇒ n = 62 samples (round up!).</div>
@@ -1348,7 +1348,7 @@
 <li><strong>Misinterpretation warning:</strong> A p-value is <strong>NOT</strong> <span class="math-inline">P(H_0 is true | data)</span>!</li>
 </ul>
 <h4 id="ch-06-type-i-and-type-ii-error-matrix">Type I and Type II Error Matrix</h4>
-<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Decision \ Truth</th><th><span class="math-inline">H_0</span> is <strong>actually True</strong></th><th><span class="math-inline">H_0</span> is <strong>actually False</strong></th></tr></thead><tbody><tr><td><strong>Reject <span class="math-inline">H_0</span></strong></td><td><strong>Type I Error</strong> (False Positive), prob <span class="math-inline">= α</span></td><td>Correct Rejection (<strong>Power</strong> <span class="math-inline">= 1 - β</span>)</td></tr><tr><td><strong>Fail to reject <span class="math-inline">H_0</span></strong></td><td>Correct Retention, prob <span class="math-inline">= 1 - α</span></td><td><strong>Type II Error</strong> (False Negative), prob <span class="math-inline">= β</span></td></tr></tbody></table></div>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Decision \ Truth</th><th scope="col"><span class="math-inline">H_0</span> is <strong>actually True</strong></th><th scope="col"><span class="math-inline">H_0</span> is <strong>actually False</strong></th></tr></thead><tbody><tr><td><strong>Reject <span class="math-inline">H_0</span></strong></td><td><strong>Type I Error</strong> (False Positive), prob <span class="math-inline">= α</span></td><td>Correct Rejection (<strong>Power</strong> <span class="math-inline">= 1 - β</span>)</td></tr><tr><td><strong>Fail to reject <span class="math-inline">H_0</span></strong></td><td>Correct Retention, prob <span class="math-inline">= 1 - α</span></td><td><strong>Type II Error</strong> (False Negative), prob <span class="math-inline">= β</span></td></tr></tbody></table></div>
 <p>Lowering <span class="math-inline">α</span> reduces Type I errors but <em>increases</em> <span class="math-inline">β</span> (unless sample size <span class="math-inline">n</span> is increased). Also remember <strong>statistical significance <span class="math-inline">≠</span> practical significance</strong>: with huge <span class="math-inline">n</span>, even a tiny meaningless effect can yield <span class="math-inline">p &lt; 0.001</span>.</p>
 <h4 id="ch-06-solved-example-7-two-sided-one-sample-z-test">Solved Example 7: Two-Sided One-Sample Z-Test</h4>
 <p>A battery manufacturer claims mean lifetime <span class="math-inline">μ = 1000</span> hours with known <span class="math-inline">σ = 80</span> hours. A consumer lab tests <span class="math-inline">n = 64</span> batteries and observes <span class="math-inline">x̄ = 978</span> hours. Test at <span class="math-inline">α = 0.05</span>.</p>
@@ -1357,12 +1357,12 @@
 <li><strong>Test statistic:</strong></li>
 </ol>
 <div class="math-block">z = (978 - 1000) / (80 / √(64)) = (-22) / (10) = -2.20.</div>
-<ol>
+<ol start="3">
 <li><strong>Rejection region (<span class="math-inline">α = 0.05</span>):</strong> Reject if <span class="math-inline">|z| ≥ 1.960</span>. Since <span class="math-inline">|-2.20| = 2.20 ≥ 1.960</span>, we reject <span class="math-inline">H_0</span>.</li>
 <li><strong>p-value:</strong></li>
 </ol>
 <div class="math-block">p = P(|Z| ≥ 2.20) = 2 Φ(-2.20) ≈ 2(0.013903) = 0.0278 (2.8%).</div>
-<ol>
+<ol start="5">
 <li><strong>Conclusion:</strong> Since <span class="math-inline">p = 0.0278 &lt; 0.05</span>, we reject <span class="math-inline">H_0</span>. There is statistically significant evidence that mean battery lifetime differs from 1000 hours. (Notice a 95% Z-CI is <span class="math-inline">978 ± 19.6 = [958.4, 997.6]</span>, which excludes <span class="math-inline">1000</span>!)</li>
 </ol>
 <p><em>(Extensions beyond this chapter, matching MIT 18.05 Units 2 to 4: Bayesian conjugate updating, two-sample t-tests, chi-square goodness-of-fit/independence tests, bootstrapping, and simple/multiple linear regression.)</em></p>

@@ -11,7 +11,7 @@ Official repo: https://github.com/campusx-official/dsa-using-python
 
 - **Source**: CampusX DSA using Python by Nitish Singh (Video ID: `f9Aje_cN_CY`)
 - **Coverage**: `00:00:00` to `02:49:52` (Chapter 1: Complexity, Chapter 2: Arrays & Dynamic Arrays)
-- **Code File**: [01_dynamic_array_meralist.py](file:///c:/Users/Nidhi/Downloads/python/code/video2/01_dynamic_array_meralist.py)
+- **Code File**: [01_dynamic_array_meralist.py](file:///code/video2/01_dynamic_array_meralist.py)
 
 ---
 
@@ -400,7 +400,7 @@ class MeraList:
 - **Added by AI, not from the video**: C++'s `std::vector<T>` stores values contiguously by default (not object pointers like Python's referential `list`), giving better cache locality and lower memory overhead while similarly doubling (or growing by 1.5x) on reallocation.
 
 ### 9. Runnable Test Driver Output (`01_dynamic_array_meralist.py`)
-Verified by running `python c:\Users\Nidhi\Downloads\python\code\video2\01_dynamic_array_meralist.py`:
+Verified by running `python code\video2\01_dynamic_array_meralist.py`:
 
 ```text
 Initial: [] len: 0
@@ -458,7 +458,7 @@ pop() on empty: Empty List
 # Video 2, Part 2: Linked Lists
 
 Source: CampusX DSA using Python (`f9Aje_cN_CY`), `02:49:52` to `05:06:27`, and `Linked_List.md`.
-Code file: [02_linked_list.py](file:///c:/Users/Nidhi/Downloads/python/code/video2/02_linked_list.py)
+Code file: [02_linked_list.py](file:///code/video2/02_linked_list.py)
 
 ---
 
@@ -1030,9 +1030,9 @@ def change_sentence(self):
 Source transcript: `ch4_stack_queue.txt` (`[05:07:06 | t=18426]` to `[06:25:53 | t=23153]`).
 Source notebooks: `stacks_using_linkedlists.md`, `stacks_using_arrays.md`, `queue_LL_implemetation.md`.
 Extracted code:
-- [03_stack_linked_list.py](file:///c:/Users/Nidhi/Downloads/python/code/video2/03_stack_linked_list.py)
-- [04_stack_array.py](file:///c:/Users/Nidhi/Downloads/python/code/video2/04_stack_array.py)
-- [05_queue_linked_list.py](file:///c:/Users/Nidhi/Downloads/python/code/video2/05_queue_linked_list.py)
+- [03_stack_linked_list.py](file:///code/video2/03_stack_linked_list.py)
+- [04_stack_array.py](file:///code/video2/04_stack_array.py)
+- [05_queue_linked_list.py](file:///code/video2/05_queue_linked_list.py)
 
 ---
 
@@ -1727,8 +1727,8 @@ This supplement fills the `06:25:53` to `06:46:14` transcript segment that fell 
 
 Source: CampusX DSA using Python by Nitish Singh (`f9Aje_cN_CY`)
 Code extracted to:
-- `c:\Users\Nidhi\Downloads\python\code\video2\06_hashing_linear_probing.py`
-- `c:\Users\Nidhi\Downloads\python\code\video2\07_hashing_chaining.py`
+- `code\video2\06_hashing_linear_probing.py`
+- `code\video2\07_hashing_chaining.py`
 
 ---
 

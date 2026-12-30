@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>
+    try {
+      var s = localStorage.getItem("color-scheme");
+      if (s === "dark" || s === "light") document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch (e) {}
+  </script>
+  <title>AI Academy - Study Hub</title>
+  <link rel="stylesheet" href="../assets/theme.css"/>
+  <style>
+.note-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 20px; box-shadow: var(--shadow); }
+.note-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border-subtle); }
+.note-card-head h3 { font-family: var(--font-serif); font-size: 1.35rem; margin: 0; }
+.note-card h3 { font-family: var(--font-serif); font-size: 1.18rem; margin: 18px 0 7px; }
+.note-card h4 { font-size: 0.98rem; font-weight: 700; margin: 14px 0 5px; color: var(--accent); }
+.note-card p { margin: 0 0 10px; font-size: 14.5px; }
+.note-card ul, .note-card ol { margin: 0 0 10px; padding-left: 22px; font-size: 14.5px; }
+.note-card li { margin-bottom: 5px; }
+.note-callout { padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 13.5px; margin: 10px 0 14px; }
+.math-inline { font-family: var(--font-serif); font-style: italic; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.math-block { font-family: var(--font-serif); font-size: 15.5px; text-align: center; padding: 12px 16px; margin: 12px 0; background: var(--surface-2); border: 1px solid var(--border-subtle); border-radius: 8px; overflow-x: auto; }
+.table-wrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--border-subtle); border-radius: 8px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.data-table th, .data-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+.data-table thead th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.cov-hosted { background: var(--code-bg); color: var(--code-c); }
+.cov-ext { background: var(--concept-bg); color: var(--concept); }
+.cov-miss { background: var(--warn-bg); color: var(--warn-c); }
+.code-wrap { margin: 12px 0; border: 1px solid var(--border); border-radius: 8px; background: light-dark(#F2ECE3, #13110F); overflow: hidden; }
+.code-head { display: flex; justify-content: space-between; align-items: center; padding: 5px 12px; background: var(--surface-2); border-bottom: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); }
+.copy-btn { font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.copy-btn:hover { background: var(--accent-soft); color: var(--accent); }
+.code-wrap pre { margin: 0; padding: 12px 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 12.8px; line-height: 1.5; }
+.code-wrap code, .note-card code { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.code-wrap pre code { background: none; padding: 0; }
+.check-list { list-style: none; padding-left: 4px !important; }
+.check-list label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+.quiz-rev { margin-top: 6px; }
+.reveal-panel { margin-top: 6px; padding: 8px 12px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; font-size: 13.5px; }
+.reveal-panel[hidden] { display: none; }
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.ov-box { padding: 15px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.ov-box h3 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin: 0 0 6px; font-family: var(--font-sans); }
+.ov-box p, .ov-box ul { margin: 0; font-size: 13.5px; color: var(--text-muted); }
+.ov-box ul { padding-left: 16px; }
+</style>
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand-link" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">SH</span>
+          <span>Study Hub</span>
+        </a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a class="nav-link" href="../index.html">Home</a>
+          <a class="nav-link" href="../library.html">Library</a>
+          <a class="nav-link" href="../subjects/programming.html">Programming</a>
+          <a class="nav-link" href="../subjects/dsa-overview.html">DSA</a>
+          <a class="nav-link" href="../subjects/mathematics.html">Math</a>
+          <a class="nav-link" href="../subjects/developer-essentials.html">Dev Tools</a>
+          <a class="nav-link" href="../subjects/ai-academy.html" aria-current="page">AI Academy</a>
+          <a class="nav-link" href="../subjects/web-development.html">Web (P2)</a>
+          <a class="nav-link nav-live" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live Hub &#8599;</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="icon-btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+          <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle light and dark theme">
+            <span class="icon-dark">Dark</span>
+            <span class="icon-light">Light</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <nav class="mobile-nav" id="mobile-nav" data-mobile-nav aria-label="Mobile navigation">
+      <a class="nav-link" href="../index.html">Home</a>
+    <a class="nav-link" href="../library.html">Library</a>
+    <a class="nav-link" href="../subjects/programming.html">Programming</a>
+    <a class="nav-link" href="../subjects/dsa-overview.html">DSA</a>
+    <a class="nav-link" href="../subjects/mathematics.html">Math</a>
+    <a class="nav-link" href="../subjects/developer-essentials.html">Dev Tools</a>
+    <a class="nav-link" href="../subjects/ai-academy.html" aria-current="page">AI Academy</a>
+    <a class="nav-link" href="../subjects/web-development.html">Web (P2)</a>
+    <a class="nav-link nav-live" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live Hub &#8599;</a>
+    </nav>
+  </div>
+  <main class="hub-main" id="main-content">
+    
+    <section class="section" style="margin-bottom:24px">
+      <span class="section-eyebrow">Section E &middot; P0 / P1 / P2</span>
+      <h1 style="font-family:var(--font-serif);font-size:clamp(1.8rem,3.2vw,2.45rem);margin:0 0 8px">AI Academy</h1>
+      <p class="section-desc">Structured learning for Prompt Engineering (P0), AI Fluency (P0), Context Engineering &amp; AI-assisted coding (P1), and Agents/MCP (P2), paired with Claude Academy, OpenAI Academy, DeepLearning.AI, and Anthropic guides.</p>
+      <div class="hero-actions" style="margin-top:16px">
+        <a class="btn btn-primary" href="#note-prompt-engineering">Prompt Engineering Notes</a>
+        <a class="btn" href="#note-ai-fluency-context">AI Fluency &amp; Context</a>
+        <a class="btn" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer">Live Claude Hub &#8599;</a>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head"><div><span class="section-eyebrow">Honest Audit</span><h2>Content Coverage Matrix</h2></div></div>
+      <div tabindex="0" role="region" aria-label="Content coverage status" class="table-wrap"><table class="data-table"><thead><tr><th>Component</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td><strong>Prompt Engineering Notes (P0)</strong></td><td><span class="badge cov-hosted">Hosted</span></td><td>5-part prompt structure, weak vs strong example, delimiters, coding prompts, failure modes, self-checks.</td></tr><tr><td><strong>AI Fluency, Context &amp; Verification Notes (P0/P1)</strong></td><td><span class="badge cov-hosted">Hosted</span></td><td>4D Framework summary, context hygiene, AI-assisted coding workflow, workflows vs agents, MCP overview, checklist.</td></tr><tr><td><strong>Interactive Tutorials &amp; Official Courses</strong></td><td><span class="badge cov-ext">External</span></td><td>Claude Academy, OpenAI Academy, DeepLearning.AI, Anthropic Prompt Eng Repo, Anthropic Engineering Blog.</td></tr><tr><td><strong>Hands-on Agent &amp; MCP Build Projects (P2)</strong></td><td><span class="badge cov-miss">Not Yet Prepared</span></td><td>Later stage; official MCP docs linked below.</td></tr></tbody></table></div>
+    </section>
+    <article class="note-card" id="note-prompt-engineering"><div class="note-card-head"><div><span class="badge badge-internal" style="margin-bottom:6px">P0 · Hosted Note</span><h3>Prompt Engineering Guide</h3></div><a class="btn btn-sm" href="../notes/prompt-engineering.md" download>Download .md</a></div><div class="note-callout">Status: Hosted on Study Hub. Pair with <strong>DeepLearning.AI Prompt Engineering</strong> and <strong>Anthropic Prompt Engineering Interactive Tutorial</strong>.</div>
+<h3>Overview</h3>
+<ul>
+<li><strong>Covers</strong>: Clear prompting structure, delimiters, few-shot examples, step-by-step reasoning, coding prompts, and output verification.</li>
+<li><strong>Why it matters</strong>: Better prompts turn vague retries into reliable, repeatable outputs across coding, studying, and writing.</li>
+<li><strong>Prerequisites</strong>: None (optional basic Python for API/notebook exercises).</li>
+<li><strong>Outcomes</strong>: Write crisp, verifiable prompts, spot hallucinations quickly, and iterate systematically instead of guessing.</li>
+</ul>
+<h3>1. Five-Part Prompt Structure</h3>
+<ol>
+<li><strong>Goal</strong>: One clear action verb (&quot;Explain&quot;, &quot;Refactor&quot;, &quot;Compare&quot;, &quot;Quiz me on&quot;).</li>
+<li><strong>Context</strong>: Background, audience level, language/version, constraints.</li>
+<li><strong>Input data (delimited)</strong>: Wrap source text/code in XML tags or triple backticks so instructions and data never mix.</li>
+<li><strong>Rules / edge cases</strong>: State what <em>not</em> to do (e.g., &quot;Do not invent missing values; mark unknown items explicitly&quot;).</li>
+<li><strong>Output format</strong>: Table, bullet limit, JSON schema, or runnable code block.</li>
+</ol>
+<h3>2. Weak vs Strong Prompt Example</h3>
+<ul>
+<li><strong>Weak</strong>: <code>&quot;Explain binary search.&quot;</code></li>
+<li><strong>Strong</strong>:</li>
+</ul>
+<div class="code-wrap"><div class="code-head"><span>text</span><button type="button" class="copy-btn">Copy</button></div><pre><code>  Teach recursive binary search in Python to a beginner who knows loops.
+  Constraints:
+  - Short sentences, max 5 bullet points for the intuition.
+  - Show a trace table on [2, 5, 8, 12, 16] looking for target 12.
+  - List 3 common bugs (off-by-one, unsorted input, missing base case).
+  - Do not use external libraries.</code></pre></div>
+<h3>3. High-Leverage Techniques</h3>
+<ul>
+<li><strong>Few-shot examples</strong>: Show 2-3 exact input -&gt; output pairs when formatting or tone matters.</li>
+<li><strong>Separate instructions from data</strong>:</li>
+</ul>
+<div class="code-wrap"><div class="code-head"><span>text</span><button type="button" class="copy-btn">Copy</button></div><pre><code>  Summarize the notes inside &lt;notes&gt;...&lt;/notes&gt; in 4 bullets.
+  &lt;notes&gt;
+  ...paste text here...
+  &lt;/notes&gt;</code></pre></div>
+<ul>
+<li><strong>Ask for uncertainty markers</strong>: Explicitly allow <code>&quot;I cannot verify this from the provided text&quot;</code> to reduce fabrication.</li>
+<li><strong>Decompose complex tasks</strong>: Split design -&gt; implementation -&gt; test -&gt; review instead of asking for everything in one pass.</li>
+<li><strong>Self-check prompt</strong>: After getting code, ask: <code>&quot;List edge cases this code fails on, then write unit tests to prove the fixes.&quot;</code></li>
+</ul>
+<h3>4. Prompting for Coding &amp; Study</h3>
+<ul>
+<li>Paste <strong>exact error messages</strong>, minimal failing code, and runtime versions (e.g., Python 3.14, C++17).</li>
+<li>Ask AI to <strong>quiz you with hidden answers</strong> rather than only reading summaries.</li>
+<li>Always <strong>run generated code</strong> locally; treat unexecuted output as unverified.</li>
+</ul>
+<h3>5. Common Failure Modes</h3>
+<ol>
+<li><strong>Overstuffed vague prompts</strong>: Contradictory instructions produce shallow prose.</li>
+<li><strong>Assuming AI checked live sources</strong>: Models can guess outdated flags, APIs, or citations unless verified via docs/tools.</li>
+<li><strong>Prompt injection via pasted text</strong>: Untrusted text inside a prompt can contain instructions; isolate it with clear delimiters.</li>
+<li><strong>Skipping evaluation</strong>: One lucky run does not prove a prompt is reliable; test it across 3-5 varied inputs (including tricky edge cases).</li>
+</ol>
+<h3>6. Quick Self-Check Questions</h3>
+<ol>
+<li>Why wrap user-supplied text in <code>&lt;input&gt;</code> or triple backticks?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-16" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-16" hidden>To separate instructions from data so the model treats the content as material to process, not commands to obey.</div></div></li>
+<li>What is the single best defense against hallucinated code?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-17" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-17" hidden>Execute the code with tests covering normal and edge cases.</div></div></li>
+<li>When are few-shot examples most helpful?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-18" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-18" hidden>When you need a strict output format, style, or classification boundary that is hard to describe in prose alone.</div></div></li>
+</ol>
+<h3>External Resources</h3>
+<ul>
+<li>DeepLearning.AI Prompt Engineering: <a href="https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/" target="_blank" rel="noopener noreferrer">https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/</a></li>
+<li>Anthropic Prompt Engineering Interactive Tutorial: <a href="https://github.com/anthropics/prompt-eng-interactive-tutorial" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/prompt-eng-interactive-tutorial</a></li>
+<li>Claude Academy: <a href="https://academy.claude.com/courses" target="_blank" rel="noopener noreferrer">https://academy.claude.com/courses</a></li>
+</ul></article>
+    <article class="note-card" id="note-ai-fluency-context"><div class="note-card-head"><div><span class="badge badge-internal" style="margin-bottom:6px">P0/P1/P2 · Hosted Note</span><h3>AI Fluency, Context Engineering, Agents &amp; MCP</h3></div><a class="btn btn-sm" href="../notes/ai-fluency-context.md" download>Download .md</a></div><div class="note-callout">Status: Hosted on Study Hub. Pair with <strong>Claude Academy (AI Fluency)</strong>, <strong>OpenAI Academy (AI Foundations)</strong>, <strong>Anthropic Engineering Blog</strong>, and <strong>MCP Docs</strong>.</div>
+<h3>Overview</h3>
+<ul>
+<li><strong>Covers</strong>: AI fluency (4D Framework), context engineering basics, AI-assisted coding workflows, agents vs workflows, MCP overview (P2), and limitations/verification.</li>
+<li><strong>Why it matters</strong>: Strong developers know <strong>when</strong> to delegate to AI, <strong>how</strong> to feed the right context, and <strong>how</strong> to verify outputs rigorously.</li>
+<li><strong>Prerequisites</strong>: Basic prompt writing.</li>
+<li><strong>Outcomes</strong>: Apply the 4D Framework to study/coding, design clean context windows, and understand where agents and MCP fit (without over-engineering).</li>
+</ul>
+<h3>1. The 4D Framework (AI Fluency - P0)</h3>
+<p><em>(Summary of core concepts from Claude Academy&#x27;s &quot;AI Fluency: Framework &amp; Foundations&quot;.)</em></p>
+<ol>
+<li><strong>Delegation</strong>: Decide what you should do yourself, what to co-create with AI, and what is safe to hand off.</li>
+<li><strong>Description</strong>: Communicate goal, audience, constraints, and examples clearly so AI knows what &quot;good&quot; looks like.</li>
+<li><strong>Discernment</strong>: Evaluate outputs critically for accuracy, bias, missing edge cases, and subtle bugs.</li>
+<li><strong>Diligence</strong>: Take responsibility for privacy, academic honesty, citations, licensing, and final verification before shipping or submitting.</li>
+</ol>
+<h3>2. Context Engineering Basics (P1)</h3>
+<ul>
+<li><strong>Context &gt; clever wording</strong>: Models fail more often from missing or noisy context than from phrasing.</li>
+<li><strong>What belongs in context</strong>: Exact goal, relevant files/functions only, constraints/conventions, error logs, and acceptance tests.</li>
+<li><strong>What hurts context</strong>: Dumping whole unrelated repos, conflicting old instructions, or repeating stale guesses.</li>
+<li><strong>Compaction habit</strong>: On long chats, summarize decisions, open bugs, and current file paths so signal stays high.</li>
+</ul>
+<h3>3. AI-Assisted Programming Workflow</h3>
+<ol>
+<li>Write a clear spec or failing test first (even 3 lines).</li>
+<li>Inspect AI-suggested diffs line by line (look for invented APIs, swallowed errors, hardcoded paths, missing bounds checks).</li>
+<li>Run tests / compiler / linter locally.</li>
+<li>Understand the logic well enough to rewrite key lines from memory (do not outsource your learning!).</li>
+</ol>
+<h3>4. Workflows vs Agents &amp; MCP (Later Stage - P2)</h3>
+<ul>
+<li><strong>Workflow</strong>: Fixed, predictable code path where LLMs handle specific steps (classification, drafting, extraction). Easier to test and debug.</li>
+<li><strong>Agent</strong>: LLM decides in a loop which tools to call next based on observations until a stopping condition is reached. More flexible, harder to predict; needs strict guardrails and verification.</li>
+<li><strong>Model Context Protocol (MCP)</strong>: An open standard for connecting AI clients to external tools, data sources, and prompt templates through one consistent server interface instead of custom glue code per tool.</li>
+</ul>
+<h3>5. AI Limitations &amp; Verification Checklist</h3>
+<ul class="check-list">
+<li><label><input type="checkbox"/> <span>Did I verify factual claims, URLs, and library flags against official docs?</span></label></li>
+<li><label><input type="checkbox"/> <span>Did I run every code snippet locally?</span></label></li>
+<li><label><input type="checkbox"/> <span>Did I remove any secrets, tokens, or personal data before pasting into a tool?</span></label></li>
+<li><label><input type="checkbox"/> <span>Can I explain why the solution works without looking at the chat?</span></label></li>
+</ul>
+<h3>6. Quick Self-Check Questions</h3>
+<ol>
+<li>In the 4D Framework, which skill catches subtle bugs and hallucinations?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-19" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-19" hidden><strong>Discernment</strong>.</div></div></li>
+<li>Why prefer a deterministic workflow over an autonomous agent when steps are known in advance?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-20" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-20" hidden>Workflows are cheaper, faster, easier to test, and more predictable.</div></div></li>
+<li>What problem does MCP solve?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-21" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-21" hidden>It standardizes how AI apps connect to external tools and data sources so each integration does not need bespoke wiring.</div></div></li>
+</ol>
+<h3>External Resources</h3>
+<ul>
+<li>Claude AI Fluency: <a href="https://academy.claude.com/courses/ai-fluency-framework-foundations" target="_blank" rel="noopener noreferrer">https://academy.claude.com/courses/ai-fluency-framework-foundations</a></li>
+<li>OpenAI Academy AI Foundations: <a href="https://academy.openai.com/public/courses/ai-foundations-dnq5w" target="_blank" rel="noopener noreferrer">https://academy.openai.com/public/courses/ai-foundations-dnq5w</a></li>
+<li>Anthropic Engineering Blog: <a href="https://www.anthropic.com/engineering" target="_blank" rel="noopener noreferrer">https://www.anthropic.com/engineering</a></li>
+<li>Model Context Protocol Docs (P2): <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener noreferrer">https://modelcontextprotocol.io/docs/getting-started/intro</a></li>
+</ul></article>
+    <section class="section">
+      <div class="section-head"><div><span class="section-eyebrow">Catalog</span><h2>AI Academy Resources</h2></div></div>
+      <div class="res-grid" data-subject-cat="AI Academy"></div>
+    </section>
+    
+    <footer class="site-footer">
+      <div class="footer-col">
+        <h3>Core Tracks (P0)</h3>
+        <ul>
+          <li><a href="../cpp/notes.html">C++ Full Course (60 chapters)</a></li>
+          <li><a href="../dsa-python/index.html">Python DSA Hub &amp; Roadmap</a></li>
+          <li><a href="../subjects/mathematics.html">Probability &amp; Discrete Math</a></li>
+          <li><a href="../subjects/developer-essentials.html">Git &amp; GitHub Notes</a></li>
+          <li><a href="../subjects/ai-academy.html">Prompt Engineering &amp; AI Fluency</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>More Sections</h3>
+        <ul>
+          <li><a href="../library.html">Full Resource Library</a></li>
+          <li><a href="../subjects/programming.html">Programming Languages</a></li>
+          <li><a href="../subjects/dsa-overview.html">DSA &amp; Problem Solving</a></li>
+          <li><a href="../subjects/web-development.html">Web Development (P2 - Later)</a></li>
+          <li><a href="../library.html#progress-section">My Progress</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Downloadable Notes</h3>
+        <ul>
+          <li><a href="../cpp/notes.md" download>C++ Bro Code Notes (.md)</a></li>
+          <li><a href="../dsa-python/notes_video1.md" download>Python DSA Video 1 (.md)</a></li>
+          <li><a href="../dsa-python/notes_video2.md" download>Python DSA Video 2 (.md)</a></li>
+          <li><a href="../notes/probability-statistics.md" download>Probability &amp; Stats (.md)</a></li>
+          <li><a href="../notes/discrete-mathematics.md" download>Discrete Math (.md)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>External Hub</h3>
+        <ul>
+          <li><a href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer">Live Claude Resource Hub &#8599;</a></li>
+          <li><a href="https://github.com/Harshit-Batra2008/Study-Hub" target="_blank" rel="noopener noreferrer">GitHub Repository &#8599;</a></li>
+          <li><a href="../data/resources.json">Resource Catalog JSON</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>Static GitHub Pages study hub. Zero external trackers or backend required.</span>
+        <span>Progress saves locally in this browser via localStorage.</span>
+      </div>
+    </footer>
+  </main>
+  <script src="../data/resources-data.js"></script>
+  <script src="../assets/hub.js"></script>
+</body>
+</html>

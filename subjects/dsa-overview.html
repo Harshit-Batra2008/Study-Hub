@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>
+    try {
+      var s = localStorage.getItem("color-scheme");
+      if (s === "dark" || s === "light") document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch (e) {}
+  </script>
+  <title>DSA &amp; Problem Solving - Study Hub</title>
+  <link rel="stylesheet" href="../assets/theme.css"/>
+  <style>
+.note-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 20px; box-shadow: var(--shadow); }
+.note-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border-subtle); }
+.note-card-head h3 { font-family: var(--font-serif); font-size: 1.35rem; margin: 0; }
+.note-card h3 { font-family: var(--font-serif); font-size: 1.18rem; margin: 18px 0 7px; }
+.note-card h4 { font-size: 0.98rem; font-weight: 700; margin: 14px 0 5px; color: var(--accent); }
+.note-card p { margin: 0 0 10px; font-size: 14.5px; }
+.note-card ul, .note-card ol { margin: 0 0 10px; padding-left: 22px; font-size: 14.5px; }
+.note-card li { margin-bottom: 5px; }
+.note-callout { padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 13.5px; margin: 10px 0 14px; }
+.math-inline { font-family: var(--font-serif); font-style: italic; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.math-block { font-family: var(--font-serif); font-size: 15.5px; text-align: center; padding: 12px 16px; margin: 12px 0; background: var(--surface-2); border: 1px solid var(--border-subtle); border-radius: 8px; overflow-x: auto; }
+.table-wrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--border-subtle); border-radius: 8px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.data-table th, .data-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+.data-table thead th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.cov-hosted { background: var(--code-bg); color: var(--code-c); }
+.cov-ext { background: var(--concept-bg); color: var(--concept); }
+.cov-miss { background: var(--warn-bg); color: var(--warn-c); }
+.code-wrap { margin: 12px 0; border: 1px solid var(--border); border-radius: 8px; background: light-dark(#F2ECE3, #13110F); overflow: hidden; }
+.code-head { display: flex; justify-content: space-between; align-items: center; padding: 5px 12px; background: var(--surface-2); border-bottom: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); }
+.copy-btn { font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.copy-btn:hover { background: var(--accent-soft); color: var(--accent); }
+.code-wrap pre { margin: 0; padding: 12px 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 12.8px; line-height: 1.5; }
+.code-wrap code, .note-card code { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.code-wrap pre code { background: none; padding: 0; }
+.check-list { list-style: none; padding-left: 4px !important; }
+.check-list label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+.quiz-rev { margin-top: 6px; }
+.reveal-panel { margin-top: 6px; padding: 8px 12px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; font-size: 13.5px; }
+.reveal-panel[hidden] { display: none; }
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.ov-box { padding: 15px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.ov-box h3 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin: 0 0 6px; font-family: var(--font-sans); }
+.ov-box p, .ov-box ul { margin: 0; font-size: 13.5px; color: var(--text-muted); }
+.ov-box ul { padding-left: 16px; }
+</style>
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand-link" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">SH</span>
+          <span>Study Hub</span>
+        </a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a class="nav-link" href="../index.html">Home</a>
+          <a class="nav-link" href="../library.html">Library</a>
+          <a class="nav-link" href="../subjects/programming.html">Programming</a>
+          <a class="nav-link" href="../subjects/dsa-overview.html" aria-current="page">DSA</a>
+          <a class="nav-link" href="../subjects/mathematics.html">Math</a>
+          <a class="nav-link" href="../subjects/developer-essentials.html">Dev Tools</a>
+          <a class="nav-link" href="../subjects/ai-academy.html">AI Academy</a>
+          <a class="nav-link" href="../subjects/web-development.html">Web (P2)</a>
+          <a class="nav-link nav-live" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live Hub &#8599;</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="icon-btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+          <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle light and dark theme">
+            <span class="icon-dark">Dark</span>
+            <span class="icon-light">Light</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <nav class="mobile-nav" id="mobile-nav" data-mobile-nav aria-label="Mobile navigation">
+      <a class="nav-link" href="../index.html">Home</a>
+    <a class="nav-link" href="../library.html">Library</a>
+    <a class="nav-link" href="../subjects/programming.html">Programming</a>
+    <a class="nav-link" href="../subjects/dsa-overview.html" aria-current="page">DSA</a>
+    <a class="nav-link" href="../subjects/mathematics.html">Math</a>
+    <a class="nav-link" href="../subjects/developer-essentials.html">Dev Tools</a>
+    <a class="nav-link" href="../subjects/ai-academy.html">AI Academy</a>
+    <a class="nav-link" href="../subjects/web-development.html">Web (P2)</a>
+    <a class="nav-link nav-live" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live Hub &#8599;</a>
+    </nav>
+  </div>
+  <main class="hub-main" id="main-content">
+    
+    <section class="section" style="margin-bottom:24px">
+      <span class="section-eyebrow">Section B &middot; P0 / P1</span>
+      <h1 style="font-family:var(--font-serif);font-size:clamp(1.8rem,3.2vw,2.45rem);margin:0 0 8px">DSA &amp; Problem Solving</h1>
+      <p class="section-desc">Combines your two complete Python DSA study sites, 29-topic roadmap, and 24 LeetCode patterns with MIT 6.006, Abdul Bari, VisuAlgo, CSES, Codeforces EDU, and CP Algorithms.</p>
+      <div class="hero-actions" style="margin-top:16px">
+        <a class="btn btn-primary" href="../dsa-python/index.html#sec-roadmap">Open 29-Topic Roadmap</a>
+        <a class="btn" href="../dsa-python/index.html#sec-patterns">Open 24 Patterns</a>
+        <a class="btn" href="../dsa-python/dsa_video1.html">Video 1 (Trees/Hash)</a>
+        <a class="btn" href="../dsa-python/dsa_video2.html">Video 2 (Full DSA)</a>
+        <a class="btn" href="../dsa-python/notes_video1.md" download>Download V1 .md</a>
+        <a class="btn" href="../dsa-python/notes_video2.md" download>Download V2 .md</a>
+      </div>
+    </section>
+    <div class="overview-grid">
+      <div class="ov-box"><h3>Syllabus Order</h3><ul><li>1. Big-O &amp; Dynamic Arrays</li><li>2. Linked Lists, Stacks, Queues</li><li>3. Searching, Hashing &amp; Sorting</li><li>4. Trees &amp; BSTs</li><li>5. Recursion, Backtracking, DP, Greedy, Graphs</li></ul></div>
+      <div class="ov-box"><h3>Prerequisites</h3><p>Comfort with Python or C++ loops, functions, classes/structs, and basic discrete math intuition.</p></div>
+      <div class="ov-box"><h3>Outcomes</h3><p>Analyze time/space complexity, implement core structures from scratch, and match interview problems to the right pattern.</p></div>
+    </div>
+    <section class="section">
+      <div class="section-head"><div><span class="section-eyebrow">Honest Audit</span><h2>Content Coverage Matrix</h2></div></div>
+      <div tabindex="0" role="region" aria-label="Content coverage status" class="table-wrap"><table class="data-table"><thead><tr><th>Component</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td><strong>Big-O, Arrays, LL, Stacks, Queues</strong></td><td><span class="badge cov-hosted">Hosted</span></td><td>Full walkthroughs, SVG diagrams, bug notes, and code in <code>../dsa-python/dsa_video2.html</code>.</td></tr><tr><td><strong>Binary Trees, BSTs &amp; Hash Tables</strong></td><td><span class="badge cov-hosted">Hosted</span></td><td>Covered in <code>../dsa-python/dsa_video1.html</code> (reconstructed from narration, Jovian 502) and Hashing in Video 2.</td></tr><tr><td><strong>Searching &amp; Sorting (Linear, Binary, Bubble, Selection, Merge)</strong></td><td><span class="badge cov-hosted">Hosted</span></td><td>Full code + trace notes inside <code>../dsa-python/dsa_video2.html</code>.</td></tr><tr><td><strong>Source Code &amp; Self-Tests</strong></td><td><span class="badge cov-hosted">Hosted</span></td><td>12 runnable <code>.py</code> files (<code>4</code> Video 1 + <code>8</code> Video 2), 20 SVGs, and 20 self-test Qs with hidden answers.</td></tr><tr><td><strong>Roadmap &amp; LeetCode Patterns</strong></td><td><span class="badge cov-hosted">Hosted</span></td><td>29-topic roadmap (progress saved in <code>dsa-roadmap-done-v1</code>) + 24 searchable patterns in <code>../dsa-python/index.html</code>.</td></tr><tr><td><strong>Linked Lists in Video 1</strong></td><td><span class="badge cov-miss">Not In Video 1</span></td><td>Video 1 recording does not teach Linked Lists; covered fully in Video 2.</td></tr><tr><td><strong>Quick Sort, Insertion Sort, Heaps, Tries</strong></td><td><span class="badge cov-ext">External</span></td><td>Local notes not yet prepared; use MIT 6.006, VisuAlgo, Abdul Bari, and NeetCode.</td></tr><tr><td><strong>DP, Backtracking, Greedy &amp; Graphs (BFS/DFS/Shortest Paths)</strong></td><td><span class="badge cov-ext">External</span></td><td>Skipped from Video 1 scope; pattern cards exist in Study Hub, full local notes not yet prepared. Use MIT 6.006, CSES, CP Algorithms.</td></tr></tbody></table></div>
+    </section>
+    <section class="section">
+      <div class="section-head"><div><span class="section-eyebrow">Catalog</span><h2>DSA &amp; Practice Resources</h2></div></div>
+      <div class="res-grid" data-subject-cat="DSA & Problem Solving"></div>
+    </section>
+    
+    <footer class="site-footer">
+      <div class="footer-col">
+        <h3>Core Tracks (P0)</h3>
+        <ul>
+          <li><a href="../cpp/notes.html">C++ Full Course (60 chapters)</a></li>
+          <li><a href="../dsa-python/index.html">Python DSA Hub &amp; Roadmap</a></li>
+          <li><a href="../subjects/mathematics.html">Probability &amp; Discrete Math</a></li>
+          <li><a href="../subjects/developer-essentials.html">Git &amp; GitHub Notes</a></li>
+          <li><a href="../subjects/ai-academy.html">Prompt Engineering &amp; AI Fluency</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>More Sections</h3>
+        <ul>
+          <li><a href="../library.html">Full Resource Library</a></li>
+          <li><a href="../subjects/programming.html">Programming Languages</a></li>
+          <li><a href="../subjects/dsa-overview.html">DSA &amp; Problem Solving</a></li>
+          <li><a href="../subjects/web-development.html">Web Development (P2 - Later)</a></li>
+          <li><a href="../library.html#progress-section">My Progress</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Downloadable Notes</h3>
+        <ul>
+          <li><a href="../cpp/notes.md" download>C++ Bro Code Notes (.md)</a></li>
+          <li><a href="../dsa-python/notes_video1.md" download>Python DSA Video 1 (.md)</a></li>
+          <li><a href="../dsa-python/notes_video2.md" download>Python DSA Video 2 (.md)</a></li>
+          <li><a href="../notes/probability-statistics.md" download>Probability &amp; Stats (.md)</a></li>
+          <li><a href="../notes/discrete-mathematics.md" download>Discrete Math (.md)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>External Hub</h3>
+        <ul>
+          <li><a href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer">Live Claude Resource Hub &#8599;</a></li>
+          <li><a href="https://github.com/Harshit-Batra2008/Study-Hub" target="_blank" rel="noopener noreferrer">GitHub Repository &#8599;</a></li>
+          <li><a href="../data/resources.json">Resource Catalog JSON</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>Static GitHub Pages study hub. Zero external trackers or backend required.</span>
+        <span>Progress saves locally in this browser via localStorage.</span>
+      </div>
+    </footer>
+  </main>
+  <script src="../data/resources-data.js"></script>
+  <script src="../assets/hub.js"></script>
+</body>
+</html>

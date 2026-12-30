@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>
+    try {
+      var s = localStorage.getItem("color-scheme");
+      if (s === "dark" || s === "light") document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch (e) {}
+  </script>
+  <title>Developer Essentials - Study Hub</title>
+  <link rel="stylesheet" href="../assets/theme.css"/>
+  <style>
+.note-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 20px; box-shadow: var(--shadow); }
+.note-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border-subtle); }
+.note-card-head h3 { font-family: var(--font-serif); font-size: 1.35rem; margin: 0; }
+.note-card h3 { font-family: var(--font-serif); font-size: 1.18rem; margin: 18px 0 7px; }
+.note-card h4 { font-size: 0.98rem; font-weight: 700; margin: 14px 0 5px; color: var(--accent); }
+.note-card p { margin: 0 0 10px; font-size: 14.5px; }
+.note-card ul, .note-card ol { margin: 0 0 10px; padding-left: 22px; font-size: 14.5px; }
+.note-card li { margin-bottom: 5px; }
+.note-callout { padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 13.5px; margin: 10px 0 14px; }
+.math-inline { font-family: var(--font-serif); font-style: italic; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.math-block { font-family: var(--font-serif); font-size: 15.5px; text-align: center; padding: 12px 16px; margin: 12px 0; background: var(--surface-2); border: 1px solid var(--border-subtle); border-radius: 8px; overflow-x: auto; }
+.table-wrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--border-subtle); border-radius: 8px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.data-table th, .data-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+.data-table thead th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.cov-hosted { background: var(--code-bg); color: var(--code-c); }
+.cov-ext { background: var(--concept-bg); color: var(--concept); }
+.cov-miss { background: var(--warn-bg); color: var(--warn-c); }
+.code-wrap { margin: 12px 0; border: 1px solid var(--border); border-radius: 8px; background: light-dark(#F2ECE3, #13110F); overflow: hidden; }
+.code-head { display: flex; justify-content: space-between; align-items: center; padding: 5px 12px; background: var(--surface-2); border-bottom: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); }
+.copy-btn { font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.copy-btn:hover { background: var(--accent-soft); color: var(--accent); }
+.code-wrap pre { margin: 0; padding: 12px 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 12.8px; line-height: 1.5; }
+.code-wrap code, .note-card code { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.code-wrap pre code { background: none; padding: 0; }
+.check-list { list-style: none; padding-left: 4px !important; }
+.check-list label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+.quiz-rev { margin-top: 6px; }
+.reveal-panel { margin-top: 6px; padding: 8px 12px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; font-size: 13.5px; }
+.reveal-panel[hidden] { display: none; }
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.ov-box { padding: 15px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.ov-box h3 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin: 0 0 6px; font-family: var(--font-sans); }
+.ov-box p, .ov-box ul { margin: 0; font-size: 13.5px; color: var(--text-muted); }
+.ov-box ul { padding-left: 16px; }
+</style>
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand-link" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">SH</span>
+          <span>Study Hub</span>
+        </a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a class="nav-link" href="../index.html">Home</a>
+          <a class="nav-link" href="../library.html">Library</a>
+          <a class="nav-link" href="../subjects/programming.html">Programming</a>
+          <a class="nav-link" href="../subjects/dsa-overview.html">DSA</a>
+          <a class="nav-link" href="../subjects/mathematics.html">Math</a>
+          <a class="nav-link" href="../subjects/developer-essentials.html" aria-current="page">Dev Tools</a>
+          <a class="nav-link" href="../subjects/ai-academy.html">AI Academy</a>
+          <a class="nav-link" href="../subjects/web-development.html">Web (P2)</a>
+          <a class="nav-link nav-live" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live Hub &#8599;</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="icon-btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+          <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle light and dark theme">
+            <span class="icon-dark">Dark</span>
+            <span class="icon-light">Light</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <nav class="mobile-nav" id="mobile-nav" data-mobile-nav aria-label="Mobile navigation">
+      <a class="nav-link" href="../index.html">Home</a>
+    <a class="nav-link" href="../library.html">Library</a>
+    <a class="nav-link" href="../subjects/programming.html">Programming</a>
+    <a class="nav-link" href="../subjects/dsa-overview.html">DSA</a>
+    <a class="nav-link" href="../subjects/mathematics.html">Math</a>
+    <a class="nav-link" href="../subjects/developer-essentials.html" aria-current="page">Dev Tools</a>
+    <a class="nav-link" href="../subjects/ai-academy.html">AI Academy</a>
+    <a class="nav-link" href="../subjects/web-development.html">Web (P2)</a>
+    <a class="nav-link nav-live" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live Hub &#8599;</a>
+    </nav>
+  </div>
+  <main class="hub-main" id="main-content">
+    
+    <section class="section" style="margin-bottom:24px">
+      <span class="section-eyebrow">Section D &middot; P0 / P1 / P2</span>
+      <h1 style="font-family:var(--font-serif);font-size:clamp(1.8rem,3.2vw,2.45rem);margin:0 0 8px">Developer Essentials</h1>
+      <p class="section-desc">Practical daily skills: Git &amp; GitHub (P0), Linux &amp; Terminal (P1), HTTP/APIs, Debugging &amp; Testing (P1), plus CI/CD &amp; Docker parked at P2.</p>
+      <div class="hero-actions" style="margin-top:16px">
+        <a class="btn btn-primary" href="#note-git-github">Git &amp; GitHub</a>
+        <a class="btn" href="#note-linux-terminal">Linux &amp; Terminal</a>
+        <a class="btn" href="#note-http-apis-testing">HTTP, APIs &amp; Testing</a>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head"><div><span class="section-eyebrow">Honest Audit</span><h2>Content Coverage Matrix</h2></div></div>
+      <div tabindex="0" role="region" aria-label="Content coverage status" class="table-wrap"><table class="data-table"><thead><tr><th>Component</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td><strong>Git &amp; GitHub Notes (P0)</strong></td><td><span class="badge cov-hosted">Hosted</span></td><td>Mental model, command sheet, branch/PR flow, safe undo rules, merge conflicts, troubleshooting.</td></tr><tr><td><strong>Linux &amp; Terminal Notes (P1)</strong></td><td><span class="badge cov-hosted">Hosted</span></td><td>Directory map, core commands, pipes/redirection, chmod permissions, common fixes.</td></tr><tr><td><strong>HTTP, APIs, Debugging &amp; pytest (P1)</strong></td><td><span class="badge cov-hosted">Hosted</span></td><td>Status codes, JSON rules, curl examples, debugging loop, parametrized pytest unit test example.</td></tr><tr><td><strong>Interactive Labs &amp; Full Courses</strong></td><td><span class="badge cov-ext">External</span></td><td>GitHub Skills, Pro Git Book, Linux Journey, LFS101, MIT Missing Semester, MDN HTTP, Postman.</td></tr><tr><td><strong>GitHub Actions &amp; Docker (P2)</strong></td><td><span class="badge cov-miss">Not Yet Prepared</span></td><td>Later stage; official docs linked below.</td></tr></tbody></table></div>
+    </section>
+    <article class="note-card" id="note-git-github"><div class="note-card-head"><div><span class="badge badge-internal" style="margin-bottom:6px">P0 · Hosted Note</span><h3>Git &amp; GitHub Workflow &amp; Troubleshooting</h3></div><a class="btn btn-sm" href="../notes/git-github.md" download>Download .md</a></div><div class="note-callout">Status: Hosted on Study Hub. Pair with <strong>GitHub Skills</strong> and <strong>Pro Git Book</strong> for interactive labs and deep internals.</div>
+<h3>Overview</h3>
+<ul>
+<li><strong>Covers</strong>: Git mental model, everyday commands, branching, pull requests, resolving merge conflicts, safe undo operations, and deploying static sites to GitHub Pages.</li>
+<li><strong>Why it matters</strong>: Version control is mandatory for every real software project, team workflow, and portfolio repo.</li>
+<li><strong>Prerequisites</strong>: Comfortable running basic commands in a terminal.</li>
+<li><strong>Outcomes</strong>: Track changes safely, recover from mistakes without panic, collaborate via PRs, and publish repos cleanly.</li>
+</ul>
+<h3>1. The Four Areas Mental Model</h3>
+<div class="code-wrap"><div class="code-head"><span>text</span><button type="button" class="copy-btn">Copy</button></div><pre><code>Working Tree  --git add--&gt;  Staging Index  --git commit--&gt;  Local Repo  --git push--&gt;  Remote (GitHub)
+                                                               &lt;--git fetch / pull---</code></pre></div>
+<ul>
+<li><strong>Working Tree</strong>: Files on disk right now.</li>
+<li><strong>Staging Area</strong>: Draft snapshot of what goes into the next commit.</li>
+<li><strong>Local Repo (<code>.git/</code>)</strong>: Full commit history stored offline.</li>
+<li><strong>Remote (<code>origin</code>)</strong>: Hosted copy on GitHub.</li>
+</ul>
+<h3>2. Essential Commands Cheat Sheet</h3>
+<div tabindex="0" role="region" aria-label="Study table" class="table-wrap"><table class="data-table"><thead><tr><th>Goal</th><th>Command</th></tr></thead><tbody><tr><td>Check state &amp; branch</td><td><code>git status -sb</code></td></tr><tr><td>Start a new repo on <code>main</code></td><td><code>git init -b main</code></td></tr><tr><td>Clone a repo</td><td><code>git clone &lt;url&gt;</code></td></tr><tr><td>Stage one file / all files</td><td><code>git add file.txt</code> / <code>git add .</code></td></tr><tr><td>Inspect unstaged / staged diff</td><td><code>git diff</code> / <code>git diff --staged</code></td></tr><tr><td>Commit staged snapshot</td><td><code>git commit -m &quot;Clear summary&quot;</code></td></tr><tr><td>Compact commit history</td><td><code>git log --oneline --graph -n 15</code></td></tr><tr><td>Create &amp; switch branch</td><td><code>git switch -c feature/name</code></td></tr><tr><td>Switch back to <code>main</code></td><td><code>git switch main</code></td></tr><tr><td>Update local branch safely</td><td><code>git pull --ff-only</code></td></tr><tr><td>Push new branch upstream</td><td><code>git push -u origin feature/name</code></td></tr><tr><td>Change remote URL</td><td><code>git remote set-url origin &lt;url&gt;</code></td></tr></tbody></table></div>
+<h3>3. Safe Daily Workflow (Branch + PR)</h3>
+<ol>
+<li>Update <code>main</code>: <code>git switch main &amp;&amp; git pull</code></li>
+<li>Create a feature branch: <code>git switch -c redesign/my-change</code></li>
+<li>Make small logical edits; check with <code>git status</code> and <code>git diff</code>.</li>
+<li>Stage and commit: <code>git add ... &amp;&amp; git commit -m &quot;Describe why&quot;</code></li>
+<li>Push branch: <code>git push -u origin redesign/my-change</code></li>
+<li>Open a Pull Request on GitHub, review the diff, then merge.</li>
+</ol>
+<h3>4. Safe Undo Matrix (Do Not Guess!)</h3>
+<ul>
+<li><strong>Discard uncommitted edits in one file</strong>: <code>git restore path/to/file</code> (irreversible for uncommitted work!).</li>
+<li><strong>Unstage a file (keep edits)</strong>: <code>git restore --staged path/to/file</code></li>
+<li><strong>Undo a pushed commit safely</strong>: <code>git revert &lt;commit-hash&gt;</code> (adds a new inverse commit; safe for shared history).</li>
+<li><strong>Save unfinished work temporarily</strong>: <code>git stash</code> / <code>git stash pop</code>.</li>
+<li><strong>Avoid <code>git reset --hard</code></strong> and <strong><code>git push --force</code></strong> on <code>main</code> unless you know exactly what history you are overwriting.</li>
+</ul>
+<h3>5. Resolving Merge Conflicts</h3>
+<ol>
+<li>Run <code>git status</code> to list conflicted files.</li>
+<li>Open each file and look for markers:</li>
+</ol>
+<div class="code-wrap"><div class="code-head"><span>text</span><button type="button" class="copy-btn">Copy</button></div><pre><code>   &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+   (your branch&#x27;s lines)
+   =======
+   (incoming branch&#x27;s lines)
+   &gt;&gt;&gt;&gt;&gt;&gt;&gt; other-branch</code></pre></div>
+<ol>
+<li>Edit the file to the final intended code and <strong>delete all three marker lines</strong>.</li>
+<li>Run <code>git add &lt;file&gt;</code> and <code>git commit</code> (or <code>git rebase --continue</code> if rebasing).</li>
+<li>To abort a messy merge: <code>git merge --abort</code>.</li>
+</ol>
+<h3>6. <code>.gitignore</code> &amp; Secrets Rule</h3>
+<ul>
+<li>Never commit <code>.env</code> files, API keys, passwords, <code>node_modules/</code>, <code>__pycache__/</code>, or build artifacts.</li>
+<li>Check <code>git status</code> and <code>git diff --staged</code> before every commit.</li>
+</ul>
+<h3>7. Common Errors &amp; Fixes</h3>
+<ul>
+<li><code>error: remote origin already exists</code> -&gt; Use <code>git remote set-url origin &lt;new-url&gt;</code>.</li>
+<li><code>rejected (non-fast-forward)</code> -&gt; Remote has newer commits; run <code>git pull</code> first and resolve conflicts.</li>
+<li><code>detached HEAD</code> -&gt; You checked out a raw commit; create a branch (<code>git switch -c backup-work</code>) or return via <code>git switch main</code>.</li>
+</ul>
+<h3>8. Quick Self-Check Questions</h3>
+<ol>
+<li>Difference between <code>git revert</code> and <code>git reset --hard</code>?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-7" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-7" hidden><code>revert</code> creates a safe new undo commit keeping history; <code>reset --hard</code> rewrites history and discards working changes.</div></div></li>
+<li>How do you unstage a file without losing edits?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-8" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-8" hidden><code>git restore --staged &lt;file&gt;</code>.</div></div></li>
+<li>What file prevents temporary or secret files from being committed?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-9" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-9" hidden><code>.gitignore</code> (note: it only ignores untracked files).</div></div></li>
+</ol>
+<h3>External Resources</h3>
+<ul>
+<li>GitHub Skills: <a href="https://skills.github.com/" target="_blank" rel="noopener noreferrer">https://skills.github.com/</a></li>
+<li>Introduction to GitHub: <a href="https://github.com/skills/introduction-to-github" target="_blank" rel="noopener noreferrer">https://github.com/skills/introduction-to-github</a></li>
+<li>Pro Git Book: <a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener noreferrer">https://git-scm.com/book/en/v2</a></li>
+</ul></article>
+    <article class="note-card" id="note-linux-terminal"><div class="note-card-head"><div><span class="badge badge-internal" style="margin-bottom:6px">P1 · Hosted Note</span><h3>Linux &amp; Terminal Command Reference</h3></div><a class="btn btn-sm" href="../notes/linux-terminal.md" download>Download .md</a></div><div class="note-callout">Status: Hosted on Study Hub. Pair with <strong>Linux Journey</strong>, <strong>Linux Foundation LFS101</strong>, and <strong>MIT Missing Semester</strong>.</div>
+<h3>Overview</h3>
+<ul>
+<li><strong>Covers</strong>: Filesystem layout, core commands, pipes &amp; redirection, permissions, processes, searching, and SSH basics.</li>
+<li><strong>Why it matters</strong>: Servers, Docker containers, CI pipelines, and most developer toolchains run in POSIX/Linux shells.</li>
+<li><strong>Prerequisites</strong>: None (works on Linux, macOS, WSL, or Git Bash).</li>
+<li><strong>Outcomes</strong>: Navigate efficiently, compose commands with pipes, fix permission errors, and inspect running processes.</li>
+</ul>
+<h3>1. Key Directories</h3>
+<ul>
+<li><code>/</code> : Root directory.</li>
+<li><code>/home/&lt;user&gt;</code> (shortcut <code>~</code>) : User files and configs.</li>
+<li><code>/etc</code> : System configuration files.</li>
+<li><code>/var/log</code> : Log files.</li>
+<li><code>/tmp</code> : Temporary files cleared on reboot.</li>
+<li><code>/usr/bin</code> : Installed user executables.</li>
+</ul>
+<h3>2. Everyday Commands</h3>
+<div tabindex="0" role="region" aria-label="Study table" class="table-wrap"><table class="data-table"><thead><tr><th>Category</th><th>Commands</th></tr></thead><tbody><tr><td>Navigate &amp; list</td><td><code>pwd</code>, <code>ls -la</code>, <code>cd ..</code>, <code>cd -</code></td></tr><tr><td>Files &amp; dirs</td><td><code>mkdir -p a/b</code>, <code>cp -r src dst</code>, <code>mv old new</code>, <code>rm file</code> (careful with <code>rm -r</code>!)</td></tr><tr><td>Read files</td><td><code>cat</code>, <code>less</code>, <code>head -n 20</code>, <code>tail -f app.log</code>, <code>wc -l</code></td></tr><tr><td>Search text/files</td><td><code>grep -rn &quot;pattern&quot; .</code>, <code>find . -name &quot;*.py&quot;</code></td></tr><tr><td>Processes &amp; disk</td><td><code>ps aux</code>, <code>top</code> / <code>htop</code>, <code>kill &lt;pid&gt;</code>, <code>du -sh *</code>, <code>df -h</code></td></tr><tr><td>Network</td><td><code>curl -sI https://example.com</code>, <code>ping -c 3 host</code>, <code>ssh user@host</code></td></tr><tr><td>Help</td><td><code>man ls</code>, <code>ls --help</code>, <code>which python3</code></td></tr></tbody></table></div>
+<h3>3. Pipes &amp; Redirection</h3>
+<ul>
+<li><code>cmd1 | cmd2</code> : Send stdout of <code>cmd1</code> as stdin of <code>cmd2</code>.</li>
+<li><code>cmd &gt; out.txt</code> : Overwrite <code>out.txt</code> with stdout.</li>
+<li><code>cmd &gt;&gt; out.txt</code> : Append stdout to <code>out.txt</code>.</li>
+<li><code>cmd 2&gt;&amp;1</code> : Redirect stderr (<code>2</code>) into stdout (<code>1</code>).</li>
+<li>Example: <code>grep -rn &quot;TODO&quot; src/ | wc -l</code> counts TODO lines.</li>
+<li>Chain safely: <code>cmd1 &amp;&amp; cmd2</code> runs <code>cmd2</code> only if <code>cmd1</code> exits with status <code>0</code>.</li>
+</ul>
+<h3>4. Permissions (<code>rwx</code>)</h3>
+<p>Output example: <code>-rwxr-xr--</code> -&gt; owner <code>rwx</code> (7), group <code>r-x</code> (5), others <code>r--</code> (4).</p>
+<ul>
+<li><code>r</code> = 4 (read), <code>w</code> = 2 (write), <code>x</code> = 1 (execute / enter directory).</li>
+<li>Make a script executable: <code>chmod +x deploy.sh</code>.</li>
+<li>Private SSH key: <code>chmod 600 ~/.ssh/id_ed25519</code>.</li>
+<li>Change owner: <code>chown user:group file</code>.</li>
+<li><strong>Avoid <code>chmod 777</code></strong> except rare throwaway tests; grant least privilege.</li>
+</ul>
+<h3>5. Troubleshooting Tips</h3>
+<ul>
+<li><code>Permission denied</code> -&gt; Check <code>ls -la</code> and executable bit (<code>+x</code>), not blind <code>sudo</code>.</li>
+<li><code>command not found</code> -&gt; Check <code>echo $PATH</code> and <code>which &lt;tool&gt;</code>.</li>
+<li>Spaces in filenames -&gt; Always wrap paths in double quotes: <code>cd &quot;my folder&quot;</code>.</li>
+</ul>
+<h3>6. Quick Self-Check Questions</h3>
+<ol>
+<li>What numeric mode equals <code>rwxr-xr-x</code>?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-10" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-10" hidden><code>755</code> (owner 4+2+1=7, group 4+1=5, others 4+1=5).</div></div></li>
+<li>Difference between <code>&gt;</code> and <code>&gt;&gt;</code>?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-11" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-11" hidden><code>&gt;</code> overwrites the file; <code>&gt;&gt;</code> appends to the end.</div></div></li>
+<li>How do you find the line where a previous command failed in a chain?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-12" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-12" hidden>Inspect exit status immediately with <code>echo $?</code> (0 means success).</div></div></li>
+</ol>
+<h3>External Resources</h3>
+<ul>
+<li>Linux Journey (LabEx): <a href="https://labex.io/linuxjourney" target="_blank" rel="noopener noreferrer">https://labex.io/linuxjourney</a></li>
+<li>Introduction to Linux (LFS101): <a href="https://training.linuxfoundation.org/courses/introduction-to-linux/" target="_blank" rel="noopener noreferrer">https://training.linuxfoundation.org/courses/introduction-to-linux/</a></li>
+<li>MIT Missing Semester: <a href="https://missing.csail.mit.edu/" target="_blank" rel="noopener noreferrer">https://missing.csail.mit.edu/</a></li>
+</ul></article>
+    <article class="note-card" id="note-http-apis-testing"><div class="note-card-head"><div><span class="badge badge-internal" style="margin-bottom:6px">P1 · Hosted Note</span><h3>HTTP, APIs, Debugging &amp; pytest</h3></div><a class="btn btn-sm" href="../notes/http-apis-testing.md" download>Download .md</a></div><div class="note-callout">Status: Hosted on Study Hub. Pair with <strong>MDN HTTP Guide</strong>, <strong>Postman Learning Center</strong>, <strong>pytest Docs</strong>, and <strong>VS Code Docs</strong>.</div>
+<h3>Overview</h3>
+<ul>
+<li><strong>Covers</strong>: HTTP request/response basics, status codes, REST &amp; JSON, inspecting APIs, structured debugging, and unit testing with <code>pytest</code>.</li>
+<li><strong>Why it matters</strong>: Virtually every modern app talks over HTTP/JSON, and good tests/debugging cut bug-fixing time drastically.</li>
+<li><strong>Prerequisites</strong>: Basic Python (or C++) programming and terminal usage.</li>
+<li><strong>Outcomes</strong>: Read HTTP responses fluently, test endpoints with <code>curl</code>/Postman, isolate bugs systematically, and write clean unit tests.</li>
+</ul>
+<h3>1. HTTP Request &amp; Response Anatomy</h3>
+<ul>
+<li><strong>Request</strong>: Method (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>) + URL/path + Headers (<code>Content-Type</code>, <code>Authorization</code>) + optional Body (often JSON).</li>
+<li><strong>Response</strong>: Status code + Headers + Body.</li>
+<li><strong>Idempotency</strong>: Repeating <code>GET</code>, <code>PUT</code>, or <code>DELETE</code> leaves the same state; <code>POST</code> typically creates a new resource each call.</li>
+</ul>
+<h3>2. Must-Know Status Codes</h3>
+<div tabindex="0" role="region" aria-label="Study table" class="table-wrap"><table class="data-table"><thead><tr><th>Code</th><th>Meaning</th><th>Typical Cause</th></tr></thead><tbody><tr><td><code>200 OK</code></td><td>Request succeeded</td><td>Normal GET/PUT response</td></tr><tr><td><code>201 Created</code></td><td>New resource created</td><td>Successful POST</td></tr><tr><td><code>204 No Content</code></td><td>Success, empty body</td><td>Successful DELETE</td></tr><tr><td><code>301 / 302</code></td><td>Redirect</td><td>Moved URL (permanent / temporary)</td></tr><tr><td><code>400 Bad Request</code></td><td>Invalid client payload</td><td>Missing/malformed JSON field</td></tr><tr><td><code>401 Unauthorized</code></td><td>Not authenticated</td><td>Missing or expired token</td></tr><tr><td><code>403 Forbidden</code></td><td>Authenticated, not allowed</td><td>Permission/role or WAF block</td></tr><tr><td><code>404 Not Found</code></td><td>Resource does not exist</td><td>Wrong URL or ID</td></tr><tr><td><code>429 Too Many Requests</code></td><td>Rate limited</td><td>Slow down / backoff</td></tr><tr><td><code>500 / 502 / 503</code></td><td>Server-side failure</td><td>Bug, bad gateway, downtime</td></tr></tbody></table></div>
+<h3>3. JSON Rules</h3>
+<ul>
+<li>Keys <strong>must</strong> be double-quoted strings (<code>{&quot;name&quot;: &quot;Ada&quot;}</code>).</li>
+<li>No trailing commas and no comments allowed in strict JSON.</li>
+<li>Types: string, number, boolean (<code>true</code>/<code>false</code>), <code>null</code>, array, object.</li>
+</ul>
+<h3>4. Inspecting APIs Quickly (<code>curl</code>)</h3>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code># Check response headers only
+curl -sI https://example.com
+
+# Send JSON POST request
+curl -X POST https://api.example.com/items \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;name&quot;:&quot;notebook&quot;}&#x27;</code></pre></div>
+<p>Use Postman when you want saved collections, environment variables, and visual JSON inspection.</p>
+<h3>5. Systematic Debugging Loop</h3>
+<ol>
+<li><strong>Reproduce</strong> with the smallest failing input.</li>
+<li><strong>Read the exact error</strong> and stack trace bottom-up (line number + type).</li>
+<li><strong>Form a hypothesis</strong> and inspect values (debugger breakpoints or targeted logs).</li>
+<li><strong>Change one thing at a time</strong>, re-run the reproducer.</li>
+<li><strong>Add a regression test</strong> so the bug cannot return silently.</li>
+</ol>
+<h3>6. Unit Testing with <code>pytest</code></h3>
+<div class="code-wrap"><div class="code-head"><span>python</span><button type="button" class="copy-btn">Copy</button></div><pre><code>import pytest
+
+def divide(a, b):
+    if b == 0:
+        raise ValueError(&quot;division by zero&quot;)
+    return a / b
+
+@pytest.mark.parametrize(&quot;a,b,expected&quot;, [(6, 3, 2.0), (-4, 2, -2.0)])
+def test_divide_valid(a, b, expected):
+    assert divide(a, b) == expected
+
+def test_divide_by_zero():
+    with pytest.raises(ValueError):
+        divide(1, 0)</code></pre></div>
+<p>Run with <code>pytest -v</code>. Always test <strong>normal</strong>, <strong>empty/zero</strong>, <strong>boundary</strong>, and <strong>invalid</strong> inputs.</p>
+<h3>7. Quick Self-Check Questions</h3>
+<ol>
+<li>Difference between <code>401</code> and <code>403</code>?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-13" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-13" hidden><code>401</code> means identity is missing/invalid; <code>403</code> means you are recognized (or blocked) without permission.</div></div></li>
+<li>Why is <code>{&quot;a&quot;: 1,}</code> invalid JSON?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-14" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-14" hidden>Strict JSON forbids trailing commas.</div></div></li>
+<li>Why write regression tests after fixing a bug?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-15" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-15" hidden>To prove the fix works and catch the same failure if future edits reintroduce it.</div></div></li>
+</ol>
+<h3>External Resources</h3>
+<ul>
+<li>MDN HTTP Guide: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP" target="_blank" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/HTTP</a></li>
+<li>Postman Learning Center: <a href="https://learning.postman.com/" target="_blank" rel="noopener noreferrer">https://learning.postman.com/</a></li>
+<li>pytest Documentation: <a href="https://docs.pytest.org/en/stable/" target="_blank" rel="noopener noreferrer">https://docs.pytest.org/en/stable/</a></li>
+<li>VS Code Documentation: <a href="https://code.visualstudio.com/docs" target="_blank" rel="noopener noreferrer">https://code.visualstudio.com/docs</a></li>
+</ul></article>
+    <section class="section">
+      <div class="section-head"><div><span class="section-eyebrow">Catalog</span><h2>Developer Essentials Resources</h2></div></div>
+      <div class="res-grid" data-subject-cat="Developer Essentials"></div>
+    </section>
+    
+    <footer class="site-footer">
+      <div class="footer-col">
+        <h3>Core Tracks (P0)</h3>
+        <ul>
+          <li><a href="../cpp/notes.html">C++ Full Course (60 chapters)</a></li>
+          <li><a href="../dsa-python/index.html">Python DSA Hub &amp; Roadmap</a></li>
+          <li><a href="../subjects/mathematics.html">Probability &amp; Discrete Math</a></li>
+          <li><a href="../subjects/developer-essentials.html">Git &amp; GitHub Notes</a></li>
+          <li><a href="../subjects/ai-academy.html">Prompt Engineering &amp; AI Fluency</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>More Sections</h3>
+        <ul>
+          <li><a href="../library.html">Full Resource Library</a></li>
+          <li><a href="../subjects/programming.html">Programming Languages</a></li>
+          <li><a href="../subjects/dsa-overview.html">DSA &amp; Problem Solving</a></li>
+          <li><a href="../subjects/web-development.html">Web Development (P2 - Later)</a></li>
+          <li><a href="../library.html#progress-section">My Progress</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Downloadable Notes</h3>
+        <ul>
+          <li><a href="../cpp/notes.md" download>C++ Bro Code Notes (.md)</a></li>
+          <li><a href="../dsa-python/notes_video1.md" download>Python DSA Video 1 (.md)</a></li>
+          <li><a href="../dsa-python/notes_video2.md" download>Python DSA Video 2 (.md)</a></li>
+          <li><a href="../notes/probability-statistics.md" download>Probability &amp; Stats (.md)</a></li>
+          <li><a href="../notes/discrete-mathematics.md" download>Discrete Math (.md)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>External Hub</h3>
+        <ul>
+          <li><a href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer">Live Claude Resource Hub &#8599;</a></li>
+          <li><a href="https://github.com/Harshit-Batra2008/Study-Hub" target="_blank" rel="noopener noreferrer">GitHub Repository &#8599;</a></li>
+          <li><a href="../data/resources.json">Resource Catalog JSON</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>Static GitHub Pages study hub. Zero external trackers or backend required.</span>
+        <span>Progress saves locally in this browser via localStorage.</span>
+      </div>
+    </footer>
+  </main>
+  <script src="../data/resources-data.js"></script>
+  <script src="../assets/hub.js"></script>
+</body>
+</html>

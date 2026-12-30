@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>
+    try {
+      var s = localStorage.getItem("color-scheme");
+      if (s === "dark" || s === "light") document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch (e) {}
+  </script>
+  <title>Library &amp; Progress - Study Hub</title>
+  <link rel="stylesheet" href="assets/theme.css"/>
+</head>
+<body data-root="">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand-link" href="index.html">
+          <span class="brand-mark" aria-hidden="true">SH</span>
+          <span>Study Hub</span>
+        </a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="library.html" aria-current="page">Library</a>
+          <a class="nav-link" href="subjects/programming.html">Programming</a>
+          <a class="nav-link" href="subjects/dsa-overview.html">DSA</a>
+          <a class="nav-link" href="subjects/mathematics.html">Math</a>
+          <a class="nav-link" href="subjects/developer-essentials.html">Dev Tools</a>
+          <a class="nav-link" href="subjects/ai-academy.html">AI Academy</a>
+          <a class="nav-link" href="subjects/web-development.html">Web (P2)</a>
+          <a class="nav-link nav-live" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live Hub &#8599;</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="icon-btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+          <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle light and dark theme">
+            <span class="icon-dark">Dark</span>
+            <span class="icon-light">Light</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <nav class="mobile-nav" id="mobile-nav" data-mobile-nav aria-label="Mobile navigation">
+      <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="library.html" aria-current="page">Library</a>
+    <a class="nav-link" href="subjects/programming.html">Programming</a>
+    <a class="nav-link" href="subjects/dsa-overview.html">DSA</a>
+    <a class="nav-link" href="subjects/mathematics.html">Math</a>
+    <a class="nav-link" href="subjects/developer-essentials.html">Dev Tools</a>
+    <a class="nav-link" href="subjects/ai-academy.html">AI Academy</a>
+    <a class="nav-link" href="subjects/web-development.html">Web (P2)</a>
+    <a class="nav-link nav-live" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live Hub &#8599;</a>
+    </nav>
+  </div>
+  <main class="hub-main" id="main-content">
+    
+    <section class="section" style="margin-bottom:26px">
+      <span class="section-eyebrow">Sections A - H &middot; Unified Catalog</span>
+      <h1 style="font-family:var(--font-serif);font-size:clamp(1.8rem,3.4vw,2.5rem);margin:0 0 8px;letter-spacing:-0.02em">Resource Library &amp; Cheatsheets</h1>
+      <p class="section-desc">Search by name, topic, provider, or category. Filter by difficulty, resource type, price, priority, and learning status. Web Development (P2) stays collapsed until you search or open it.</p>
+    </section>
+
+    <div class="cat-pills" role="group" aria-label="Quick category filter">
+      <button type="button" class="cat-pill" data-cat-pill="" aria-pressed="true">All</button>
+      <button type="button" class="cat-pill" data-cat-pill="Programming Languages" aria-pressed="false">Programming</button>
+      <button type="button" class="cat-pill" data-cat-pill="DSA &amp; Problem Solving" aria-pressed="false">DSA</button>
+      <button type="button" class="cat-pill" data-cat-pill="Mathematics" aria-pressed="false">Math</button>
+      <button type="button" class="cat-pill" data-cat-pill="Developer Essentials" aria-pressed="false">Dev Essentials</button>
+      <button type="button" class="cat-pill" data-cat-pill="AI Academy" aria-pressed="false">AI Academy</button>
+      <button type="button" class="cat-pill" data-cat-pill="Web Development" aria-pressed="false">Web Dev (P2)</button>
+      <button type="button" class="cat-pill" data-cat-pill="Cheatsheets" aria-pressed="false">Cheatsheets &amp; Refs</button>
+    </div>
+
+    <div class="filter-bar" role="search" aria-label="Filter study resources">
+      <div class="filter-row">
+        <input type="search" class="search-input" data-lib-search placeholder="Search title, topic, provider, language..." aria-label="Search resources"/>
+        <button type="button" class="btn btn-sm" data-lib-clear>Clear filters</button>
+      </div>
+      <div class="filter-row">
+        <select class="filter-select" data-lib-cat aria-label="Filter by category">
+          <option value="">All categories</option>
+          <option value="Programming Languages">Programming Languages</option>
+          <option value="DSA &amp; Problem Solving">DSA &amp; Problem Solving</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="Developer Essentials">Developer Essentials</option>
+          <option value="AI Academy">AI Academy</option>
+          <option value="Web Development">Web Development (P2)</option>
+          <option value="Resources &amp; Cheatsheets">Resources &amp; Cheatsheets</option>
+          <option value="Cheatsheets">Cheatsheets &amp; Quick Refs</option>
+        </select>
+        <select class="filter-select" data-lib-diff aria-label="Filter by difficulty">
+          <option value="">Any difficulty</option>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+        <select class="filter-select" data-lib-type aria-label="Filter by type">
+          <option value="">Any type</option>
+          <option value="course">Course</option>
+          <option value="documentation">Documentation</option>
+          <option value="video">Video</option>
+          <option value="book">Book</option>
+          <option value="interactive practice">Interactive practice</option>
+          <option value="tool">Tool</option>
+        </select>
+        <select class="filter-select" data-lib-price aria-label="Filter by price">
+          <option value="">Any price</option>
+          <option value="free">Free</option>
+          <option value="freemium">Freemium</option>
+          <option value="paid">Paid</option>
+        </select>
+        <select class="filter-select" data-lib-prio aria-label="Filter by priority">
+          <option value="">Any priority</option>
+          <option value="P0">P0 - Learn first</option>
+          <option value="P1">P1 - Important</option>
+          <option value="P2">P2 - Learn later</option>
+        </select>
+        <select class="filter-select" data-lib-status aria-label="Filter by learning status">
+          <option value="">Any status</option>
+          <option value="not-started">Not started</option>
+          <option value="in-progress">In progress</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+      <div class="filter-meta">
+        <span data-lib-count>Loading catalog...</span>
+        <span>Source of truth: <a href="data/resources.json">data/resources.json</a></span>
+      </div>
+    </div>
+
+    <div data-library-root></div>
+
+    <section class="section" id="progress-section" style="margin-top:40px">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Section H</span>
+          <h2>My Progress</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-sm" data-export-progress>Export JSON</button>
+          <button type="button" class="btn btn-sm" data-reset-progress>Reset Statuses</button>
+        </div>
+      </div>
+      <div class="progress-panel">
+        <div class="prog-stats">
+          <div class="prog-tile"><div class="prog-tile-num" data-prog-done>0</div><div class="prog-tile-lbl">Completed</div></div>
+          <div class="prog-tile"><div class="prog-tile-num" data-prog-inprog>0</div><div class="prog-tile-lbl">In progress</div></div>
+          <div class="prog-tile"><div class="prog-tile-num" data-prog-notstarted>0</div><div class="prog-tile-lbl">Not started</div></div>
+          <div class="prog-tile"><div class="prog-tile-num"><span data-legacy-dsa>0</span> / 29</div><div class="prog-tile-lbl">Python DSA roadmap</div></div>
+          <div class="prog-tile"><div class="prog-tile-num"><span data-legacy-cpp>0</span> / 60</div><div class="prog-tile-lbl">C++ chapters</div></div>
+        </div>
+        <div class="prog-bar"><div class="prog-seg-done" data-seg-done style="width:0%"></div><div class="prog-seg-inprog" data-seg-inprog style="width:0%"></div></div>
+        <p class="prog-disclaimer">Progress is saved in this browser using <code>localStorage</code> and is device/browser-specific. Existing Python DSA roadmap and C++ chapter checkboxes remain stored inside their own pages.</p>
+      </div>
+    </section>
+    
+    <footer class="site-footer">
+      <div class="footer-col">
+        <h3>Core Tracks (P0)</h3>
+        <ul>
+          <li><a href="cpp/notes.html">C++ Full Course (60 chapters)</a></li>
+          <li><a href="dsa-python/index.html">Python DSA Hub &amp; Roadmap</a></li>
+          <li><a href="subjects/mathematics.html">Probability &amp; Discrete Math</a></li>
+          <li><a href="subjects/developer-essentials.html">Git &amp; GitHub Notes</a></li>
+          <li><a href="subjects/ai-academy.html">Prompt Engineering &amp; AI Fluency</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>More Sections</h3>
+        <ul>
+          <li><a href="library.html">Full Resource Library</a></li>
+          <li><a href="subjects/programming.html">Programming Languages</a></li>
+          <li><a href="subjects/dsa-overview.html">DSA &amp; Problem Solving</a></li>
+          <li><a href="subjects/web-development.html">Web Development (P2 - Later)</a></li>
+          <li><a href="library.html#progress-section">My Progress</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Downloadable Notes</h3>
+        <ul>
+          <li><a href="cpp/notes.md" download>C++ Bro Code Notes (.md)</a></li>
+          <li><a href="dsa-python/notes_video1.md" download>Python DSA Video 1 (.md)</a></li>
+          <li><a href="dsa-python/notes_video2.md" download>Python DSA Video 2 (.md)</a></li>
+          <li><a href="notes/probability-statistics.md" download>Probability &amp; Stats (.md)</a></li>
+          <li><a href="notes/discrete-mathematics.md" download>Discrete Math (.md)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>External Hub</h3>
+        <ul>
+          <li><a href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer">Live Claude Resource Hub &#8599;</a></li>
+          <li><a href="https://github.com/Harshit-Batra2008/Study-Hub" target="_blank" rel="noopener noreferrer">GitHub Repository &#8599;</a></li>
+          <li><a href="data/resources.json">Resource Catalog JSON</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>Static GitHub Pages study hub. Zero external trackers or backend required.</span>
+        <span>Progress saves locally in this browser via localStorage.</span>
+      </div>
+    </footer>
+  </main>
+  <script src="data/resources-data.js"></script>
+  <script src="assets/hub.js"></script>
+</body>
+</html>

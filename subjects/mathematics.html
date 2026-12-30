@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>
+    try {
+      var s = localStorage.getItem("color-scheme");
+      if (s === "dark" || s === "light") document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch (e) {}
+  </script>
+  <title>Mathematics - Study Hub</title>
+  <link rel="stylesheet" href="../assets/theme.css"/>
+  <style>
+.note-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 20px; box-shadow: var(--shadow); }
+.note-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border-subtle); }
+.note-card-head h3 { font-family: var(--font-serif); font-size: 1.35rem; margin: 0; }
+.note-card h3 { font-family: var(--font-serif); font-size: 1.18rem; margin: 18px 0 7px; }
+.note-card h4 { font-size: 0.98rem; font-weight: 700; margin: 14px 0 5px; color: var(--accent); }
+.note-card p { margin: 0 0 10px; font-size: 14.5px; }
+.note-card ul, .note-card ol { margin: 0 0 10px; padding-left: 22px; font-size: 14.5px; }
+.note-card li { margin-bottom: 5px; }
+.note-callout { padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 13.5px; margin: 10px 0 14px; }
+.math-inline { font-family: var(--font-serif); font-style: italic; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.math-block { font-family: var(--font-serif); font-size: 15.5px; text-align: center; padding: 12px 16px; margin: 12px 0; background: var(--surface-2); border: 1px solid var(--border-subtle); border-radius: 8px; overflow-x: auto; }
+.table-wrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--border-subtle); border-radius: 8px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.data-table th, .data-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+.data-table thead th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.cov-hosted { background: var(--code-bg); color: var(--code-c); }
+.cov-ext { background: var(--concept-bg); color: var(--concept); }
+.cov-miss { background: var(--warn-bg); color: var(--warn-c); }
+.code-wrap { margin: 12px 0; border: 1px solid var(--border); border-radius: 8px; background: light-dark(#F2ECE3, #13110F); overflow: hidden; }
+.code-head { display: flex; justify-content: space-between; align-items: center; padding: 5px 12px; background: var(--surface-2); border-bottom: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); }
+.copy-btn { font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.copy-btn:hover { background: var(--accent-soft); color: var(--accent); }
+.code-wrap pre { margin: 0; padding: 12px 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 12.8px; line-height: 1.5; }
+.code-wrap code, .note-card code { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.code-wrap pre code { background: none; padding: 0; }
+.check-list { list-style: none; padding-left: 4px !important; }
+.check-list label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+.quiz-rev { margin-top: 6px; }
+.reveal-panel { margin-top: 6px; padding: 8px 12px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; font-size: 13.5px; }
+.reveal-panel[hidden] { display: none; }
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.ov-box { padding: 15px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.ov-box h3 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin: 0 0 6px; font-family: var(--font-sans); }
+.ov-box p, .ov-box ul { margin: 0; font-size: 13.5px; color: var(--text-muted); }
+.ov-box ul { padding-left: 16px; }
+</style>
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand-link" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">SH</span>
+          <span>Study Hub</span>
+        </a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a class="nav-link" href="../index.html">Home</a>
+          <a class="nav-link" href="../library.html">Library</a>
+          <a class="nav-link" href="../subjects/programming.html">Programming</a>
+          <a class="nav-link" href="../subjects/dsa-overview.html">DSA</a>
+          <a class="nav-link" href="../subjects/mathematics.html" aria-current="page">Math</a>
+          <a class="nav-link" href="../subjects/developer-essentials.html">Dev Tools</a>
+          <a class="nav-link" href="../subjects/ai-academy.html">AI Academy</a>
+          <a class="nav-link" href="../subjects/web-development.html">Web (P2)</a>
+          <a class="nav-link nav-live" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live Hub &#8599;</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="icon-btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+          <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle light and dark theme">
+            <span class="icon-dark">Dark</span>
+            <span class="icon-light">Light</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <nav class="mobile-nav" id="mobile-nav" data-mobile-nav aria-label="Mobile navigation">
+      <a class="nav-link" href="../index.html">Home</a>
+    <a class="nav-link" href="../library.html">Library</a>
+    <a class="nav-link" href="../subjects/programming.html">Programming</a>
+    <a class="nav-link" href="../subjects/dsa-overview.html">DSA</a>
+    <a class="nav-link" href="../subjects/mathematics.html" aria-current="page">Math</a>
+    <a class="nav-link" href="../subjects/developer-essentials.html">Dev Tools</a>
+    <a class="nav-link" href="../subjects/ai-academy.html">AI Academy</a>
+    <a class="nav-link" href="../subjects/web-development.html">Web (P2)</a>
+    <a class="nav-link nav-live" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live Hub &#8599;</a>
+    </nav>
+  </div>
+  <main class="hub-main" id="main-content">
+    
+    <section class="section" style="margin-bottom:24px">
+      <span class="section-eyebrow">Section C &middot; College Coursework Priority</span>
+      <h1 style="font-family:var(--font-serif);font-size:clamp(1.8rem,3.2vw,2.45rem);margin:0 0 8px">Mathematics &amp; CS Foundations</h1>
+      <p class="section-desc">Probability &amp; Statistics and Discrete Mathematics are elevated to P0 because they directly support your college coursework and algorithm analysis.</p>
+      <div class="hero-actions" style="margin-top:16px">
+        <a class="btn btn-primary" href="#note-probability-statistics">Prob &amp; Stats Notes</a>
+        <a class="btn" href="#note-discrete-mathematics">Discrete Math Notes</a>
+        <a class="btn" href="../notes/probability-statistics.md" download>Download Prob &amp; Stats .md</a>
+        <a class="btn" href="../notes/discrete-mathematics.md" download>Download Discrete .md</a>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head"><div><span class="section-eyebrow">Honest Audit</span><h2>Content Coverage Matrix</h2></div></div>
+      <div tabindex="0" role="region" aria-label="Content coverage status" class="table-wrap"><table class="data-table"><thead><tr><th>Component</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td><strong>Probability &amp; Statistics Notes</strong></td><td><span class="badge cov-hosted">Hosted</span></td><td>Full study notes, formula sheet (7 distributions), 2 worked examples, common mistakes, and self-checks.</td></tr><tr><td><strong>Discrete Mathematics Notes</strong></td><td><span class="badge cov-hosted">Hosted</span></td><td>Logic, proof techniques, induction example, counting, recurrences, Master theorem, and graph basics.</td></tr><tr><td><strong>Full Video Lectures &amp; Problem Sets</strong></td><td><span class="badge cov-ext">External</span></td><td>Harvard Stat 110 (note: automated clients get 403 WAF; opens in browser) and MIT 6.042J.</td></tr><tr><td><strong>Linear Algebra Notes</strong></td><td><span class="badge cov-miss">Not Yet Prepared</span></td><td>External intuition linked via 3Blue1Brown; local notes planned.</td></tr><tr><td><strong>Calculus Notes</strong></td><td><span class="badge cov-miss">Not Yet Prepared</span></td><td>External worked examples linked via Paul&#x27;s Online Math Notes; local notes planned.</td></tr></tbody></table></div>
+    </section>
+    <article class="note-card" id="note-probability-statistics"><div class="note-card-head"><div><span class="badge badge-internal" style="margin-bottom:6px">College Priority P0 · Hosted Note</span><h3>Probability &amp; Statistics (Formula Sheet + Worked Examples)</h3></div><a class="btn btn-sm" href="../notes/probability-statistics.md" download>Download .md</a></div><div class="note-callout">Status: Hosted on Study Hub. Pair with <strong>Harvard Stat 110</strong> and <strong>Khan Academy Math</strong> for full lectures and extra problem sets.</div>
+<h3>Overview</h3>
+<ul>
+<li><strong>Covers</strong>: Counting, probability axioms, conditional probability, Bayes&#x27; theorem, random variables, common distributions, expectation/variance, and limit theorems.</li>
+<li><strong>Why it matters</strong>: Core college coursework and foundation for randomized algorithms, hashing analysis, and machine learning.</li>
+<li><strong>Prerequisites</strong>: Basic algebra, sets, and introductory calculus (derivatives and single integrals for continuous PDFs).</li>
+<li><strong>Outcomes</strong>: Model uncertain events, compute conditional probabilities cleanly, choose the right distribution, and check assumptions before applying formulas.</li>
+</ul>
+<h3>1. Sample Spaces &amp; Probability Axioms</h3>
+<ul>
+<li><strong>Sample space (<span class="math-inline">S</span>)</strong>: Set of all possible outcomes of an experiment.</li>
+<li><strong>Event (<span class="math-inline">A</span>)</strong>: Any subset <span class="math-inline">A ⊆ S</span>.</li>
+<li><strong>Three axioms</strong>:</li>
+</ul>
+<ol>
+<li><span class="math-inline">0 ≤ P(A) ≤ 1</span></li>
+<li><span class="math-inline">P(S) = 1</span></li>
+<li>For mutually exclusive events (<span class="math-inline">A ∩ B = ∅</span>): <span class="math-inline">P(A ∪ B) = P(A) + P(B)</span>.</li>
+</ol>
+<ul>
+<li><strong>Useful rules</strong>:</li>
+<li>Complement: <span class="math-inline">P(A^c) = 1 - P(A)</span></li>
+<li>Inclusion-exclusion: <span class="math-inline">P(A ∪ B) = P(A) + P(B) - P(A ∩ B)</span></li>
+<li>Equally likely outcomes: <span class="math-inline">P(A) = (|A|) / (|S|)</span> (only when symmetry guarantees equal probability!).</li>
+</ul>
+<h3>2. Conditional Probability, Independence &amp; Bayes&#x27; Theorem</h3>
+<ul>
+<li><strong>Conditional probability</strong>: <span class="math-inline">P(A | B) = (P(A ∩ B)) / (P(B))</span> for <span class="math-inline">P(B) &gt; 0</span>.</li>
+<li><strong>Multiplication rule</strong>: <span class="math-inline">P(A ∩ B) = P(A | B) P(B)</span>.</li>
+<li><strong>Independence</strong>: <span class="math-inline">A</span> and <span class="math-inline">B</span> are independent iff <span class="math-inline">P(A ∩ B) = P(A)P(B)</span>. Do <strong>not</strong> confuse with mutually exclusive! If <span class="math-inline">P(A) &gt; 0</span> and <span class="math-inline">P(B) &gt; 0</span>, mutually exclusive events are strongly dependent.</li>
+<li><strong>Law of Total Probability</strong> (partition <span class="math-inline">B_1, …, B_k</span> of <span class="math-inline">S</span>):</li>
+</ul>
+<div class="math-block">P(A) = ∑_i=1^k P(A | B_i) P(B_i)</div>
+<ul>
+<li><strong>Bayes&#x27; Theorem</strong>:</li>
+</ul>
+<div class="math-block">P(B_j | A) = (P(A | B_j) P(B_j)) / (∑_i=1^k P(A | B_i) P(B_i))</div>
+<h4>Solved Example 1: Medical Test (Base-Rate Fallacy)</h4>
+<p>A disease affects <span class="math-inline">1%</span> of people (<span class="math-inline">P(D) = 0.01</span>). A test detects <span class="math-inline">95%</span> of sick people (<span class="math-inline">P(+ | D) = 0.95</span>) and falsely flags <span class="math-inline">5%</span> of healthy people (<span class="math-inline">P(+ | D^c) = 0.05</span>). Find <span class="math-inline">P(D | +)</span>.</p>
+<ol>
+<li><span class="math-inline">P(+) = 0.95(0.01) + 0.05(0.99) = 0.0095 + 0.0495 = 0.059</span>.</li>
+<li><span class="math-inline">P(D | +) = (0.0095) / (0.059) ≈ 0.161</span> (<span class="math-inline">16.1%</span>, not <span class="math-inline">95%</span>!).</li>
+</ol>
+<ul>
+<li><strong>Key insight</strong>: Always multiply by the prior <span class="math-inline">P(D)</span>. Low base rates create many false positives.</li>
+</ul>
+<h3>3. Random Variables, Expectation &amp; Variance</h3>
+<ul>
+<li><strong>Discrete RV (<span class="math-inline">X</span>)</strong>: Takes countable values; PMF <span class="math-inline">p(x) = P(X = x)</span> with <span class="math-inline">∑_x p(x) = 1</span>.</li>
+<li><strong>Continuous RV (<span class="math-inline">X</span>)</strong>: PDF <span class="math-inline">f(x) ≥ 0</span> with <span class="math-inline">∫_-∞^∞ f(x) dx = 1</span>, and <span class="math-inline">P(X = x) = 0</span> at a single point! Probabilities are areas: <span class="math-inline">P(a ≤ X ≤ b) = ∫_a^b f(x) dx</span>.</li>
+<li><strong>CDF</strong>: <span class="math-inline">F(x) = P(X ≤ x)</span> (non-decreasing, goes from <span class="math-inline">0</span> to <span class="math-inline">1</span>).</li>
+<li><strong>Expectation</strong>: <span class="math-inline">E[X] = ∑_x x p(x)</span> (discrete) or <span class="math-inline">∫ x f(x) dx</span> (continuous).</li>
+<li><strong>Linearity of expectation (ALWAYS holds, even when dependent!)</strong>:</li>
+</ul>
+<div class="math-block">E[aX + bY + c] = aE[X] + bE[Y] + c</div>
+<ul>
+<li><strong>Variance</strong>: <span class="math-inline">Var(X) = E[(X - μ)^2] = E[X^2] - (E[X])^2</span>.</li>
+<li><strong>Scaling</strong>: <span class="math-inline">Var(aX + b) = a^2 Var(X)</span>.</li>
+<li><strong>Additivity</strong>: <span class="math-inline">Var(X + Y) = Var(X) + Var(Y)</span> only when uncorrelated / independent (otherwise add <span class="math-inline">2 Cov(X, Y)</span>).</li>
+</ul>
+<h4>Solved Example 2: Linearity of Expectation</h4>
+<p>Toss a fair coin 3 times. Let <span class="math-inline">X</span> be the number of heads. Write <span class="math-inline">X = I_1 + I_2 + I_3</span> where <span class="math-inline">I_k = 1</span> if toss <span class="math-inline">k</span> is heads, else <span class="math-inline">0</span>.</p>
+<ul>
+<li><span class="math-inline">E[I_k] = P(I_k = 1) = 0.5</span>.</li>
+<li><span class="math-inline">E[X] = E[I_1] + E[I_2] + E[I_3] = 1.5</span>.</li>
+</ul>
+<h3>4. Core Probability Distributions (Formula Sheet)</h3>
+<div tabindex="0" role="region" aria-label="Study table" class="table-wrap"><table class="data-table"><thead><tr><th>Distribution</th><th>Models</th><th>Mean <span class="math-inline">E[X]</span></th><th>Variance <span class="math-inline">Var(X)</span></th><th>Key Formula</th></tr></thead><tbody><tr><td><strong>Bernoulli(<span class="math-inline">p</span>)</strong></td><td>Single success/fail trial</td><td><span class="math-inline">p</span></td><td><span class="math-inline">p(1-p)</span></td><td><span class="math-inline">P(X=1)=p</span></td></tr><tr><td><strong>Binomial(<span class="math-inline">n,p</span>)</strong></td><td># successes in <span class="math-inline">n</span> indep. trials</td><td><span class="math-inline">np</span></td><td><span class="math-inline">np(1-p)</span></td><td><span class="math-inline">C(n, k)p^k(1-p)^n-k</span></td></tr><tr><td><strong>Geometric(<span class="math-inline">p</span>)</strong></td><td>Trials until 1st success (1,2,...)</td><td><span class="math-inline">1/p</span></td><td><span class="math-inline">(1-p)/p^2</span></td><td><span class="math-inline">(1-p)^k-1p</span></td></tr><tr><td><strong>Poisson(<span class="math-inline">λ</span>)</strong></td><td>Rare event count in interval</td><td><span class="math-inline">λ</span></td><td><span class="math-inline">λ</span></td><td><span class="math-inline">e^-λλ^k / k!</span></td></tr><tr><td><strong>Uniform(<span class="math-inline">a,b</span>)</strong></td><td>Equal density on <span class="math-inline">[a,b]</span></td><td><span class="math-inline">(a+b)/2</span></td><td><span class="math-inline">(b-a)^2/12</span></td><td><span class="math-inline">f(x) = 1/(b-a)</span></td></tr><tr><td><strong>Exponential(<span class="math-inline">λ</span>)</strong></td><td>Time until next Poisson event</td><td><span class="math-inline">1/λ</span></td><td><span class="math-inline">1/λ^2</span></td><td><span class="math-inline">λ e^-λ x, x ≥ 0</span></td></tr><tr><td><strong>Normal(<span class="math-inline">μ,σ^2</span>)</strong></td><td>Bell curve / CLT limit</td><td><span class="math-inline">μ</span></td><td><span class="math-inline">σ^2</span></td><td><span class="math-inline">Z = (X - μ)/σ</span></td></tr></tbody></table></div>
+<h3>5. Limit Theorems &amp; Statistics Essentials</h3>
+<ul>
+<li><strong>Law of Large Numbers (LLN)</strong>: Sample mean <span class="math-inline">X̄_n → μ</span> as <span class="math-inline">n → ∞</span>.</li>
+<li><strong>Central Limit Theorem (CLT)</strong>: For i.i.d. RVs with finite <span class="math-inline">μ, σ^2</span>, <span class="math-inline">(X̄_n - μ) / (σ / √(n)) → N(0, 1)</span> as <span class="math-inline">n</span> grows.</li>
+<li><strong>Sample vs population</strong>: Population variance divides by <span class="math-inline">N</span>; unbiased sample variance <span class="math-inline">s^2</span> divides by <span class="math-inline">n - 1</span>.</li>
+<li><strong>Correlation <span class="math-inline">≠</span> causation</strong>: High Pearson <span class="math-inline">r</span> measures linear association only.</li>
+</ul>
+<h3>6. Common Mistakes</h3>
+<ol>
+<li>Confusing <span class="math-inline">P(A | B)</span> with <span class="math-inline">P(B | A)</span> (prosecutor&#x27;s / base-rate fallacy).</li>
+<li>Treating mutually exclusive events as independent.</li>
+<li>Forgetting to square the constant in <span class="math-inline">Var(aX) = a^2Var(X)</span>.</li>
+<li>Treating a continuous PDF value <span class="math-inline">f(x)</span> as a probability (it can exceed <span class="math-inline">1</span>!).</li>
+<li>Adding variances without checking independence.</li>
+</ol>
+<h3>7. Quick Self-Check Questions</h3>
+<ol>
+<li>If <span class="math-inline">P(A) = 0.4</span>, <span class="math-inline">P(B) = 0.5</span>, and <span class="math-inline">A, B</span> are independent, what is <span class="math-inline">P(A ∪ B)</span>?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-1" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-1" hidden><span class="math-inline">0.4 + 0.5 - (0.4)(0.5) = 0.7</span>.</div></div></li>
+<li>What is the probability of rolling two dice and getting a sum of 7?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-2" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-2" hidden>6 favorable pairs out of 36 outcomes <span class="math-inline">= 1/6</span>.</div></div></li>
+<li>Does <span class="math-inline">E[X + Y] = E[X] + E[Y]</span> require independence?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-3" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-3" hidden>No. Linearity of expectation always holds.</div></div></li>
+</ol>
+<h3>External Resources</h3>
+<ul>
+<li>Harvard Stat 110: <a href="https://stat110.hsites.harvard.edu/" target="_blank" rel="noopener noreferrer">https://stat110.hsites.harvard.edu/</a></li>
+<li>Khan Academy Probability &amp; Math: <a href="https://www.khanacademy.org/math" target="_blank" rel="noopener noreferrer">https://www.khanacademy.org/math</a></li>
+<li>MIT 6.042J (discrete probability unit): <a href="https://openlearninglibrary.mit.edu/courses/course-v1:OCW+6.042J+2T2019/about" target="_blank" rel="noopener noreferrer">https://openlearninglibrary.mit.edu/courses/course-v1:OCW+6.042J+2T2019/about</a></li>
+</ul></article>
+    <article class="note-card" id="note-discrete-mathematics"><div class="note-card-head"><div><span class="badge badge-internal" style="margin-bottom:6px">College Priority P0 · Hosted Note</span><h3>Discrete Mathematics (Logic, Proofs, Counting, Graphs)</h3></div><a class="btn btn-sm" href="../notes/discrete-mathematics.md" download>Download .md</a></div><div class="note-callout">Status: Hosted on Study Hub. Pair with <strong>MIT 6.042J: Mathematics for Computer Science</strong> for full lectures, proofs, and problem sets.</div>
+<h3>Overview</h3>
+<ul>
+<li><strong>Covers</strong>: Propositional and predicate logic, proof techniques, induction, sets, relations, functions, counting/combinatorics, recurrences, and basic graph theory.</li>
+<li><strong>Why it matters</strong>: Directly underpins correctness proofs, loop invariants, Big-O recurrences, hashing, trees, and graphs.</li>
+<li><strong>Prerequisites</strong>: High school algebra.</li>
+<li><strong>Outcomes</strong>: Read and write clean proofs, count valid configurations accurately, solve standard recurrences, and apply basic graph invariants.</li>
+</ul>
+<h3>1. Logic &amp; Truth Rules</h3>
+<ul>
+<li><strong>Implication (<span class="math-inline">P → Q</span>)</strong>: False <strong>only</strong> when <span class="math-inline">P</span> is True and <span class="math-inline">Q</span> is False. Equivalent to <span class="math-inline">¬ P ∨ Q</span>.</li>
+<li><strong>Converse</strong>: <span class="math-inline">Q → P</span> (NOT equivalent to <span class="math-inline">P → Q</span>!).</li>
+<li><strong>Contrapositive</strong>: <span class="math-inline">¬ Q → ¬ P</span> (ALWAYS logically equivalent to <span class="math-inline">P → Q</span>!).</li>
+<li><strong>De Morgan&#x27;s Laws</strong>:</li>
+<li><span class="math-inline">¬(P ∧ Q) ≡ ¬ P ∨ ¬ Q</span></li>
+<li><span class="math-inline">¬(P ∨ Q) ≡ ¬ P ∧ ¬ Q</span></li>
+<li><strong>Negating quantifiers</strong>:</li>
+<li><span class="math-inline">¬(∀ x P(x)) ≡ ∃ x ¬ P(x)</span></li>
+<li><span class="math-inline">¬(∃ x P(x)) ≡ ∀ x ¬ P(x)</span></li>
+</ul>
+<h3>2. Proof Techniques</h3>
+<ol>
+<li><strong>Direct proof</strong>: Assume <span class="math-inline">P</span>, deduce <span class="math-inline">Q</span> step by step.</li>
+<li><strong>Contrapositive</strong>: Assume <span class="math-inline">¬ Q</span>, prove <span class="math-inline">¬ P</span>.</li>
+<li><strong>Proof by contradiction</strong>: Assume <span class="math-inline">P ∧ ¬ Q</span>, reach an impossible statement (e.g., <span class="math-inline">√(2)</span> irrationality).</li>
+<li><strong>Mathematical induction</strong>:</li>
+</ol>
+<ul>
+<li><strong>Base case</strong>: Verify <span class="math-inline">P(n_0)</span> holds.</li>
+<li><strong>Inductive hypothesis</strong>: Assume <span class="math-inline">P(k)</span> holds for arbitrary <span class="math-inline">k ≥ n_0</span>.</li>
+<li><strong>Inductive step</strong>: Prove <span class="math-inline">P(k+1)</span> using <span class="math-inline">P(k)</span>.</li>
+</ul>
+<ol>
+<li><strong>Strong induction</strong>: Assume <span class="math-inline">P(n_0), P(n_0+1), …, P(k)</span> all hold to prove <span class="math-inline">P(k+1)</span> (used for prime factorization and tree/recursion proofs).</li>
+</ol>
+<h4>Solved Example 1: Induction Sum Formula</h4>
+<p>Prove <span class="math-inline">∑_i=1^n i = (n(n+1)) / (2)</span> for all integers <span class="math-inline">n ≥ 1</span>.</p>
+<ul>
+<li><strong>Base (<span class="math-inline">n=1</span>)</strong>: LHS <span class="math-inline">= 1</span>, RHS <span class="math-inline">= 1(2)/2 = 1</span>. Holds.</li>
+<li><strong>Step</strong>: Assume sum up to <span class="math-inline">k</span> is <span class="math-inline">(k(k+1)) / (2)</span>. Add <span class="math-inline">(k+1)</span>:</li>
+</ul>
+<div class="math-block">(k(k+1)) / (2) + (k+1) = (k+1)((k) / (2) + 1) = ((k+1)(k+2)) / (2).</div>
+<p>Holds for <span class="math-inline">k+1</span>. QED.</p>
+<h3>3. Sets, Relations &amp; Functions</h3>
+<ul>
+<li><strong>Power set</strong>: If <span class="math-inline">|A| = n</span>, then <span class="math-inline">|P(A)| = 2^n</span>.</li>
+<li><strong>Equivalence relation</strong> on a set must be:</li>
+</ul>
+<ol>
+<li><strong>Reflexive</strong>: <span class="math-inline">(a, a) ∈ R</span></li>
+<li><strong>Symmetric</strong>: <span class="math-inline">(a, b) ∈ R ⇒ (b, a) ∈ R</span></li>
+<li><strong>Transitive</strong>: <span class="math-inline">(a, b), (b, c) ∈ R ⇒ (a, c) ∈ R</span>.</li>
+</ol>
+<ul>
+<li><strong>Partial order</strong>: Reflexive, <strong>antisymmetric</strong>, and transitive (models task dependencies / DAGs).</li>
+<li><strong>Functions</strong>:</li>
+<li><strong>Injective (1-to-1)</strong>: <span class="math-inline">f(a) = f(b) ⇒ a = b</span>.</li>
+<li><strong>Surjective (onto)</strong>: Every codomain element is hit.</li>
+<li><strong>Bijective</strong>: Both injective and surjective (invertible).</li>
+</ul>
+<h3>4. Counting &amp; Combinatorics</h3>
+<ul>
+<li><strong>Product rule</strong>: Sequential independent choices multiply (<span class="math-inline">m × n</span>).</li>
+<li><strong>Sum rule</strong>: Disjoint alternatives add (<span class="math-inline">m + n</span>).</li>
+<li><strong>Permutations (order matters)</strong>: <span class="math-inline">P(n, k) = (n!) / ((n-k)!)</span>.</li>
+<li><strong>Combinations (order does NOT matter)</strong>: <span class="math-inline">C(n, k) = (n!) / (k!(n-k)!)</span>.</li>
+<li><strong>Stars and bars</strong> (non-negative integer solutions to <span class="math-inline">x_1 + … + x_r = n</span>): <span class="math-inline">C(n + r - 1, r - 1)</span>.</li>
+<li><strong>Pigeonhole principle</strong>: Putting <span class="math-inline">n + 1</span> items into <span class="math-inline">n</span> boxes guarantees at least one box has <span class="math-inline">≥ 2</span> items (explains hash collisions!).</li>
+<li><strong>Inclusion-Exclusion</strong>: <span class="math-inline">|A ∪ B| = |A| + |B| - |A ∩ B|</span>.</li>
+</ul>
+<h4>Solved Example 2: Distinct Subsets &amp; Handshakes</h4>
+<p>How many edges does a complete simple graph <span class="math-inline">K_n</span> have?</p>
+<ul>
+<li>Each edge chooses 2 distinct vertices (order does not matter): <span class="math-inline">C(n, 2) = (n(n-1)) / (2)</span>.</li>
+</ul>
+<h3>5. Recurrences &amp; Algorithm Cost</h3>
+<ul>
+<li>Linear scan / loop reduction: <span class="math-inline">T(n) = T(n-1) + O(1) ⇒ O(n)</span>.</li>
+<li>Binary search: <span class="math-inline">T(n) = T(n/2) + O(1) ⇒ O(log n)</span>.</li>
+<li>Merge sort: <span class="math-inline">T(n) = 2T(n/2) + O(n) ⇒ O(n log n)</span>.</li>
+<li>Naive Fibonacci: <span class="math-inline">T(n) = T(n-1) + T(n-2) + O(1) ⇒ O(φ^n)</span> (exponential!).</li>
+<li><strong>Master Theorem</strong> quick pattern for <span class="math-inline">T(n) = aT(n/b) + Θ(n^d)</span> (<span class="math-inline">a ≥ 1, b &gt; 1</span>):</li>
+<li>If <span class="math-inline">d &lt; log_b a</span>: <span class="math-inline">O(n^log_b a)</span> (work dominated by leaves).</li>
+<li>If <span class="math-inline">d = log_b a</span>: <span class="math-inline">O(n^d log n)</span> (balanced across levels, e.g., Merge Sort).</li>
+<li>If <span class="math-inline">d &gt; log_b a</span>: <span class="math-inline">O(n^d)</span> (work dominated by root).</li>
+</ul>
+<h3>6. Graph Theory Basics</h3>
+<ul>
+<li><strong>Simple graph</strong>: <span class="math-inline">G = (V, E)</span> with no self-loops or parallel edges.</li>
+<li><strong>Handshake Lemma</strong>: <span class="math-inline">∑_v ∈ V deg(v) = 2|E|</span> (so the number of odd-degree vertices is always even!).</li>
+<li><strong>Tree</strong>: Connected acyclic graph. Always has <span class="math-inline">|E| = |V| - 1</span> and a unique simple path between any two vertices.</li>
+<li><strong>Bipartite graph</strong>: Vertices split into 2 sets with no edges inside a set (iff graph contains no odd cycle).</li>
+<li><strong>Directed Acyclic Graph (DAG)</strong>: Admits a topological ordering.</li>
+</ul>
+<h3>7. Common Mistakes</h3>
+<ol>
+<li>Assuming <span class="math-inline">P → Q</span> implies <span class="math-inline">Q → P</span> (converse error).</li>
+<li>Using permutations when order does not matter (overcounting by <span class="math-inline">k!</span>).</li>
+<li>Skipping the base case (or wrong base case) in induction.</li>
+<li>Forgetting that a disconnected graph with <span class="math-inline">|E| = |V| - 1</span> is NOT a tree.</li>
+</ol>
+<h3>8. Quick Self-Check Questions</h3>
+<ol>
+<li>Negate: &quot;Every student in the class passed every exam.&quot;<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-4" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-4" hidden>&quot;There exists a student who did not pass at least one exam.&quot;</div></div></li>
+<li>In a graph with 6 vertices and degrees 2, 2, 3, 3, 4, 4, how many edges are there?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-5" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-5" hidden>Sum <span class="math-inline">= 18</span>, so <span class="math-inline">|E| = 18 / 2 = 9</span>.</div></div></li>
+<li>What is <span class="math-inline">C(5, 2)</span>?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="sq-6" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="sq-6" hidden><span class="math-inline">5! / (2!3!) = 10</span>.</div></div></li>
+</ol>
+<h3>External Resources</h3>
+<ul>
+<li>MIT 6.042J: <a href="https://openlearninglibrary.mit.edu/courses/course-v1:OCW+6.042J+2T2019/about" target="_blank" rel="noopener noreferrer">https://openlearninglibrary.mit.edu/courses/course-v1:OCW+6.042J+2T2019/about</a></li>
+<li>MIT 6.006 (applies recurrences &amp; graphs): <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/" target="_blank" rel="noopener noreferrer">https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/</a></li>
+</ul></article>
+    <section class="section">
+      <div class="section-head"><div><span class="section-eyebrow">Catalog</span><h2>Mathematics Resources</h2></div></div>
+      <div class="res-grid" data-subject-cat="Mathematics"></div>
+    </section>
+    
+    <footer class="site-footer">
+      <div class="footer-col">
+        <h3>Core Tracks (P0)</h3>
+        <ul>
+          <li><a href="../cpp/notes.html">C++ Full Course (60 chapters)</a></li>
+          <li><a href="../dsa-python/index.html">Python DSA Hub &amp; Roadmap</a></li>
+          <li><a href="../subjects/mathematics.html">Probability &amp; Discrete Math</a></li>
+          <li><a href="../subjects/developer-essentials.html">Git &amp; GitHub Notes</a></li>
+          <li><a href="../subjects/ai-academy.html">Prompt Engineering &amp; AI Fluency</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>More Sections</h3>
+        <ul>
+          <li><a href="../library.html">Full Resource Library</a></li>
+          <li><a href="../subjects/programming.html">Programming Languages</a></li>
+          <li><a href="../subjects/dsa-overview.html">DSA &amp; Problem Solving</a></li>
+          <li><a href="../subjects/web-development.html">Web Development (P2 - Later)</a></li>
+          <li><a href="../library.html#progress-section">My Progress</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Downloadable Notes</h3>
+        <ul>
+          <li><a href="../cpp/notes.md" download>C++ Bro Code Notes (.md)</a></li>
+          <li><a href="../dsa-python/notes_video1.md" download>Python DSA Video 1 (.md)</a></li>
+          <li><a href="../dsa-python/notes_video2.md" download>Python DSA Video 2 (.md)</a></li>
+          <li><a href="../notes/probability-statistics.md" download>Probability &amp; Stats (.md)</a></li>
+          <li><a href="../notes/discrete-mathematics.md" download>Discrete Math (.md)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>External Hub</h3>
+        <ul>
+          <li><a href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer">Live Claude Resource Hub &#8599;</a></li>
+          <li><a href="https://github.com/Harshit-Batra2008/Study-Hub" target="_blank" rel="noopener noreferrer">GitHub Repository &#8599;</a></li>
+          <li><a href="../data/resources.json">Resource Catalog JSON</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>Static GitHub Pages study hub. Zero external trackers or backend required.</span>
+        <span>Progress saves locally in this browser via localStorage.</span>
+      </div>
+    </footer>
+  </main>
+  <script src="../data/resources-data.js"></script>
+  <script src="../assets/hub.js"></script>
+</body>
+</html>

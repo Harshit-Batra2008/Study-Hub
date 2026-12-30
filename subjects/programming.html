@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>
+    try {
+      var s = localStorage.getItem("color-scheme");
+      if (s === "dark" || s === "light") document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch (e) {}
+  </script>
+  <title>Programming Languages - Study Hub</title>
+  <link rel="stylesheet" href="../assets/theme.css"/>
+  <style>
+.note-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 20px; box-shadow: var(--shadow); }
+.note-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border-subtle); }
+.note-card-head h3 { font-family: var(--font-serif); font-size: 1.35rem; margin: 0; }
+.note-card h3 { font-family: var(--font-serif); font-size: 1.18rem; margin: 18px 0 7px; }
+.note-card h4 { font-size: 0.98rem; font-weight: 700; margin: 14px 0 5px; color: var(--accent); }
+.note-card p { margin: 0 0 10px; font-size: 14.5px; }
+.note-card ul, .note-card ol { margin: 0 0 10px; padding-left: 22px; font-size: 14.5px; }
+.note-card li { margin-bottom: 5px; }
+.note-callout { padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 13.5px; margin: 10px 0 14px; }
+.math-inline { font-family: var(--font-serif); font-style: italic; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.math-block { font-family: var(--font-serif); font-size: 15.5px; text-align: center; padding: 12px 16px; margin: 12px 0; background: var(--surface-2); border: 1px solid var(--border-subtle); border-radius: 8px; overflow-x: auto; }
+.table-wrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--border-subtle); border-radius: 8px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.data-table th, .data-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+.data-table thead th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.cov-hosted { background: var(--code-bg); color: var(--code-c); }
+.cov-ext { background: var(--concept-bg); color: var(--concept); }
+.cov-miss { background: var(--warn-bg); color: var(--warn-c); }
+.code-wrap { margin: 12px 0; border: 1px solid var(--border); border-radius: 8px; background: light-dark(#F2ECE3, #13110F); overflow: hidden; }
+.code-head { display: flex; justify-content: space-between; align-items: center; padding: 5px 12px; background: var(--surface-2); border-bottom: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); }
+.copy-btn { font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.copy-btn:hover { background: var(--accent-soft); color: var(--accent); }
+.code-wrap pre { margin: 0; padding: 12px 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 12.8px; line-height: 1.5; }
+.code-wrap code, .note-card code { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.code-wrap pre code { background: none; padding: 0; }
+.check-list { list-style: none; padding-left: 4px !important; }
+.check-list label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+.quiz-rev { margin-top: 6px; }
+.reveal-panel { margin-top: 6px; padding: 8px 12px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; font-size: 13.5px; }
+.reveal-panel[hidden] { display: none; }
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.ov-box { padding: 15px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.ov-box h3 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin: 0 0 6px; font-family: var(--font-sans); }
+.ov-box p, .ov-box ul { margin: 0; font-size: 13.5px; color: var(--text-muted); }
+.ov-box ul { padding-left: 16px; }
+</style>
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand-link" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">SH</span>
+          <span>Study Hub</span>
+        </a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a class="nav-link" href="../index.html">Home</a>
+          <a class="nav-link" href="../library.html">Library</a>
+          <a class="nav-link" href="../subjects/programming.html" aria-current="page">Programming</a>
+          <a class="nav-link" href="../subjects/dsa-overview.html">DSA</a>
+          <a class="nav-link" href="../subjects/mathematics.html">Math</a>
+          <a class="nav-link" href="../subjects/developer-essentials.html">Dev Tools</a>
+          <a class="nav-link" href="../subjects/ai-academy.html">AI Academy</a>
+          <a class="nav-link" href="../subjects/web-development.html">Web (P2)</a>
+          <a class="nav-link nav-live" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live Hub &#8599;</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="icon-btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+          <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle light and dark theme">
+            <span class="icon-dark">Dark</span>
+            <span class="icon-light">Light</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <nav class="mobile-nav" id="mobile-nav" data-mobile-nav aria-label="Mobile navigation">
+      <a class="nav-link" href="../index.html">Home</a>
+    <a class="nav-link" href="../library.html">Library</a>
+    <a class="nav-link" href="../subjects/programming.html" aria-current="page">Programming</a>
+    <a class="nav-link" href="../subjects/dsa-overview.html">DSA</a>
+    <a class="nav-link" href="../subjects/mathematics.html">Math</a>
+    <a class="nav-link" href="../subjects/developer-essentials.html">Dev Tools</a>
+    <a class="nav-link" href="../subjects/ai-academy.html">AI Academy</a>
+    <a class="nav-link" href="../subjects/web-development.html">Web (P2)</a>
+    <a class="nav-link nav-live" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live Hub &#8599;</a>
+    </nav>
+  </div>
+  <main class="hub-main" id="main-content">
+    
+    <section class="section" style="margin-bottom:24px">
+      <span class="section-eyebrow">Section A &middot; P0 / P1 / P2</span>
+      <h1 style="font-family:var(--font-serif);font-size:clamp(1.8rem,3.2vw,2.45rem);margin:0 0 8px">Programming Languages</h1>
+      <p class="section-desc">C++ and Python come first (P0). C builds systems intuition (P1). Java stays parked for a later stage (P2).</p>
+      <div class="hero-actions" style="margin-top:16px">
+        <a class="btn btn-primary" href="../cpp/notes.html">Open Bro Code C++ Notes</a>
+        <a class="btn" href="../dsa-python/index.html">Open Python DSA Hub</a>
+        <a class="btn" href="../notes/cpp-python-quickref.md" download>Download C++ vs Python .md</a>
+      </div>
+    </section>
+    <div class="overview-grid">
+      <div class="ov-box"><h3>Learning Order</h3><ul><li>1. C++ fundamentals &amp; pointers (P0)</li><li>2. Python foundations &amp; DSA (P0)</li><li>3. C memory model (P1)</li><li>4. Java OOP/backend (P2)</li></ul></div>
+      <div class="ov-box"><h3>Prerequisites</h3><p>None for C++ or Python. Basic loops and functions before pointers or data structures.</p></div>
+      <div class="ov-box"><h3>Outcomes</h3><p>Write clean C++ and Python programs, manage memory safely, and translate algorithms across both languages.</p></div>
+    </div>
+    <section class="section">
+      <div class="section-head"><div><span class="section-eyebrow">Verified Repository Status</span><h2>Content Coverage Matrix</h2></div></div>
+      <div tabindex="0" role="region" aria-label="Content coverage status" class="table-wrap"><table class="data-table"><thead><tr><th>Component</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td><strong>C++ Course Notes (Bro Code)</strong></td><td><span class="badge cov-hosted">Hosted</span></td><td>60 chapters in <code>../cpp/notes.html</code> + <code>../cpp/notes.md</code> (74-term glossary, 10 self-test Qs, 26 SVGs).</td></tr><tr><td><strong>C++ Source Code</strong></td><td><span class="badge cov-hosted">Hosted</span></td><td>71 runnable files (<code>70 .cpp</code> + <code>1 .sh</code>) inside <code>../cpp/code/</code>.</td></tr><tr><td><strong>C++ Progress Tracking</strong></td><td><span class="badge cov-hosted">Hosted</span></td><td>Per-chapter review checkboxes persisted under <code>localStorage[&#x27;cpp_brocode_reviewed_v1&#x27;]</code>.</td></tr><tr><td><strong>C++ Exercises / Cheatsheet</strong></td><td><span class="badge cov-hosted">Hosted</span></td><td>Mini projects (banking, RPS, Luhn, tic-tac-toe, quiz) and Code/Commands cheat sheet inside <code>notes.html</code>.</td></tr><tr><td><strong>Python DSA &amp; Core Notes</strong></td><td><span class="badge cov-hosted">Hosted</span></td><td>2 offline video sites + 2 <code>.md</code> notes + 12 <code>.py</code> files under <code>../dsa-python/</code>.</td></tr><tr><td><strong>Python Language Basics Notes</strong></td><td><span class="badge cov-ext">External</span></td><td>General syntax tutorial linked via Official Python 3 Tutorial (local Python-basics .md not yet prepared).</td></tr><tr><td><strong>C Programming Notes</strong></td><td><span class="badge cov-ext">External</span></td><td>Linked via Beej&#x27;s Guide to C and CS50x; local C notes not yet prepared.</td></tr><tr><td><strong>Java Notes (P2)</strong></td><td><span class="badge cov-miss">Not Yet Prepared</span></td><td>Later stage; official Dev.java link only.</td></tr></tbody></table></div>
+    </section>
+    <article class="note-card" id="note-cpp-python-quickref"><div class="note-card-head"><div><span class="badge badge-internal" style="margin-bottom:6px">Hosted Note · P0</span><h3>C++ vs Python Quick Reference</h3></div><a class="btn btn-sm" href="../notes/cpp-python-quickref.md" download>Download .md</a></div><div class="note-callout">Status: Hosted on Study Hub. Complements the existing full <strong>Bro Code C++ Notes</strong> (<code>cpp/notes.html</code>) and <strong>Python DSA Study Sites</strong> (<code>dsa-python/index.html</code>).</div>
+<h3>Side-by-Side Fundamentals</h3>
+<div tabindex="0" role="region" aria-label="Study table" class="table-wrap"><table class="data-table"><thead><tr><th>Concept</th><th>Python</th><th>C++</th></tr></thead><tbody><tr><td>Typing</td><td>Dynamic, checked at runtime</td><td>Static, checked at compile time</td></tr><tr><td>Dynamic array</td><td><code>list</code> (<code>a.append(x)</code>, <code>len(a)</code>)</td><td><code>std::vector&lt;int&gt;</code> (<code>v.push_back(x)</code>, <code>v.size()</code>)</td></tr><tr><td>Hash map</td><td><code>dict</code> (<code>d[k] = v</code>, <code>k in d</code>)</td><td><code>std::unordered_map&lt;K, V&gt;</code></td></tr><tr><td>Sorted map / BST</td><td>Not built-in (Video 1 builds <code>TreeMap</code>)</td><td><code>std::map&lt;K, V&gt;</code> (balanced tree)</td></tr><tr><td>Hash set</td><td><code>set</code> (<code>s.add(x)</code>)</td><td><code>std::unordered_set&lt;T&gt;</code></td></tr><tr><td>Stack / Queue</td><td><code>list</code> / <code>collections.deque</code></td><td><code>std::stack&lt;T&gt;</code> / <code>std::queue&lt;T&gt;</code></td></tr><tr><td>References / Pointers</td><td>Everything is an object reference</td><td>Explicit values, <code>&amp;</code> references, <code>*</code> pointers</td></tr><tr><td>Memory cleanup</td><td>Garbage collected</td><td>Scope-based (RAII) / smart pointers (<code>unique_ptr</code>); avoid raw <code>new</code>/<code>delete</code> leaks</td></tr><tr><td>Compile / Run</td><td><code>python file.py</code></td><td><code>g++ -std=c++17 -Wall -Wextra file.cpp -o app &amp;&amp; ./app</code></td></tr></tbody></table></div>
+<h3>Common Cross-Language Traps</h3>
+<ol>
+<li><strong>Integer division</strong>: Python uses <code>//</code> (<code>5 // 2 == 2</code>, <code>/</code> gives <code>2.5</code>). C++ uses <code>/</code> on ints (<code>5 / 2 == 2</code>).</li>
+<li><strong>Negative modulo</strong>: Python <code>-1 % 5 == 4</code>. C++ <code>-1 % 5 == -1</code> (write <code>((x % m) + m) % m</code> when wrapping indices!).</li>
+<li><strong>Pass by value vs reference</strong>: C++ copies <code>vector</code>/<code>string</code> by value unless you pass <code>const auto&amp;</code>!</li>
+<li><strong>Uninitialized variables</strong>: Python raises <code>NameError</code>. C++ reads garbage memory (undefined behavior).</li>
+<li><strong>Overflow</strong>: Python ints have arbitrary precision. C++ <code>int</code> overflows past <code>~2.14e9</code> (use <code>long long</code> for large sums).</li>
+</ol>
+<h3>Direct Links to Full Existing Notes</h3>
+<ul>
+<li>Bro Code C++ Notes (60 chapters + 71 files): <code>../cpp/notes.html</code></li>
+<li>Plain C++ Notes: <code>../cpp/notes.md</code></li>
+<li>Python DSA Hub (Roadmap + 24 Patterns): <code>../dsa-python/index.html</code></li>
+<li>LearnCpp: <a href="https://www.learncpp.com/" target="_blank" rel="noopener noreferrer">https://www.learncpp.com/</a></li>
+<li>Official Python Tutorial: <a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener noreferrer">https://docs.python.org/3/tutorial/</a></li>
+</ul></article>
+    <section class="section">
+      <div class="section-head"><div><span class="section-eyebrow">Catalog</span><h2>Programming Resources</h2></div></div>
+      <div class="res-grid" data-subject-cat="Programming Languages"></div>
+    </section>
+    
+    <footer class="site-footer">
+      <div class="footer-col">
+        <h3>Core Tracks (P0)</h3>
+        <ul>
+          <li><a href="../cpp/notes.html">C++ Full Course (60 chapters)</a></li>
+          <li><a href="../dsa-python/index.html">Python DSA Hub &amp; Roadmap</a></li>
+          <li><a href="../subjects/mathematics.html">Probability &amp; Discrete Math</a></li>
+          <li><a href="../subjects/developer-essentials.html">Git &amp; GitHub Notes</a></li>
+          <li><a href="../subjects/ai-academy.html">Prompt Engineering &amp; AI Fluency</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>More Sections</h3>
+        <ul>
+          <li><a href="../library.html">Full Resource Library</a></li>
+          <li><a href="../subjects/programming.html">Programming Languages</a></li>
+          <li><a href="../subjects/dsa-overview.html">DSA &amp; Problem Solving</a></li>
+          <li><a href="../subjects/web-development.html">Web Development (P2 - Later)</a></li>
+          <li><a href="../library.html#progress-section">My Progress</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Downloadable Notes</h3>
+        <ul>
+          <li><a href="../cpp/notes.md" download>C++ Bro Code Notes (.md)</a></li>
+          <li><a href="../dsa-python/notes_video1.md" download>Python DSA Video 1 (.md)</a></li>
+          <li><a href="../dsa-python/notes_video2.md" download>Python DSA Video 2 (.md)</a></li>
+          <li><a href="../notes/probability-statistics.md" download>Probability &amp; Stats (.md)</a></li>
+          <li><a href="../notes/discrete-mathematics.md" download>Discrete Math (.md)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>External Hub</h3>
+        <ul>
+          <li><a href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer">Live Claude Resource Hub &#8599;</a></li>
+          <li><a href="https://github.com/Harshit-Batra2008/Study-Hub" target="_blank" rel="noopener noreferrer">GitHub Repository &#8599;</a></li>
+          <li><a href="../data/resources.json">Resource Catalog JSON</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>Static GitHub Pages study hub. Zero external trackers or backend required.</span>
+        <span>Progress saves locally in this browser via localStorage.</span>
+      </div>
+    </footer>
+  </main>
+  <script src="../data/resources-data.js"></script>
+  <script src="../assets/hub.js"></script>
+</body>
+</html>

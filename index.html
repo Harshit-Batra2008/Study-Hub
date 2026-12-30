@@ -4,37 +4,37 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
   <script>
     try {
       var s = localStorage.getItem("color-scheme");
       if (s === "dark" || s === "light") document.querySelector('meta[name="color-scheme"]').content = s;
     } catch (e) {}
   </script>
-  <title>Study Hub - Developer Learning Platform</title>
-  <link rel="stylesheet" href="assets/theme.css"/>
+  <title>Study Hub - Focused Learning Platform</title>
+  <link rel="stylesheet" href="assets/reader.css"/>
 </head>
-<body data-root="">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="site-header-wrap">
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand-link" href="index.html">
-          <span class="brand-mark" aria-hidden="true">SH</span>
-          <span>Study Hub</span>
-        </a>
-        <nav class="header-nav" aria-label="Main navigation">
+        <a class="brand-link" href="index.html"><svg class="brand-svg" viewBox="0 0 36 36" aria-hidden="true"><rect class="mark-base" x="5" y="25.5" width="26" height="5.5" rx="2.75"/><rect class="mark-mid" x="9.5" y="15.25" width="21.5" height="5.5" rx="2.75"/><rect class="mark-top" x="16" y="5" width="15" height="5.5" rx="2.75"/><circle class="mark-top" cx="8.25" cy="7.75" r="3.25"/></svg><span>Study Hub</span></a>
+        <nav class="header-nav" aria-label="Primary navigation">
           <a class="nav-link" href="index.html" aria-current="page">Home</a>
-          <a class="nav-link" href="library.html">Library</a>
-          <a class="nav-link" href="subjects/programming.html">Programming</a>
-          <a class="nav-link" href="subjects/dsa-overview.html">DSA</a>
-          <a class="nav-link" href="subjects/mathematics.html">Math</a>
-          <a class="nav-link" href="subjects/developer-essentials.html">Dev Tools</a>
-          <a class="nav-link" href="subjects/ai-academy.html">AI Academy</a>
-          <a class="nav-link" href="subjects/web-development.html">Web (P2)</a>
+          <a class="nav-link" href="cpp/notes.html">C++</a>
+          <a class="nav-link" href="dsa-python/index.html">Python DSA</a>
+          <a class="nav-link" href="subjects/git-github.html">Git &amp; GitHub</a>
+          <a class="nav-link" href="subjects/probability-statistics.html">PnS</a>
+          <a class="nav-link" href="subjects/discrete-structures.html">Discrete</a>
+          <a class="nav-link" href="subjects/ai-fluency.html">AI Fluency</a>
+          <a class="nav-link" href="subjects/prompt-engineering.html">Prompt Eng</a>
+          <a class="nav-link" href="explore-later.html">Explore Later</a>
           <a class="nav-link nav-live" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live Hub &#8599;</a>
         </nav>
         <div class="header-actions">
-          <button type="button" class="icon-btn menu-toggle-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+          
+          <button type="button" class="icon-btn menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
           <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle light and dark theme">
             <span class="icon-dark">Dark</span>
             <span class="icon-light">Light</span>
@@ -44,317 +44,179 @@
     </header>
     <nav class="mobile-nav" id="mobile-nav" data-mobile-nav aria-label="Mobile navigation">
       <a class="nav-link" href="index.html" aria-current="page">Home</a>
-    <a class="nav-link" href="library.html">Library</a>
-    <a class="nav-link" href="subjects/programming.html">Programming</a>
-    <a class="nav-link" href="subjects/dsa-overview.html">DSA</a>
-    <a class="nav-link" href="subjects/mathematics.html">Math</a>
-    <a class="nav-link" href="subjects/developer-essentials.html">Dev Tools</a>
-    <a class="nav-link" href="subjects/ai-academy.html">AI Academy</a>
-    <a class="nav-link" href="subjects/web-development.html">Web (P2)</a>
+    <a class="nav-link" href="cpp/notes.html">C++</a>
+    <a class="nav-link" href="dsa-python/index.html">Python DSA</a>
+    <a class="nav-link" href="subjects/git-github.html">Git &amp; GitHub</a>
+    <a class="nav-link" href="subjects/probability-statistics.html">PnS</a>
+    <a class="nav-link" href="subjects/discrete-structures.html">Discrete</a>
+    <a class="nav-link" href="subjects/ai-fluency.html">AI Fluency</a>
+    <a class="nav-link" href="subjects/prompt-engineering.html">Prompt Eng</a>
+    <a class="nav-link" href="explore-later.html">Explore Later</a>
     <a class="nav-link nav-live" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live Hub &#8599;</a>
     </nav>
   </div>
-  <main class="hub-main" id="main-content">
-    
-    <section class="hero">
-      <span class="hero-kicker">Developer Learning Hub &middot; College &amp; Self-Study</span>
-      <h1>One calm place for your notes, code, and CS roadmap.</h1>
-      <p class="hero-lead">Built on top of your existing C++ and Python DSA study sites, now organized with college-priority math, developer essentials, AI Academy notes, and a searchable resource library.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="library.html?priority=P0">Start with P0 Priorities</a>
-        <a class="btn" href="dsa-python/index.html#sec-roadmap">DSA 29-Topic Roadmap</a>
-        <a class="btn" href="cpp/notes.html">C++ 60-Chapter Notes</a>
-        <a class="btn" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer">Live Claude Hub &#8599;</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-item"><span class="stat-val">47</span><span class="stat-lbl">Cataloged resources</span></div>
-        <div class="stat-item"><span class="stat-val">60</span><span class="stat-lbl">C++ chapters hosted</span></div>
-        <div class="stat-item"><span class="stat-val">83</span><span class="stat-lbl">Python &amp; C++ source files</span></div>
-        <div class="stat-item"><span class="stat-val">11</span><span class="stat-lbl">Downloadable .md note files</span></div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="paths-title">
-      <div class="section-head">
-        <div>
-          <span class="section-eyebrow">Current Focus &middot; P0</span>
-          <h2 id="paths-title">Featured Learning Paths</h2>
-          <p class="section-desc">Your hosted courses and highest-priority study tracks, ready to jump straight into notes, code, or practice.</p>
+  <div id="main-content">
+    <main class="hub-main">
+      <section class="hero">
+        <span class="hero-kicker">Personal Learning &amp; Revision Platform</span>
+        <h1>Six focused subjects. Deep notes, real sources, zero filler.</h1>
+        <p class="hero-lead">Built to learn from scratch and revise before exams. Your existing C++ and Python DSA sites are preserved verbatim, joined by research-backed textbook chapters for Git &amp; GitHub, Probability &amp; Statistics, Discrete Structures, AI Fluency, and Prompt Engineering.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#subjects">Browse 6 Learning Areas</a>
+          <a class="btn" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer">Live Claude Resource Hub &#8599;</a>
+          <a class="btn" href="explore-later.html">Explore Later</a>
         </div>
-        <a class="btn btn-sm" href="library.html">Full Library (47) &rarr;</a>
-      </div>
-      <div class="grid-2">
-        <article class="path-card">
-          <div class="path-meta"><span class="badge badge-p0">P0</span><span class="badge badge-internal">Hosted on Study Hub</span></div>
-          <h3>DSA in Python (2 Video Sites + Roadmap)</h3>
-          <p>Preserves both offline video study sites, 29-topic basic-to-advanced roadmap, 24 LeetCode patterns, 12 verified Python files, and both plain Markdown notes.</p>
-          <div class="path-links">
-            <a class="btn btn-sm btn-primary" href="dsa-python/index.html">Open Hub</a>
-            <a class="btn btn-sm" href="dsa-python/dsa_video1.html">Video 1 (Trees/Hash)</a>
-            <a class="btn btn-sm" href="dsa-python/dsa_video2.html">Video 2 (Full DSA)</a>
-            <a class="btn btn-sm" href="subjects/dsa-overview.html">Subject Guide</a>
+      </section>
+
+      <section class="section" id="subjects" aria-labelledby="subjects-title">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Active Scope</span>
+            <h2 id="subjects-title">The Six Learning Areas</h2>
+            <p class="section-desc">Everything outside these six areas is intentionally parked in Explore Later so revision stays focused.</p>
           </div>
-        </article>
-        <article class="path-card">
-          <div class="path-meta"><span class="badge badge-p0">P0</span><span class="badge badge-internal">Hosted on Study Hub</span></div>
-          <h3>C++ Full Course (Bro Code)</h3>
-          <p>Preserves all 60 beginner-to-OOP chapters, 26 inline SVG diagrams, 74-term glossary, 10 self-test questions, 71 source files, and downloadable <code>notes.md</code>.</p>
-          <div class="path-links">
-            <a class="btn btn-sm btn-primary" href="cpp/notes.html">Read C++ Notes</a>
-            <a class="btn btn-sm" href="cpp/notes.md" download>Download .md</a>
-            <a class="btn btn-sm" href="subjects/programming.html">Programming Guide</a>
+        </div>
+        <div class="subject-grid">
+          <article class="subject-card">
+            <div class="subject-meta"><span class="badge badge-accent">01</span><span class="badge badge-ok">Preserved</span></div>
+            <h3>C++</h3>
+            <p>Complete Bro Code beginner-to-OOP course notes preserved verbatim with glossary, quizzes, SVG diagrams, and runnable programs.</p>
+            <div class="subject-stats">60 chapters &middot; 71 source files &middot; 26 SVGs</div>
+            <div class="subject-links">
+              <a class="btn btn-sm btn-primary" href="cpp/notes.html">Open C++ Notes</a>
+              <a class="btn btn-sm" href="cpp/notes.md" download>notes.md</a>
+            </div>
+          </article>
+
+          <article class="subject-card">
+            <div class="subject-meta"><span class="badge badge-accent">02</span><span class="badge badge-ok">Preserved</span></div>
+            <h3>DSA in Python</h3>
+            <p>Both existing video study sites, sorted 29-topic roadmap, 24 LeetCode patterns, code cheat sheets, and self-test quizzes.</p>
+            <div class="subject-stats">2 video sites &middot; 12 .py files &middot; 29 roadmap &middot; 24 patterns</div>
+            <div class="subject-links">
+              <a class="btn btn-sm btn-primary" href="dsa-python/index.html">Open DSA Hub</a>
+              <a class="btn btn-sm" href="dsa-python/dsa_video1.html">Video 1</a>
+              <a class="btn btn-sm" href="dsa-python/dsa_video2.html">Video 2</a>
+            </div>
+          </article>
+
+          <article class="subject-card">
+            <div class="subject-meta"><span class="badge badge-accent">03</span><span class="badge badge-ok">Verified</span></div>
+            <h3>Git &amp; GitHub</h3>
+            <p>Version control mental model, core commands, branching, merging, conflicts, remotes, GitHub workflows, recovery, rebasing, and cheat sheet.</p>
+            <div class="subject-stats">6 chapters &middot; 1525 lines &middot; 26 sources &middot; <span data-subj-done="git-github">0</span>/6 done</div>
+            <div class="subject-links">
+              <a class="btn btn-sm btn-primary" href="subjects/git-github.html">Start Reading</a>
+              <a class="btn btn-sm" href="research/git-github/sources.md">Sources</a>
+            </div>
+          </article>
+
+          <article class="subject-card">
+            <div class="subject-meta"><span class="badge badge-accent">04</span><span class="badge badge-ok">Verified</span></div>
+            <h3>Probability &amp; Statistics (PnS)</h3>
+            <p>Axioms, Bayes' theorem, counting, random variables, discrete &amp; continuous distributions, joint RVs, CLT, MLE, CIs, and hypothesis testing.</p>
+            <div class="subject-stats">6 chapters &middot; 1382 lines &middot; Python-verified &middot; <span data-subj-done="probability-statistics">0</span>/6 done</div>
+            <div class="subject-links">
+              <a class="btn btn-sm btn-primary" href="subjects/probability-statistics.html">Start Reading</a>
+              <a class="btn btn-sm" href="research/probability-statistics/sources.md">Sources</a>
+            </div>
+          </article>
+
+          <article class="subject-card">
+            <div class="subject-meta"><span class="badge badge-accent">05</span><span class="badge badge-ok">Verified</span></div>
+            <h3>Discrete Structures (DS)</h3>
+            <p>Logic, quantifiers, proofs, strong induction, sets, equivalence &amp; poset relations, bijections, combinatorics, recurrences, graphs, and modular math.</p>
+            <div class="subject-stats">6 chapters &middot; 1349 lines &middot; Python-verified &middot; <span data-subj-done="discrete-structures">0</span>/6 done</div>
+            <div class="subject-links">
+              <a class="btn btn-sm btn-primary" href="subjects/discrete-structures.html">Start Reading</a>
+              <a class="btn btn-sm" href="research/discrete-structures/sources.md">Sources</a>
+            </div>
+          </article>
+
+          <article class="subject-card">
+            <div class="subject-meta"><span class="badge badge-accent">06</span><span class="badge badge-ok">Both Verified</span></div>
+            <h3>AI Fluency &amp; Prompt Engineering</h3>
+            <p>Two complete modules: LLM foundations, hallucinations, safety &amp; 4D Framework (5 ch), plus principled prompting, evaluation &amp; template library (5 ch).</p>
+            <div class="subject-stats">10 chapters &middot; 2603 lines &middot; Anthropic/OpenAI/NIST</div>
+            <div class="subject-links">
+              <a class="btn btn-sm btn-primary" href="subjects/ai-fluency.html">AI Fluency (5 ch)</a>
+              <a class="btn btn-sm" href="subjects/prompt-engineering.html">Prompt Eng (5 ch)</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="live-title">
+        <div class="live-hub-card">
+          <div>
+            <span class="badge badge-accent" style="margin-bottom:6px"><span class="live-dot" aria-hidden="true"></span>Externally Maintained &middot; Updates Independently</span>
+            <h2 id="live-title">Live Claude Resource Hub</h2>
+            <p>External collection maintained through Claude that updates independently of this static site. It complements Study Hub's own chapters and never replaces them.</p>
+            <code class="live-hub-url">https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2</code>
           </div>
-        </article>
-        <article class="path-card">
-          <div class="path-meta"><span class="badge badge-p0">P0</span><span class="badge badge-college">College Priority</span><span class="badge badge-internal">Notes Hosted</span></div>
-          <h3>Probability, Statistics &amp; Discrete Math</h3>
-          <p>New structured notes with axioms, Bayes' theorem, distributions formula sheet, induction proofs, combinatorics, recurrences, worked examples, and self-checks.</p>
-          <div class="path-links">
-            <a class="btn btn-sm btn-primary" href="subjects/mathematics.html">Open Math Guide</a>
-            <a class="btn btn-sm" href="notes/probability-statistics.md" download>Prob &amp; Stats .md</a>
-            <a class="btn btn-sm" href="notes/discrete-mathematics.md" download>Discrete Math .md</a>
+          <a class="btn btn-primary" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer">Open Live Claude Resource Hub &#8599;</a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="prog-title">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Local Browser Progress</span>
+            <h2 id="prog-title">Your Study Progress</h2>
           </div>
-        </article>
-        <article class="path-card">
-          <div class="path-meta"><span class="badge badge-p0">P0</span><span class="badge badge-internal">Notes Hosted</span></div>
-          <h3>AI Fluency &amp; Prompt Engineering</h3>
-          <p>Practical notes covering the 4D Framework, prompt structure with before/after examples, context engineering, verification checklist, plus Claude, OpenAI, and DeepLearning.AI courses.</p>
-          <div class="path-links">
-            <a class="btn btn-sm btn-primary" href="subjects/ai-academy.html">Open AI Academy</a>
-            <a class="btn btn-sm" href="notes/prompt-engineering.md" download>Prompt Eng .md</a>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-sm" data-export-progress>Export JSON</button>
+            <button type="button" class="btn btn-sm" data-reset-progress>Reset New Chapters</button>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="p0-title">
-      <div class="section-head">
-        <div>
-          <span class="section-eyebrow">Learn First</span>
-          <h2 id="p0-title">P0 Priority Resources</h2>
-          <p class="section-desc">Curated starting slice across C++, Python, DSA, college math, Git, and AI. Status changes sync immediately with your browser's Progress overview.</p>
         </div>
-        <a class="btn btn-sm" href="library.html?priority=P0">View all P0 resources &rarr;</a>
-      </div>
-      <div class="res-grid" data-home-p0>
-        <p class="empty-state">Loading P0 resources...</p>
-      </div>
-    </section>
-
-    
-    <section class="section" id="live-hub" aria-labelledby="live-hub-title">
-      <div class="live-hub-card">
-        <div>
-          <span class="live-hub-tag"><span class="live-dot" aria-hidden="true"></span>Externally Updated &middot; Claude Artifact</span>
-          <h2 id="live-hub-title">Live Resource Hub</h2>
-          <p>Explore the continuously updated collection of learning resources curated through Claude.</p>
-          <p class="live-hub-note">Opens directly in a new tab. Claude sends <code>frame-ancestors 'self'</code>, so external iframe embedding is blocked on GitHub Pages. Contents are not copied into static Study Hub files.</p>
-          <code class="live-hub-url">https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2</code>
-        </div>
-        <div class="live-hub-cta">
-          <a class="btn btn-primary" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer">Open Live Hub &#8599;</a>
-          <a class="btn" href="library.html">Browse Local Library</a>
-        </div>
-      </div>
-    </section>
-    
-
-    <section class="section" aria-labelledby="dev-title">
-      <div class="section-head">
-        <div>
-          <span class="section-eyebrow">Practical Engineering</span>
-          <h2 id="dev-title">Developer Essentials</h2>
-          <p class="section-desc">Hands-on command sheets, workflows, troubleshooting notes, and curated docs. Start with Git &amp; GitHub (P0), then Linux, HTTP, and testing (P1).</p>
-        </div>
-        <a class="btn btn-sm" href="subjects/developer-essentials.html">Open Dev Essentials &rarr;</a>
-      </div>
-      <div class="grid-3">
-        <article class="domain-card">
-          <div class="path-meta"><span class="badge badge-p0">P0</span><span class="badge badge-internal">Notes Hosted</span></div>
-          <h3>Git &amp; GitHub</h3>
-          <p>Four-area mental model, daily branch/PR flow, safe undo matrix, merge conflict fixes, and Pages deployment.</p>
-          <div class="domain-foot">
-            <a class="btn btn-sm btn-primary" href="subjects/developer-essentials.html#note-git-github">Read Notes</a>
-            <a class="btn btn-sm" href="notes/git-github.md" download>.md</a>
+        <div class="prog-panel">
+          <div class="prog-grid">
+            <div class="prog-tile"><div class="prog-num"><span data-home-cpp>0</span> / 60</div><div class="prog-lbl">C++ chapters reviewed</div></div>
+            <div class="prog-tile"><div class="prog-num"><span data-home-dsa>0</span> / 29</div><div class="prog-lbl">Python DSA roadmap</div></div>
+            <div class="prog-tile"><div class="prog-num"><span data-home-ch-done>0</span> / 28</div><div class="prog-lbl">New chapters completed</div></div>
+            <div class="prog-tile"><div class="prog-num" data-home-ch-prog>0</div><div class="prog-lbl">New chapters in progress</div></div>
           </div>
-        </article>
-        <article class="domain-card">
-          <div class="path-meta"><span class="badge badge-p1">P1</span><span class="badge badge-internal">Notes Hosted</span></div>
-          <h3>Linux &amp; Terminal</h3>
-          <p>Filesystem map, navigation, pipes &amp; redirection, <code>chmod</code> permissions, process inspection, and troubleshooting.</p>
-          <div class="domain-foot">
-            <a class="btn btn-sm" href="subjects/developer-essentials.html#note-linux-terminal">Read Notes</a>
-            <a class="btn btn-sm" href="notes/linux-terminal.md" download>.md</a>
-          </div>
-        </article>
-        <article class="domain-card">
-          <div class="path-meta"><span class="badge badge-p1">P1</span><span class="badge badge-internal">Notes Hosted</span></div>
-          <h3>HTTP, APIs &amp; Testing</h3>
-          <p>Status codes, JSON rules, <code>curl</code>/Postman requests, systematic debugging loop, and <code>pytest</code> unit tests.</p>
-          <div class="domain-foot">
-            <a class="btn btn-sm" href="subjects/developer-essentials.html#note-http-apis-testing">Read Notes</a>
-            <a class="btn btn-sm" href="notes/http-apis-testing.md" download>.md</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="math-title">
-      <div class="section-head">
-        <div>
-          <span class="section-eyebrow">College Foundations</span>
-          <h2 id="math-title">Mathematics &amp; CS Foundations</h2>
-          <p class="section-desc">Probability &amp; Statistics and Discrete Mathematics come first for college coursework. Linear Algebra and Calculus follow at P1.</p>
+          <p class="prog-note">Saved only in this browser on this device via <code>localStorage</code>. Clearing browser data resets it, and phone/laptop progress stays separate unless exported.</p>
         </div>
-        <a class="btn btn-sm" href="subjects/mathematics.html">Open Math Guide &rarr;</a>
-      </div>
-      <div class="grid-4">
-        <article class="domain-card">
-          <span class="badge badge-college" style="align-self:flex-start">College P0</span>
-          <h3>Probability &amp; Statistics</h3>
-          <p>Bayes' theorem, random variables, expectation/variance, 7-distribution formula sheet, LLN, and CLT.</p>
-          <div class="domain-foot"><a class="btn btn-sm btn-primary" href="subjects/mathematics.html#note-probability-statistics">Read Notes</a></div>
-        </article>
-        <article class="domain-card">
-          <span class="badge badge-college" style="align-self:flex-start">College P0</span>
-          <h3>Discrete Mathematics</h3>
-          <p>Logic, proof methods, induction, sets, counting, Master theorem recurrences, and graph invariants.</p>
-          <div class="domain-foot"><a class="btn btn-sm btn-primary" href="subjects/mathematics.html#note-discrete-mathematics">Read Notes</a></div>
-        </article>
-        <article class="domain-card">
-          <span class="badge badge-p1" style="align-self:flex-start">P1 &middot; External</span>
-          <h3>Linear Algebra</h3>
-          <p>Geometric intuition via 3Blue1Brown. Local written notes are planned but not yet prepared.</p>
-          <div class="domain-foot"><a class="btn btn-sm" href="https://www.3blue1brown.com/topics/linear-algebra" target="_blank" rel="noopener noreferrer">Open 3B1B &#8599;</a></div>
-        </article>
-        <article class="domain-card">
-          <span class="badge badge-p1" style="align-self:flex-start">P1 &middot; External</span>
-          <h3>Calculus</h3>
-          <p>Worked-example reference via Paul's Online Math Notes. Local written notes are not yet prepared.</p>
-          <div class="domain-foot"><a class="btn btn-sm" href="https://tutorial.math.lamar.edu/" target="_blank" rel="noopener noreferrer">Open Notes &#8599;</a></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="ai-title">
-      <div class="section-head">
-        <div>
-          <span class="section-eyebrow">Modern Builder Skills</span>
-          <h2 id="ai-title">AI Academy</h2>
-          <p class="section-desc">Structured notes and trustworthy courses from Claude Academy, OpenAI Academy, DeepLearning.AI, and Anthropic.</p>
-        </div>
-        <a class="btn btn-sm" href="subjects/ai-academy.html">Open AI Academy &rarr;</a>
-      </div>
-      <div class="grid-3">
-        <article class="domain-card">
-          <span class="badge badge-p0" style="align-self:flex-start">P0 &middot; Notes Hosted</span>
-          <h3>Prompt Engineering</h3>
-          <p>5-part prompt structure, XML delimiters, few-shot examples, coding prompts, and common failure modes.</p>
-          <div class="domain-foot"><a class="btn btn-sm btn-primary" href="subjects/ai-academy.html#note-prompt-engineering">Read Notes</a></div>
-        </article>
-        <article class="domain-card">
-          <span class="badge badge-p0" style="align-self:flex-start">P0 &middot; Notes Hosted</span>
-          <h3>AI Fluency &amp; Verification</h3>
-          <p>4D Framework (Delegation, Description, Discernment, Diligence) and practical output verification checklist.</p>
-          <div class="domain-foot"><a class="btn btn-sm" href="subjects/ai-academy.html#note-ai-fluency-context">Read Notes</a></div>
-        </article>
-        <article class="domain-card">
-          <span class="badge badge-p2" style="align-self:flex-start">P1/P2 &middot; Overview</span>
-          <h3>Context, Agents &amp; MCP</h3>
-          <p>Context hygiene, predictable workflows vs autonomous agents, and MCP overview for later-stage study.</p>
-          <div class="domain-foot"><a class="btn btn-sm" href="library.html?category=AI+Academy">All AI Resources &rarr;</a></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="progress-section" aria-labelledby="prog-title">
-      <div class="section-head">
-        <div>
-          <span class="section-eyebrow">My Progress</span>
-          <h2 id="prog-title">Progress Overview</h2>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn btn-sm" href="library.html#progress-section">Manage Statuses</a>
-          <button type="button" class="btn btn-sm" data-export-progress>Export JSON</button>
-          <button type="button" class="btn btn-sm" data-reset-progress>Reset</button>
-        </div>
-      </div>
-      <div class="progress-panel">
-        <div class="prog-stats">
-          <div class="prog-tile"><div class="prog-tile-num" data-prog-done>0</div><div class="prog-tile-lbl">Completed</div></div>
-          <div class="prog-tile"><div class="prog-tile-num" data-prog-inprog>0</div><div class="prog-tile-lbl">In progress</div></div>
-          <div class="prog-tile"><div class="prog-tile-num" data-prog-notstarted>0</div><div class="prog-tile-lbl">Not started</div></div>
-          <div class="prog-tile"><div class="prog-tile-num"><span data-legacy-dsa>0</span> / 29</div><div class="prog-tile-lbl">Python DSA roadmap checked</div></div>
-          <div class="prog-tile"><div class="prog-tile-num"><span data-legacy-cpp>0</span> / 60</div><div class="prog-tile-lbl">C++ chapters reviewed</div></div>
-        </div>
-        <div class="prog-bar" aria-label="Resource completion bar">
-          <div class="prog-seg-done" data-seg-done style="width:0%"></div>
-          <div class="prog-seg-inprog" data-seg-inprog style="width:0%"></div>
-        </div>
-        <p class="prog-disclaimer"><strong>Local storage notice:</strong> Progress is stored only in this browser on this device using <code>localStorage</code>. Clearing browser data resets it, and it does not sync automatically between your phone and laptop. Use <strong>Export JSON</strong> to back it up.</p>
-      </div>
-    </section>
-
-    <section class="section" aria-label="Later learning stage">
-      <div class="domain-card" style="flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:transparent">
-        <div>
-          <span class="badge badge-p2">P2 &middot; Learn Later</span>
-          <strong style="margin-left:8px">Web Development &amp; Java</strong>
-          <span style="color:var(--text-muted);font-size:13.5px;margin-left:6px">Kept out of your way until P0/P1 priorities are solid.</span>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn btn-sm" href="subjects/web-development.html">Web Dev Guide</a>
-          <a class="btn btn-sm" href="library.html?priority=P2">View P2 Items</a>
-        </div>
-      </div>
-    </section>
-    
-    <footer class="site-footer">
-      <div class="footer-col">
-        <h3>Core Tracks (P0)</h3>
-        <ul>
-          <li><a href="cpp/notes.html">C++ Full Course (60 chapters)</a></li>
-          <li><a href="dsa-python/index.html">Python DSA Hub &amp; Roadmap</a></li>
-          <li><a href="subjects/mathematics.html">Probability &amp; Discrete Math</a></li>
-          <li><a href="subjects/developer-essentials.html">Git &amp; GitHub Notes</a></li>
-          <li><a href="subjects/ai-academy.html">Prompt Engineering &amp; AI Fluency</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h3>More Sections</h3>
-        <ul>
-          <li><a href="library.html">Full Resource Library</a></li>
-          <li><a href="subjects/programming.html">Programming Languages</a></li>
-          <li><a href="subjects/dsa-overview.html">DSA &amp; Problem Solving</a></li>
-          <li><a href="subjects/web-development.html">Web Development (P2 - Later)</a></li>
-          <li><a href="library.html#progress-section">My Progress</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h3>Downloadable Notes</h3>
-        <ul>
-          <li><a href="cpp/notes.md" download>C++ Bro Code Notes (.md)</a></li>
-          <li><a href="dsa-python/notes_video1.md" download>Python DSA Video 1 (.md)</a></li>
-          <li><a href="dsa-python/notes_video2.md" download>Python DSA Video 2 (.md)</a></li>
-          <li><a href="notes/probability-statistics.md" download>Probability &amp; Stats (.md)</a></li>
-          <li><a href="notes/discrete-mathematics.md" download>Discrete Math (.md)</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h3>External Hub</h3>
-        <ul>
-          <li><a href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer">Live Claude Resource Hub &#8599;</a></li>
-          <li><a href="https://github.com/Harshit-Batra2008/Study-Hub" target="_blank" rel="noopener noreferrer">GitHub Repository &#8599;</a></li>
-          <li><a href="data/resources.json">Resource Catalog JSON</a></li>
-        </ul>
-      </div>
-      <div class="footer-bottom">
-        <span>Static GitHub Pages study hub. Zero external trackers or backend required.</span>
-        <span>Progress saves locally in this browser via localStorage.</span>
-      </div>
-    </footer>
-  </main>
-  <script src="data/resources-data.js"></script>
-  <script src="assets/hub.js"></script>
+      </section>
+    </main>
+    </div>
+  <footer class="site-footer">
+    <div class="footer-col">
+      <h3>Active Learning Areas (6)</h3>
+      <ul>
+        <li><a href="cpp/notes.html">1. C++ Full Course (60 ch)</a></li>
+        <li><a href="dsa-python/index.html">2. DSA in Python (2 sites + roadmap)</a></li>
+        <li><a href="subjects/git-github.html">3. Git &amp; GitHub (6 ch)</a></li>
+        <li><a href="subjects/probability-statistics.html">4. Probability &amp; Statistics (6 ch)</a></li>
+        <li><a href="subjects/discrete-structures.html">5. Discrete Structures (6 ch)</a></li>
+        <li><a href="subjects/ai-fluency.html">6a. AI Fluency (5 ch)</a> &middot; <a href="subjects/prompt-engineering.html">6b. Prompt Eng (5 ch)</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Research &amp; Transparency</h3>
+      <ul>
+        <li><a href="research/git-github/sources.md">Git &amp; GitHub Sources</a></li>
+        <li><a href="research/probability-statistics/sources.md">PnS Sources</a></li>
+        <li><a href="research/discrete-structures/sources.md">Discrete Structures Sources</a></li>
+        <li><a href="research/ai-fluency/sources.md">AI Fluency Sources</a></li>
+        <li><a href="research/prompt-engineering/sources.md">Prompt Engineering Sources</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Later &amp; External</h3>
+      <ul>
+        <li><a href="explore-later.html">Explore Later / Future Learning</a></li>
+        <li><a href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer">Live Claude Resource Hub &#8599;</a></li>
+        <li><a href="assets/logo-concepts.svg">Brand Logo Concepts (SVG)</a></li>
+        <li><a href="https://github.com/Harshit-Batra2008/Study-Hub" target="_blank" rel="noopener noreferrer">GitHub Repository &#8599;</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>Static GitHub Pages study platform. No trackers, no backend, no external CDNs.</span>
+      <span>Progress saves locally via browser localStorage.</span>
+    </div>
+  </footer>
+  <script src="assets/reader.js"></script>
 </body>
 </html>

@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"/>
+  <script>
+    try {
+      var s = localStorage.getItem("color-scheme");
+      if (s === "dark" || s === "light") document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch (e) {}
+  </script>
+  <title>Git &amp; GitHub - Study Hub</title>
+  <link rel="stylesheet" href="../assets/reader.css"/>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand-link" href="../index.html"><svg class="brand-svg" viewBox="0 0 36 36" aria-hidden="true"><rect class="mark-base" x="5" y="25.5" width="26" height="5.5" rx="2.75"/><rect class="mark-mid" x="9.5" y="15.25" width="21.5" height="5.5" rx="2.75"/><rect class="mark-top" x="16" y="5" width="15" height="5.5" rx="2.75"/><circle class="mark-top" cx="8.25" cy="7.75" r="3.25"/></svg><span>Study Hub</span></a>
+        <nav class="header-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="../index.html">Home</a>
+          <a class="nav-link" href="../cpp/notes.html">C++</a>
+          <a class="nav-link" href="../dsa-python/index.html">Python DSA</a>
+          <a class="nav-link" href="../subjects/git-github.html" aria-current="page">Git &amp; GitHub</a>
+          <a class="nav-link" href="../subjects/probability-statistics.html">PnS</a>
+          <a class="nav-link" href="../subjects/discrete-structures.html">Discrete</a>
+          <a class="nav-link" href="../subjects/ai-fluency.html">AI Fluency</a>
+          <a class="nav-link" href="../subjects/prompt-engineering.html">Prompt Eng</a>
+          <a class="nav-link" href="../explore-later.html">Explore Later</a>
+          <a class="nav-link nav-live" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live Hub &#8599;</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="icon-btn sidebar-btn" data-sidebar-toggle aria-expanded="false">Chapters</button>
+          <button type="button" class="icon-btn menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+          <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle light and dark theme">
+            <span class="icon-dark">Dark</span>
+            <span class="icon-light">Light</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <nav class="mobile-nav" id="mobile-nav" data-mobile-nav aria-label="Mobile navigation">
+      <a class="nav-link" href="../index.html">Home</a>
+    <a class="nav-link" href="../cpp/notes.html">C++</a>
+    <a class="nav-link" href="../dsa-python/index.html">Python DSA</a>
+    <a class="nav-link" href="../subjects/git-github.html" aria-current="page">Git &amp; GitHub</a>
+    <a class="nav-link" href="../subjects/probability-statistics.html">PnS</a>
+    <a class="nav-link" href="../subjects/discrete-structures.html">Discrete</a>
+    <a class="nav-link" href="../subjects/ai-fluency.html">AI Fluency</a>
+    <a class="nav-link" href="../subjects/prompt-engineering.html">Prompt Eng</a>
+    <a class="nav-link" href="../explore-later.html">Explore Later</a>
+    <a class="nav-link nav-live" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live Hub &#8599;</a>
+    </nav>
+  </div>
+  <div id="main-content">
+    <div class="reader-shell">
+      <aside class="reader-sidebar" data-reader-sidebar aria-label="Chapter navigation">
+        <p class="sidebar-head">Git &amp; GitHub (6 chapters)</p>
+        <input type="search" class="sidebar-search" data-notes-search placeholder="Search inside notes..." aria-label="Search within Git &amp; GitHub notes"/>
+        <div class="ch-nav"><button type="button" class="ch-nav-btn" data-show-ch="ch-01"><span class="ch-idx">01</span><span>Foundations and First-Time Setup</span><span class="ch-done-dot" data-ch-dot="git-github/01-foundations-and-setup.md"></span></button><button type="button" class="ch-nav-btn" data-show-ch="ch-02"><span class="ch-idx">02</span><span>Core Daily Commands</span><span class="ch-done-dot" data-ch-dot="git-github/02-core-commands.md"></span></button><button type="button" class="ch-nav-btn" data-show-ch="ch-03"><span class="ch-idx">03</span><span>Branches and Merging</span><span class="ch-done-dot" data-ch-dot="git-github/03-branches-and-merging.md"></span></button><button type="button" class="ch-nav-btn" data-show-ch="ch-04"><span class="ch-idx">04</span><span>Remotes and GitHub Collaboration</span><span class="ch-done-dot" data-ch-dot="git-github/04-remotes-and-github.md"></span></button><button type="button" class="ch-nav-btn" data-show-ch="ch-05"><span class="ch-idx">05</span><span>End-to-End Workflows and Recovery</span><span class="ch-done-dot" data-ch-dot="git-github/05-workflows-and-recovery.md"></span></button><button type="button" class="ch-nav-btn" data-show-ch="ch-06"><span class="ch-idx">06</span><span>Advanced Foundations and Complete Cheat Sheet</span><span class="ch-done-dot" data-ch-dot="git-github/06-advanced-foundations-and-cheatsheet.md"></span></button></div>
+        <hr class="sidebar-sep"/>
+        <p class="sidebar-head">Research Ledger</p>
+        <div class="research-links">
+          <a href="../research/git-github/sources.md">Source Ledger (sources.md)</a>
+          <a href="../research/git-github/research-notes.md">Synthesis Notes</a>
+          <a href="../research/git-github/checklist.md">Coverage Checklist</a>
+          <a href="../research/git-github/unresolved.md">Unresolved / Caveats</a>
+        </div>
+      </aside>
+      <main class="reader-main">
+        <div class="reader-hero">
+          <div class="subject-meta">
+            <span class="badge badge-accent">Core Developer Tooling</span>
+            <span class="badge badge-ok">Verified &middot; 60 topics verified</span>
+            <span class="badge badge-muted" data-subject-progress>0/6 completed</span>
+          </div>
+          <h1>Git &amp; GitHub</h1>
+          <p>Complete beginner-to-intermediate notes verified against Pro Git v2, GitHub Docs, GitHub Skills, and live Git 2.55.0 execution.</p>
+          <div class="reader-actions">
+            <button type="button" class="btn btn-sm" data-show-all-ch>View all chapters</button>
+            <a class="btn btn-sm" href="../research/git-github/sources.md">View Sources</a>
+            <a class="btn btn-sm" href="../research/git-github/checklist.md">Checklist</a>
+            
+          </div>
+        </div>
+        <div class="search-banner" data-search-banner hidden>
+          <span data-search-text></span>
+          <button type="button" class="btn btn-sm" data-search-clear>Clear search</button>
+        </div>
+        <article class="chapter-article" id="ch-01"><div class="ch-topbar"><div><span class="badge badge-muted">Chapter 01 of 6</span><h2>Chapter 01: Foundations and First-Time Setup</h2></div><div class="ch-tools"><select class="status-select" data-ch-status="git-github/01-foundations-and-setup.md" data-val="not-started" aria-label="Status for Chapter 01: Foundations and First-Time Setup"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="completed">Completed</option></select><a class="btn btn-sm" href="../content/git-github/01-foundations-and-setup.md" download>Download .md</a></div></div><div class="ch-toc"><div class="ch-toc-title">In this chapter</div><ul class="ch-toc-list"><li><a href="#ch-01-1-introduction">1. Introduction</a></li><li><a href="#ch-01-2-prerequisites">2. Prerequisites</a></li><li><a href="#ch-01-3-core-explanation">3. Core Explanation</a></li><li><a href="#ch-01-4-worked-examples">4. Worked Examples</a></li><li><a href="#ch-01-5-visual-diagrams-and-tables">5. Visual Diagrams and Tables</a></li><li><a href="#ch-01-6-key-commands-and-rules">6. Key Commands and Rules</a></li><li><a href="#ch-01-7-common-mistakes-and-destructive-warnings">7. Common Mistakes and Destructive Warnings</a></li><li><a href="#ch-01-8-practical-exercises">8. Practical Exercises</a></li><li><a href="#ch-01-9-quick-revision-and-self-test-questions">9. Quick Revision and Self-Test Questions</a></li><li><a href="#ch-01-10-sources">10. Sources</a></li></ul></div><div class="prose"><h3 id="ch-01-1-introduction">1. Introduction</h3>
+<p>Every developer eventually runs into the <code>final_project_v2_REAL_FINAL_backup.zip</code> problem. You edit a working file, break something subtle an hour later, and realize you can no longer recall exactly what changed, when it broke, or which folder holds the last good copy. When a second person edits the same folder, copying files over email or chat quickly becomes chaotic.</p>
+<p><strong>Git</strong> solves this problem on your machine by recording clean, recoverable snapshots of your project over time. <strong>GitHub</strong> builds on top of Git to host repositories online, back them up off your laptop, and add collaboration features like pull requests, issues, releases, and static site hosting.</p>
+<p>By the end of this chapter you will be able to:</p>
+<ul>
+<li>Explain why version control exists and distinguish Local, Centralized, and Distributed VCS models.</li>
+<li>Separate Git (the local tool) from GitHub (the hosted platform).</li>
+<li>Describe Git&#x27;s snapshot storage model, SHA-1 integrity checks, and the Three Trees mental model.</li>
+<li>Install Git, verify your terminal environment, configure your identity and default branch, and prepare your first GitHub repository.</li>
+</ul>
+<h3 id="ch-01-2-prerequisites">2. Prerequisites</h3>
+<ul>
+<li>Comfort opening a terminal (<code>Git Bash</code> or PowerShell on Windows, Terminal on macOS or Linux) and running basic navigation commands (<code>pwd</code>, <code>ls</code>, <code>cd</code>, <code>mkdir</code>).</li>
+<li>A plain-text code editor (for example, VS Code, Notepad++, Vim, or Emacs).</li>
+<li>An internet connection and a free GitHub account for the final repository setup section.</li>
+</ul>
+<h3 id="ch-01-3-core-explanation">3. Core Explanation</h3>
+<h4 id="ch-01-3-1-what-version-control-is-and-the-three-generations">3.1 What Version Control Is (and the Three Generations)</h4>
+<p>A <strong>Version Control System (VCS)</strong> records changes to a file or set of files over time so that you can recall any specific version later, inspect who changed a line and when, compare two states, and recover cleanly from mistakes. Although developers use VCS primarily for source code, it works on nearly any project text or asset.</p>
+<p>Version control evolved through three main models:</p>
+<ol>
+<li><strong>Local VCS</strong>: Developers started by copying folders manually (often with timestamps), which is error-prone. Early tools like <strong>RCS</strong> replaced manual copying with a local database storing patch sets (differences between versions) on one computer.</li>
+</ol>
+<ul>
+<li><em>Limitation</em>: It offers no built-in collaboration and stores history in one place.</li>
+</ul>
+<ol>
+<li><strong>Centralized VCS (CVCS)</strong>: Tools such as <strong>CVS</strong>, <strong>Subversion (SVN)</strong>, and <strong>Perforce</strong> moved the versioned database to a single central server. Clients check out files from that server.</li>
+</ol>
+<ul>
+<li><em>Advantage</em>: Teams gain visibility and central access control.</li>
+<li><em>Limitation</em>: The server is a <strong>single point of failure</strong>. If the server goes down, nobody can save commits or collaborate; if its disk fails without backups, the entire project history is lost.</li>
+</ul>
+<ol>
+<li><strong>Distributed VCS (DVCS)</strong>: Tools such as <strong>Git</strong>, <strong>Mercurial</strong>, and <strong>Darcs</strong> eliminate the single-snapshot client model. Every client mirrors the <strong>entire repository, including its full commit history</strong>.</li>
+</ol>
+<ul>
+<li><em>Advantage</em>: Every clone acts as a full backup. You can commit, inspect history, diff versions, and switch branches offline at local disk speed, and you can collaborate with multiple remotes simultaneously.</li>
+</ul>
+<h4 id="ch-01-3-2-git-vs-github">3.2 Git vs GitHub</h4>
+<p>Beginners often treat &quot;Git&quot; and &quot;GitHub&quot; as synonyms. They are different layers of the same workflow:</p>
+<ul>
+<li><strong>Git</strong> is free, open-source <strong>command-line software</strong> installed on your computer. It manages local history inside a hidden <code>.git</code> folder. You can use Git completely offline without ever creating a GitHub account.</li>
+<li><strong>GitHub</strong> is a <strong>web hosting platform</strong> built around Git repositories (similar in category to GitLab or Bitbucket). It stores remote copies of your repos and adds web-based collaboration tools: README rendering, Issues, Pull Requests, code review comments, Releases, CI automation (Actions), and GitHub Pages.</li>
+</ul>
+<h4 id="ch-01-3-3-why-git-feels-different-snapshots-local-speed-and-in">3.3 Why Git Feels Different: Snapshots, Local Speed, and Integrity</h4>
+<p>Git has four core design principles that explain nearly every command you will learn later:</p>
+<ol>
+<li><strong>Snapshots, Not Deltas</strong>: Older VCS tools conceptually store a base file plus a list of line-by-line differences (&quot;deltas&quot;) over time. Git conceptually stores a <strong>stream of full project snapshots</strong>. Each time you commit, Git records the state of all tracked files at that moment; if a file did not change since the last commit, Git stores only a lightweight link to the previous identical copy rather than duplicating it.</li>
+<li><strong>Nearly Every Operation Is Local</strong>: Commands like <code>git log</code>, <code>git diff</code>, <code>git status</code>, and <code>git commit</code> read and write only your local disk. No network call is needed until you explicitly push, pull, or fetch from a remote.</li>
+<li><strong>Content Integrity via Checksums</strong>: Git checksums every stored object using a 40-character hexadecimal <strong>SHA-1 hash</strong> (for example, <code>24b9da6552252987aa493b52f8696cd6d3b00373</code>). Git references stored data by hash, not filename, so silent file corruption or tampering cannot pass unnoticed. (Modern Git also offers optional SHA-256 repositories, though standard repos default to SHA-1.)</li>
+<li><strong>Git Generally Only Adds Data</strong>: Most Git commands append new objects to the database rather than erasing old ones. Once work is committed, it is hard to lose completely. Uncommitted edits in your working directory, however, <em>can</em> be overwritten permanently.</li>
+</ol>
+<h4 id="ch-01-3-4-the-three-areas-and-three-file-states">3.4 The Three Areas (and Three File States)</h4>
+<p>The single most useful mental model in Git connects <strong>three locations</strong> on your computer to <strong>three states</strong> a tracked file can occupy:</p>
+<ul>
+<li><strong>Working Tree (Working Directory)</strong>: The ordinary files unpacked on your disk where you edit code. When you edit a tracked file here without staging it, its state is <strong>modified</strong>.</li>
+<li><strong>Staging Area (Index)</strong>: A file inside <code>.git/</code> that acts as a draft manifest for your <em>next</em> commit. Running <code>git add</code> copies the current version of a file into the staging area, making it <strong>staged</strong>.</li>
+<li><strong>Git Directory (<code>.git/</code> Repository)</strong>: The permanent object database and metadata folder storing all snapshots (commits), branches, tags, and config. Running <code>git commit</code> writes the staged snapshot permanently into <code>.git/</code>, making it <strong>committed</strong>.</li>
+</ul>
+<p>New files that were neither in the last commit nor added to the staging area are <strong>untracked</strong> until you explicitly stage them with <code>git add</code> (or hide them with <code>.gitignore</code>).</p>
+<h4 id="ch-01-3-5-installing-git-and-setting-up-your-terminal">3.5 Installing Git and Setting Up Your Terminal</h4>
+<p>Verify whether Git is already installed by running:</p>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code>git --version</code></pre></div>
+<p>If Git is missing or outdated:</p>
+<ul>
+<li><strong>Linux (Debian/Ubuntu)</strong>: <code>sudo apt install git-all</code> (or <code>git</code> for the minimal package).</li>
+<li><strong>Linux (Fedora/RHEL)</strong>: <code>sudo dnf install git-all</code>.</li>
+<li><strong>macOS</strong>: Run <code>git --version</code> to trigger the Xcode Command Line Tools prompt, or download the installer from <code>https://git-scm.com/download/mac</code>.</li>
+<li><strong>Windows</strong>: Install <strong>Git for Windows</strong> from <code>https://git-scm.com/download/win</code> (includes <strong>Git Bash</strong>, a POSIX-like shell matching Linux/macOS tutorials). Community Chocolatey users can also install the Git package. On Windows, you can run Git from either <strong>Git Bash</strong> (recommended when following Unix-style commands) or <strong>PowerShell</strong>.</li>
+</ul>
+<h4 id="ch-01-3-6-first-time-configuration-git-config">3.6 First-Time Configuration (<code>git config</code>)</h4>
+<p>Git reads configuration variables from three cascading scopes. More specific scopes override broader ones:</p>
+<ol>
+<li><code>--system</code> (<code>[path]/etc/gitconfig</code>, plus <code>C:\ProgramData\Git\config</code> on modern Git for Windows): Applies to every user on the computer. Requires administrator privileges to edit.</li>
+<li><code>--global</code> (<code>~/.gitconfig</code> or <code>~/.config/git/config</code>; on Windows <code>$HOME\.gitconfig</code>, usually <code>C:\Users\&lt;You&gt;\.gitconfig</code>): Applies to all repositories owned by your user account.</li>
+<li><code>--local</code> (<code>.git/config</code> inside the current repository): Applies only to that single repository. This is the default when you omit a scope flag inside a repo.</li>
+</ol>
+<p>Set your identity first because Git bakes your name and email immutably into every commit you create:</p>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code>git config --global user.name &quot;Your Full Name&quot;
+git config --global user.email &quot;you@example.com&quot;</code></pre></div>
+<p>Next, set your default branch name for new repositories (supported since Git 2.28; aligns with GitHub&#x27;s <code>main</code> convention):</p>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code>git config --global init.defaultBranch main</code></pre></div>
+<p>Optionally configure your commit message editor so Git does not drop you unexpectedly into Vim if you prefer another tool:</p>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code># VS Code (waits until you close the commit tab)
+git config --global core.editor &quot;code --wait&quot;
+
+# Windows Notepad++ example from Pro Git
+git config --global core.editor &quot;&#x27;C:/Program Files/Notepad++/notepad++.exe&#x27; -multiInst -notabbar -nosession -noPlugin&quot;</code></pre></div>
+<h4 id="ch-01-3-7-setting-up-your-first-github-repository">3.7 Setting Up Your First GitHub Repository</h4>
+<p>After verifying local Git, prepare a clean remote home on GitHub:</p>
+<ol>
+<li>Sign in to GitHub and choose <strong>New repository</strong>.</li>
+<li>Give it a concise lowercase name with hyphens (for example, <code>study-notes</code>).</li>
+<li>Choose visibility (<strong>Public</strong> for open portfolios/GitHub Pages on Free plans; <strong>Private</strong> for personal drafts).</li>
+<li>Notice the starter checkboxes (README, <code>.gitignore</code>, license):</li>
+</ol>
+<ul>
+<li>If starting <strong>fresh on GitHub</strong> to clone down, adding a README and <code>.gitignore</code> is convenient.</li>
+<li>If you already have a <strong>local Git repo</strong> you plan to push up, leave the GitHub repo <strong>empty</strong> so you do not start with two unrelated initial commits.</li>
+</ul>
+<ol>
+<li>Copy the HTTPS URL (<code>https://github.com/&lt;user&gt;/&lt;repo&gt;.git</code>) or SSH URL (<code>git@github.com:&lt;user&gt;/&lt;repo&gt;.git</code>).</li>
+</ol>
+<p>Note: GitHub does not accept your normal account password for HTTPS Git pushes; you will authenticate using a Personal Access Token (managed via Git Credential Manager), GitHub CLI (<code>gh auth login</code>), or an SSH key pair.</p>
+<h3 id="ch-01-4-worked-examples">4. Worked Examples</h3>
+<h4 id="ch-01-example-1-first-time-setup-and-inspection">Example 1: First-Time Setup and Inspection</h4>
+<p>This session checks the installed version, applies global settings, and confirms <em>which file</em> supplied each setting using <code>--show-origin</code>:</p>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code>git --version
+# Sample verified Windows output: git version 2.55.0.windows.3
+
+git config --global user.name &quot;Asha Rao&quot;
+git config --global user.email &quot;asha@example.com&quot;
+git config --global init.defaultBranch main
+git config --global core.editor &quot;code --wait&quot;
+
+git config --list --show-origin</code></pre></div>
+<p>Illustrative output from <code>--list --show-origin</code>:</p>
+<div class="code-wrap"><div class="code-head"><span>text</span><button type="button" class="copy-btn">Copy</button></div><pre><code>file:C:/Program Files/Git/etc/gitconfig   diff.astextplain.textconv=astextplain
+file:C:/Users/Asha/.gitconfig             user.name=Asha Rao
+file:C:/Users/Asha/.gitconfig             user.email=asha@example.com
+file:C:/Users/Asha/.gitconfig             init.defaultbranch=main
+file:C:/Users/Asha/.gitconfig             core.editor=code --wait</code></pre></div>
+<p>Notice that Git reads the same key multiple times if set in more than one scope and uses the <strong>last</strong> (most specific) value it reads.</p>
+<h4 id="ch-01-example-2-overriding-identity-for-one-work-repository">Example 2: Overriding Identity for One Work Repository</h4>
+<p>If you use a personal email globally (<code>--global</code>) but need a university or work email inside one folder:</p>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code>cd my-work-repo
+git config user.email &quot;asha.rao@company.example&quot;
+git config --show-origin user.email
+# file:.git/config    asha.rao@company.example</code></pre></div>
+<p>Every other repository on your machine keeps <code>asha@example.com</code>.</p>
+<h3 id="ch-01-5-visual-diagrams-and-tables">5. Visual Diagrams and Tables</h3>
+<h4 id="ch-01-the-three-areas-workflow">The Three Areas Workflow</h4>
+<div class="code-wrap"><div class="code-head"><span>text</span><button type="button" class="copy-btn">Copy</button></div><pre><code>  +--------------------+    git add    +--------------------+   git commit   +--------------------+
+  |   Working Tree     | ------------&gt; |    Staging Area    | -------------&gt; |   .git Directory   |
+  |  (files on disk)   |               |      (index)       |                |  (commit history)  |
+  +--------------------+               +--------------------+                +--------------------+
+            ^                                    |                                     |
+            |       git restore &lt;file&gt;           |      git restore --staged &lt;file&gt;    |
+            +------------------------------------+-------------------------------------+
+                         (discard edits)                      (unstage)</code></pre></div>
+<h4 id="ch-01-snapshots-vs-deltas">Snapshots vs Deltas</h4>
+<div class="code-wrap"><div class="code-head"><span>text</span><button type="button" class="copy-btn">Copy</button></div><pre><code>Delta-based VCS:     File A -&gt; +delta1 -&gt; +delta2 -&gt; +delta3
+Snapshot-based Git:  Commit 1: [A v1, B v1, C v1]
+                     Commit 2: [A v1*, B v2, C v1*]   (* = link to stored v1 blob)
+                     Commit 3: [A v2, B v2*, C v1*]</code></pre></div>
+<h4 id="ch-01-configuration-scope-precedence">Configuration Scope Precedence</h4>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Scope Flag</th><th>Typical File Path</th><th>Applies To</th><th>Overrides</th></tr></thead><tbody><tr><td><code>--system</code></td><td><code>/etc/gitconfig</code> (Windows: Git install <code>etc/gitconfig</code>)</td><td>All users, all repos</td><td>Built-in defaults</td></tr><tr><td><code>--global</code></td><td><code>~/.gitconfig</code> or <code>~/.config/git/config</code></td><td>Current user, all repos</td><td><code>--system</code></td></tr><tr><td><code>--local</code> (default)</td><td><code>.git/config</code> inside repo</td><td>Current repo only</td><td><code>--global</code> and <code>--system</code></td></tr></tbody></table></div>
+<h3 id="ch-01-6-key-commands-and-rules">6. Key Commands and Rules</h3>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Command</th><th>Purpose</th></tr></thead><tbody><tr><td><code>git --version</code></td><td>Verify Git is installed and inspect version</td></tr><tr><td><code>git config --global user.name &quot;Name&quot;</code></td><td>Set global commit author name</td></tr><tr><td><code>git config --global user.email &quot;mail&quot;</code></td><td>Set global commit author email</td></tr><tr><td><code>git config --global init.defaultBranch main</code></td><td>Use <code>main</code> as default branch on <code>git init</code></td></tr><tr><td><code>git config --global core.editor &quot;&lt;cmd&gt;&quot;</code></td><td>Choose default editor for commit messages</td></tr><tr><td><code>git config --list --show-origin</code></td><td>Print all active settings and their source files</td></tr><tr><td><code>git config &lt;key&gt;</code></td><td>Check the final resolved value of a single key</td></tr><tr><td><code>git help &lt;command&gt;</code> / <code>git &lt;command&gt; -h</code></td><td>Open full manual or compact usage summary</td></tr></tbody></table></div>
+<p><strong>Core rules to remember:</strong></p>
+<ul>
+<li>Configure <code>user.name</code> and <code>user.email</code> <em>before</em> your first commit.</li>
+<li>Think of Git as local-first snapshots; GitHub is a remote host for collaboration and backup.</li>
+<li>Prefer <code>--local</code> whenever one repository needs a different email or setting.</li>
+</ul>
+<h3 id="ch-01-7-common-mistakes-and-destructive-warnings">7. Common Mistakes and Destructive Warnings</h3>
+<ol>
+<li><strong>Expecting <code>user.email</code> changes to rewrite old commits</strong>: Your name and email are baked immutably into each commit object. Changing <code>git config</code> only affects <em>future</em> commits.</li>
+<li><strong>Committing with a private or placeholder email unintentionally</strong>: If you push to a public GitHub repo, anyone can read the email recorded in <code>git log</code>. GitHub offers a <code>noreply</code> email address in account settings if you want privacy.</li>
+<li><strong>Leaving <code>core.editor</code> unconfigured on Windows/CLI</strong>: When <code>git commit</code> opens Vim unexpectedly, beginners sometimes force-close the terminal, leaving a stale editor or aborted commit. Set <code>core.editor</code> to an editor you know (or learn <code>:wq</code> to save/quit Vim and <code>:q!</code> to quit without saving).</li>
+<li><strong>Confusing <code>.git/</code> deletion with &quot;untracking a file&quot;</strong>: Never delete the hidden <code>.git</code> folder unless you intentionally want to destroy the entire local commit history, branches, stashes, and remotes of that project.</li>
+<li>**Initializing a GitHub repo <em>with</em> a README before pushing an existing local repo**: Creating files on GitHub creates a separate commit history that collides with your local repo on the first push. Leave the remote empty when uploading an existing project.</li>
+</ol>
+<h3 id="ch-01-8-practical-exercises">8. Practical Exercises</h3>
+<ol>
+<li><strong>Verify and configure</strong>: Run <code>git --version</code>, set your <code>user.name</code>, <code>user.email</code>, and <code>init.defaultBranch main</code> globally, then run <code>git config --list --show-origin</code> and identify which lines came from your user config file versus system config.</li>
+<li><strong>Test editor launching</strong>: Run <code>git config core.editor</code> to check your configured editor. Ensure you know how to save and exit it cleanly.</li>
+<li><strong>Scope override drill</strong>: Create a temporary folder, run <code>git init</code>, set a local <code>user.email</code> (<code>test@example.com</code>), confirm <code>git config user.email</code> returns <code>test@example.com</code> inside that folder and your global email outside it, then delete the temporary folder.</li>
+<li><strong>GitHub readiness check</strong>: Verify you can log in to GitHub and inspect the difference between the HTTPS URL and SSH URL shown on a repository&#x27;s <strong>Code</strong> button.</li>
+</ol>
+<h3 id="ch-01-9-quick-revision-and-self-test-questions">9. Quick Revision and Self-Test Questions</h3>
+<p><strong>Quick revision:</strong></p>
+<ul>
+<li>DVCS gives every developer a full history backup and instant offline operations.</li>
+<li>Git = local VCS tool; GitHub = hosted Git service plus collaboration tools.</li>
+<li>Snapshots (not deltas), SHA-1 checksums, local-first execution, and add-only storage define Git.</li>
+<li>Every file moves between Working Tree, Staging Area (index), and <code>.git</code> Repository.</li>
+<li>Config precedence runs <code>--system</code> &lt; <code>--global</code> &lt; <code>--local</code>.</li>
+</ul>
+<p><strong>Self-test questions:</strong></p>
+<ol>
+<li>Why does a Centralized VCS like Subversion have a single point of failure that Git avoids?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-1" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-1" hidden>In a CVCS, all versioned history lives on one central server, so downtime stops commits and disk loss risks total history loss. In Git (a DVCS), every clone contains the full history, enabling offline commits and acting as a full backup.</div></div></li>
+<li>Does Git duplicate every unchanged file on disk inside every commit snapshot?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-2" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-2" hidden>No. Conceptually each commit is a full snapshot, but for efficiency Git stores a link to the previously stored identical blob whenever a file has not changed.</div></div></li>
+<li>You set <code>user.email</code> globally to <code>a@example.com</code> and locally in one repo to <code>b@example.com</code>. Which email goes into commits inside that repo?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-3" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-3" hidden><code>b@example.com</code>, because <code>--local</code> (<code>.git/config</code>) overrides <code>--global</code>.</div></div></li>
+<li>What is the difference between a <strong>modified</strong> file and a <strong>staged</strong> file?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-4" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-4" hidden>A modified file has changes in the working tree that have not yet been copied into the staging area (index). A staged file has been marked via <code>git add</code> so its current snapshot is included in the next commit.</div></div></li>
+<li>Which command configures <code>git init</code> (Git 2.28+) to name the initial branch <code>main</code>?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-5" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-5" hidden><code>git config --global init.defaultBranch main</code>.</div></div></li>
+</ol>
+<h3 id="ch-01-10-sources">10. Sources</h3>
+<ul>
+<li>Pro Git v2, Chapter 1.1: About Version Control (<code>https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control</code>)</li>
+<li>Pro Git v2, Chapter 1.3: What is Git? (<code>https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F</code>)</li>
+<li>Pro Git v2, Chapter 1.5: Installing Git (<code>https://git-scm.com/book/en/v2/Getting-Started-Installing-Git</code>)</li>
+<li>Pro Git v2, Chapter 1.6: First-Time Git Setup (<code>https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup</code>)</li>
+<li>Local verification: <code>git version 2.55.0.windows.3</code> on Windows</li>
+</ul></div><div class="ch-pager"><span></span><button type="button" class="btn btn-sm btn-primary" data-show-ch="ch-02">Next: 02 &rarr;</button></div></article><article class="chapter-article" id="ch-02"><div class="ch-topbar"><div><span class="badge badge-muted">Chapter 02 of 6</span><h2>Chapter 02: Core Daily Commands</h2></div><div class="ch-tools"><select class="status-select" data-ch-status="git-github/02-core-commands.md" data-val="not-started" aria-label="Status for Chapter 02: Core Daily Commands"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="completed">Completed</option></select><a class="btn btn-sm" href="../content/git-github/02-core-commands.md" download>Download .md</a></div></div><div class="ch-toc"><div class="ch-toc-title">In this chapter</div><ul class="ch-toc-list"><li><a href="#ch-02-1-introduction">1. Introduction</a></li><li><a href="#ch-02-2-prerequisites">2. Prerequisites</a></li><li><a href="#ch-02-3-core-explanation">3. Core Explanation</a></li><li><a href="#ch-02-4-worked-examples">4. Worked Examples</a></li><li><a href="#ch-02-5-visual-diagrams-and-tables">5. Visual Diagrams and Tables</a></li><li><a href="#ch-02-6-key-commands-and-rules">6. Key Commands and Rules</a></li><li><a href="#ch-02-7-common-mistakes-and-destructive-warnings">7. Common Mistakes and Destructive Warnings</a></li><li><a href="#ch-02-8-practical-exercises">8. Practical Exercises</a></li><li><a href="#ch-02-9-quick-revision-and-self-test-questions">9. Quick Revision and Self-Test Questions</a></li><li><a href="#ch-02-10-sources">10. Sources</a></li></ul></div><div class="prose"><h3 id="ch-02-1-introduction">1. Introduction</h3>
+<p>Roughly 80% of daily Git work revolves around eleven core commands: starting or cloning a repository, checking status, inspecting diffs, staging and committing snapshots, browsing history, moving or removing tracked files, and undoing mistakes before or after a commit.</p>
+<p>Learning these commands as <em>movements between the three trees</em> (<code>HEAD</code>, Staging Index, and Working Tree) removes guesswork. Instead of memorizing flags blindly, you will know exactly which area each command reads or overwrites and whether uncommitted work is at risk.</p>
+<p>By the end of this chapter you will be able to:</p>
+<ul>
+<li>Create or clone a repository and track files accurately through <code>git status</code> and <code>git status -s</code>.</li>
+<li>Distinguish unstaged diffs (<code>git diff</code>) from staged diffs (<code>git diff --staged</code>).</li>
+<li>Record clean commits with <code>git commit</code> and understand why <code>git add</code> captures a snapshot at staging time.</li>
+<li>Inspect history with <code>git log</code> formatting and filter flags.</li>
+<li>Undo changes safely using <code>git restore</code>, <code>git reset</code> (<code>--soft</code>, <code>--mixed</code>, <code>--hard</code>), <code>git rm</code> (<code>--cached</code>), and <code>git mv</code>.</li>
+</ul>
+<h3 id="ch-02-2-prerequisites">2. Prerequisites</h3>
+<ul>
+<li>Chapter 01 completed: Git installed and <code>user.name</code>, <code>user.email</code>, and <code>init.defaultBranch main</code> configured.</li>
+<li>Familiarity with the Three Trees mental model (<code>HEAD</code> / <code>.git</code> repo, Staging Index, Working Tree).</li>
+</ul>
+<h3 id="ch-02-3-core-explanation">3. Core Explanation</h3>
+<h4 id="ch-02-3-1-getting-a-repository-git-init-and-git-clone">3.1 Getting a Repository: <code>git init</code> and <code>git clone</code></h4>
+<ul>
+<li><strong><code>git init [-b &lt;branch&gt;]</code></strong>: Turns the current folder into a new Git repository by creating a hidden <code>.git/</code> directory skeleton. Nothing is tracked until you run <code>git add</code> and <code>git commit</code>. Using <code>git init -b main</code> guarantees the starting branch is named <code>main</code> regardless of global config.</li>
+<li><strong><code>git clone &lt;url&gt; [&lt;target-dir&gt;]</code></strong>: Downloads an existing repository from HTTPS (<code>https://github.com/...</code>), SSH (<code>git@github.com:...</code>), or even a local folder path. Unlike a CVCS <code>checkout</code>, <code>clone</code> copies <strong>nearly all versioned history</strong>, sets up a remote named <code>origin</code>, and checks out a working copy of the default branch. Pass an optional second argument (<code>git clone &lt;url&gt; my-folder</code>) to rename the destination folder.</li>
+</ul>
+<h4 id="ch-02-3-2-inspecting-state-git-status-and-git-diff">3.2 Inspecting State: <code>git status</code> and <code>git diff</code></h4>
+<ul>
+<li><strong><code>git status</code></strong>: Reports the current branch, whether there are commits yet, and groups files into three clear headings: <em>Changes to be committed</em> (staged), <em>Changes not staged for commit</em> (modified tracked files), and <em>Untracked files</em>. It also prints context-aware hints (for example, <code>git restore --staged</code> once commits exist, or <code>git rm --cached</code> before the first commit).</li>
+<li><strong><code>git status -s</code> (or <code>--short</code>)</strong>: Compact two-column view. The <strong>left column</strong> is the staging index; the <strong>right column</strong> is the working tree:</li>
+<li><code>??</code> = untracked</li>
+<li><code>A </code> = new file staged</li>
+<li><code> M</code> = tracked file modified, not staged</li>
+<li><code>M </code> = tracked file modified and staged</li>
+<li><code>AM</code> or <code>MM</code> = staged <em>and</em> modified again afterward!</li>
+<li><code>R </code> = renamed/moved staged, <code>D </code> = deletion staged</li>
+<li><strong><code>git diff</code></strong>: Compares <strong>Working Tree vs Staging Index</strong> (shows <em>unstaged</em> edits only). If you already staged everything, <code>git diff</code> prints nothing.</li>
+<li><strong><code>git diff --staged</code></strong> (synonym: <code>git diff --cached</code>): Compares <strong>Staging Index vs <code>HEAD</code></strong> (shows exactly what will go into your next commit).</li>
+</ul>
+<h4 id="ch-02-3-3-staging-and-committing-git-add-and-git-commit">3.3 Staging and Committing: <code>git add</code> and <code>git commit</code></h4>
+<ul>
+<li><strong><code>git add &lt;path&gt;...</code></strong>: Multi-purpose command meaning <em>&quot;copy this exact content as it exists right now into the staging index&quot;</em>. It starts tracking new files, stages edits to tracked files, and marks resolved merge conflicts. Passing a directory stages recursively; <code>git add .</code> stages all new/modified files in the current directory tree (respecting <code>.gitignore</code>).</li>
+<li><strong>Crucial timing detail</strong>: If you stage <code>README.md</code>, then edit <code>README.md</code> again, Git lists it as <em>both</em> staged and unstaged (<code>MM</code> or <code>AM</code>). Committing right now saves only the <em>earlier</em> staged snapshot; run <code>git add README.md</code> again to stage the newer edit.</li>
+<li><strong><code>git commit [-m &quot;&lt;msg&gt;&quot;] [-a] [-v] [--amend]</code></strong>: Converts the Staging Index into a permanent commit object pointing to the previous commit (<code>HEAD</code>) and advances the current branch pointer.</li>
+<li>Without <code>-m</code>, Git launches your <code>core.editor</code>. Adding <code>-v</code> embeds the full diff below the comment lines so you can review while typing.</li>
+<li><code>-a</code> (<code>git commit -am &quot;msg&quot;</code>) auto-stages <em>already-tracked</em> modified or deleted files, skipping <code>git add</code>. It <strong>does not</strong> stage brand-new untracked files.</li>
+<li><code>--amend</code> replaces the most recent commit (combining newly staged changes and/or a revised message into a new commit hash). <strong>Only amend local, unpushed commits.</strong></li>
+</ul>
+<h4 id="ch-02-3-4-viewing-history-git-log">3.4 Viewing History: <code>git log</code></h4>
+<p>By default, <code>git log</code> prints commits reachable from <code>HEAD</code> in reverse chronological order (newest first), showing SHA-1 hash, author, date, and message. Useful flags:</p>
+<ul>
+<li>Formatting: <code>--oneline</code> (abbreviated hash + subject), <code>--graph</code> (ASCII branch/merge lines), <code>--decorate</code> (shows branch/tag labels; automatic in interactive terminals), <code>--stat</code> (changed-file summary), <code>-p</code> / <code>--patch</code> (full diff per commit), <code>--pretty=format:&quot;%h - %an, %ar : %s&quot;</code>.</li>
+<li>Limiting: <code>-n 10</code> (or <code>-10</code>), <code>--since=2.weeks</code>, <code>--until=&quot;2026-01-01&quot;</code>, <code>--author=&quot;Asha&quot;</code>, <code>--grep=&quot;fix&quot;</code> (search commit message; combine with <code>--all-match</code>), <code>-S function_name</code> (&quot;pickaxe&quot; search for commits changing occurrences of a string), <code>-- path/to/file</code> (commits touching that file).</li>
+<li>Author vs Committer: The <strong>author</strong> originally wrote the patch; the <strong>committer</strong> last applied it (for instance, during a rebase or cherry-pick).</li>
+</ul>
+<h4 id="ch-02-3-5-undoing-safely-git-restore-vs-git-reset">3.5 Undoing Safely: <code>git restore</code> vs <code>git reset</code></h4>
+<p>Git 2.23 introduced <code>git restore</code> to separate file-level undoing from branch-level <code>git reset</code>:</p>
+<ul>
+<li><strong><code>git restore --staged &lt;file&gt;</code></strong>: Copies the file from <code>HEAD</code> back into the <strong>index only</strong>, unstaging it while keeping your working-tree edits intact. Safe. (Legacy equivalent: <code>git reset HEAD &lt;file&gt;</code>.) Note: before a repository&#x27;s very first commit (<code>HEAD</code> does not exist yet), use <code>git rm --cached &lt;file&gt;</code> to unstage.</li>
+<li><strong><code>git restore &lt;file&gt;</code></strong>: Overwrites the file in the <strong>working tree</strong> using the staging index (or <code>HEAD</code> if unstaged). <strong>Destructive</strong>: unsaved uncommitted edits are permanently lost. (Legacy equivalent: <code>git checkout -- &lt;file&gt;</code>.)</li>
+</ul>
+<p><strong><code>git reset [--soft | --mixed | --hard] &lt;commit&gt;</code></strong> executes up to <strong>three steps in exact order</strong>, stopping at the mode you pick:</p>
+<ol>
+<li><strong>Move the current branch ref</strong> (what <code>HEAD</code> points to) to <code>&lt;commit&gt;</code>. Stop here if <strong><code>--soft</code></strong>.</li>
+</ol>
+<ul>
+<li>Effect: Undoes the commit(s) while leaving all changes staged (<code>A</code> / <code>M</code> in index). Useful for squashing local commits or redoing a commit message.</li>
+</ul>
+<ol>
+<li><strong>Update the Staging Index</strong> to match the new <code>HEAD</code>. Stop here if <strong><code>--mixed</code></strong> (the default when no flag is given).</li>
+</ol>
+<ul>
+<li>Effect: Undoes the commit(s) and unstages changes, but leaves your working-tree files untouched. Safe for working edits.</li>
+</ul>
+<ol>
+<li><strong>Overwrite the Working Tree</strong> to match the Index. Runs only with <strong><code>--hard</code></strong>.</li>
+</ol>
+<ul>
+<li>Effect: Discards both staged and unstaged changes in tracked files and moves the branch back. <strong>Destructive</strong> for uncommitted work!</li>
+</ul>
+<p>Note on path-level reset: <code>git reset [commit] &lt;file&gt;</code> skips step 1 (cannot move part of a branch) and only updates the index for <code>&lt;file&gt;</code>.</p>
+<h4 id="ch-02-3-6-removing-and-moving-files-git-rm-and-git-mv">3.6 Removing and Moving Files: <code>git rm</code> and <code>git mv</code></h4>
+<ul>
+<li><strong><code>git rm &lt;file&gt;</code></strong>: Removes the file from <strong>both</strong> the staging index and the working tree, staging its deletion for the next commit. Git refuses if the file has unstaged edits or newly staged changes unless you force it with <code>-f</code>.</li>
+<li><strong><code>git rm --cached &lt;file&gt;</code></strong>: Removes the file from the <strong>staging index only</strong>, keeping the actual file safely on your disk. Essential when you accidentally tracked a <code>.env</code>, log, or build file and want <code>.gitignore</code> to take over.</li>
+<li><strong><code>git mv &lt;from&gt; &lt;to&gt;</code></strong>: Convenience shorthand for renaming a file on disk, running <code>git rm &lt;from&gt;</code>, and running <code>git add &lt;to&gt;</code>. Git does not store explicit rename metadata; it detects renames implicitly by matching file content snapshots (shown as <code>R</code> in <code>git status -s</code>).</li>
+</ul>
+<h3 id="ch-02-4-worked-examples">4. Worked Examples</h3>
+<p>All outputs below were executed directly with <code>git version 2.55.0.windows.3</code> (hashes vary on your machine).</p>
+<h4 id="ch-02-example-1-init-status-staged-vs-unstaged-edit-diff-and-c">Example 1: <code>init</code>, <code>status</code>, Staged vs Unstaged Edit, <code>diff</code>, and <code>commit</code></h4>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code>mkdir demo-project &amp;&amp; cd demo-project
+git init -b main
+# Initialized empty Git repository in .../demo-project/.git/
+
+# Create README.md (3 lines) and notes.txt (2 lines), then check status:
+git status
+# On branch main
+# No commits yet
+# Untracked files:
+#   (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+#         README.md
+#         notes.txt
+
+git add README.md
+git status
+# Changes to be committed:
+#   (use &quot;git rm --cached &lt;file&gt;...&quot; to unstage)
+#         new file:   README.md
+
+# Edit README.md again by appending &quot;Extra unstaged line.&quot;
+git status -s
+# AM README.md
+# ?? notes.txt
+
+git diff
+# Shows ONLY &quot;+Extra unstaged line.&quot; (working tree vs index)
+
+git diff --staged
+# Shows the initial 3 lines added earlier (index vs empty HEAD)
+
+git add README.md notes.txt
+git commit -m &quot;Initial project setup&quot;
+# [main (root-commit) 7a12bb6] Initial project setup
+#  2 files changed, 6 insertions(+)</code></pre></div>
+<h4 id="ch-02-example-2-restore-mv-and-rm-cached">Example 2: <code>restore</code>, <code>mv</code>, and <code>rm --cached</code></h4>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code># Stage an unwanted edit to notes.txt, unstage it, then discard it:
+git add notes.txt
+git status -s
+# M  notes.txt
+git restore --staged notes.txt
+git status -s
+#  M notes.txt
+git restore notes.txt
+git status -s
+# (clean - no output)
+
+# Rename notes.txt to guide.txt:
+git mv notes.txt guide.txt
+git status -s
+# R  notes.txt -&gt; guide.txt
+git commit -m &quot;Rename notes.txt to guide.txt&quot;
+# [main 976bdaa] Rename notes.txt to guide.txt
+#  rename notes.txt =&gt; guide.txt (100%)
+
+# Untrack an accidentally committed secret.env while keeping it on disk:
+git rm --cached secret.env
+# rm &#x27;secret.env&#x27;
+# secret.env still exists on disk!</code></pre></div>
+<h4 id="ch-02-example-3-comparing-git-reset-soft-vs-mixed">Example 3: Comparing <code>git reset --soft</code> vs <code>--mixed</code></h4>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code># Suppose we just committed scratch.txt as HEAD:
+git reset --soft HEAD~1
+git status -s
+# A  scratch.txt   (still staged, ready to re-commit)
+
+git reset --mixed HEAD
+git status -s
+# ?? scratch.txt   (unstaged, still safely on disk!)</code></pre></div>
+<h3 id="ch-02-5-visual-diagrams-and-tables">5. Visual Diagrams and Tables</h3>
+<h4 id="ch-02-file-lifecycle-state-diagram">File Lifecycle State Diagram</h4>
+<div class="code-wrap"><div class="code-head"><span>text</span><button type="button" class="copy-btn">Copy</button></div><pre><code>  Untracked ----git add----&gt; Staged ----git commit----&gt; Unmodified (committed)
+      ^                        ^  ^                             |
+      |                        |  |   git add                   | edit file
+  git rm --cached   git restore|  +-------------------+         v
+      |             --staged   |                      |     Modified
+      +------------------------+                      +---------+
+                                 (discard edits: git restore &lt;file&gt;)</code></pre></div>
+<h4 id="ch-02-git-reset-vs-git-restore-matrix"><code>git reset</code> vs <code>git restore</code> Matrix</h4>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Command</th><th>Moves Branch Ref?</th><th>Changes Index?</th><th>Changes Working Tree?</th><th>WD Safe?</th></tr></thead><tbody><tr><td><code>git reset --soft &lt;commit&gt;</code></td><td>Yes</td><td>No</td><td>No</td><td>Yes</td></tr><tr><td><code>git reset --mixed &lt;commit&gt;</code> (default)</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td></tr><tr><td><code>git reset --hard &lt;commit&gt;</code></td><td>Yes</td><td>Yes</td><td>Yes</td><td><strong>NO</strong></td></tr><tr><td><code>git restore --staged &lt;file&gt;</code></td><td>No</td><td>Yes (from <code>HEAD</code>)</td><td>No</td><td>Yes</td></tr><tr><td><code>git restore &lt;file&gt;</code></td><td>No</td><td>No</td><td>Yes (from Index)</td><td><strong>NO</strong></td></tr><tr><td><code>git rm --cached &lt;file&gt;</code></td><td>No</td><td>Yes (removes entry)</td><td>No (file stays!)</td><td>Yes</td></tr></tbody></table></div>
+<h4 id="ch-02-common-git-log-pretty-format-specifiers">Common <code>git log --pretty=format</code> Specifiers</h4>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Specifier</th><th>Meaning</th><th>Specifier</th><th>Meaning</th></tr></thead><tbody><tr><td><code>%H</code> / <code>%h</code></td><td>Full / abbreviated commit hash</td><td><code>%an</code> / <code>%ae</code></td><td>Author name / email</td></tr><tr><td><code>%P</code> / <code>%p</code></td><td>Full / abbreviated parent hashes</td><td><code>%ar</code></td><td>Relative author date</td></tr><tr><td><code>%cn</code> / <code>%ce</code></td><td>Committer name / email</td><td><code>%s</code></td><td>Commit subject line</td></tr></tbody></table></div>
+<h3 id="ch-02-6-key-commands-and-rules">6. Key Commands and Rules</h3>
+<ul>
+<li>Always check <code>git status -s</code> and <code>git diff --staged</code> before committing.</li>
+<li>Use <code>git restore --staged &lt;file&gt;</code> to unstage; use <code>git rm --cached &lt;file&gt;</code> to stop tracking a file while keeping it on disk (and before the very first commit).</li>
+<li>Remember <code>git diff</code> alone hides staged changes; pass <code>--staged</code> (or <code>--cached</code>) to inspect what you are actually committing.</li>
+<li>Use <code>git log --oneline --graph --decorate -n 15</code> as your go-to compact history view.</li>
+</ul>
+<h3 id="ch-02-7-common-mistakes-and-destructive-warnings">7. Common Mistakes and Destructive Warnings</h3>
+<ol>
+<li><strong>Forgetting to re-stage after editing</strong>: Editing a file after <code>git add</code> produces <code>MM</code>/<code>AM</code>. Running <code>git commit</code> without re-running <code>git add</code> leaves the latest edits uncommitted.</li>
+<li><strong>Expecting <code>git commit -a</code> to include new files</strong>: <code>-a</code> stages only tracked files. Brand-new untracked files stay behind and are silently omitted.</li>
+<li><strong>Treating <code>git restore &lt;file&gt;</code> as reversible</strong>: It overwrites working-tree edits that were never committed. Git cannot undo that overwrite.</li>
+<li><strong>Running <code>git reset --hard</code> carelessly</strong>: It wipes <em>all</em> staged and unstaged changes in tracked files simultaneously. Never run it unless you explicitly want those changes gone (or have checked <code>git status</code> first).</li>
+<li><strong>Amending a pushed commit</strong>: <code>git commit --amend</code> creates a brand-new commit hash. Amending after pushing forces history rewriting and confuses collaborators.</li>
+<li><strong>Using plain <code>git rm</code> when you meant <code>git rm --cached</code></strong>: <code>git rm secret.env</code> deletes the file from your hard drive too. Use <code>--cached</code> whenever you still need the file locally.</li>
+</ol>
+<h3 id="ch-02-8-practical-exercises">8. Practical Exercises</h3>
+<ol>
+<li>Initialize a folder with <code>git init -b main</code>, add <code>app.txt</code>, stage it, append a second line without re-staging, run <code>git status -s</code>, <code>git diff</code>, and <code>git diff --staged</code>, and predict the output of each before executing.</li>
+<li>Commit <code>app.txt</code> (both lines), create <code>temp.log</code>, accidentally stage and commit <code>temp.log</code>, then untrack it with <code>git rm --cached temp.log</code> while verifying it still exists on disk.</li>
+<li>Rename <code>app.txt</code> to <code>main.txt</code> with <code>git mv</code>, commit it, and view the change with <code>git log --stat -n 2</code> and <code>git log --pretty=format:&quot;%h | %an | %s&quot;</code>.</li>
+<li>Practice the three reset levels safely on throwaway commits (<code>temp1.txt</code>, <code>temp2.txt</code>): run <code>git reset --soft HEAD~1</code>, inspect <code>git status -s</code>; run <code>git reset --mixed HEAD</code>, inspect <code>git status -s</code>; then discard a throwaway tracked edit with <code>git restore main.txt</code>.</li>
+</ol>
+<h3 id="ch-02-9-quick-revision-and-self-test-questions">9. Quick Revision and Self-Test Questions</h3>
+<p><strong>Quick revision:</strong></p>
+<ul>
+<li><code>git diff</code> = Working Tree vs Index; <code>git diff --staged</code> = Index vs <code>HEAD</code>.</li>
+<li><code>git add</code> snapshots content <em>at the moment you run it</em>.</li>
+<li><code>git reset</code> moves the branch pointer first (<code>--soft</code>), then updates Index (<code>--mixed</code>, default), then overwrites Working Tree (<code>--hard</code>).</li>
+<li><code>git restore --staged</code> is safe; <code>git restore &lt;file&gt;</code> permanently overwrites uncommitted edits.</li>
+<li><code>git rm --cached</code> removes from Index while keeping the file on disk.</li>
+</ul>
+<p><strong>Self-test questions:</strong></p>
+<ol>
+<li>You run <code>git status -s</code> and see <code>MM index.html</code>. What does each <code>M</code> mean?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-6" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-6" hidden>The left <code>M</code> means <code>index.html</code> has staged changes in the index (differing from <code>HEAD</code>). The right <code>M</code> means it was modified again in the working tree after being staged.</div></div></li>
+<li>Why does <code>git diff</code> output nothing right after you run <code>git add file.txt</code>?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-7" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-7" hidden>Because <code>git diff</code> compares the working tree to the staging index, and staging made them identical. Use <code>git diff --staged</code> to compare the index to <code>HEAD</code>.</div></div></li>
+<li>Which command unstages <code>config.json</code> without deleting your edits in the file (assuming at least one commit already exists)?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-8" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-8" hidden><code>git restore --staged config.json</code> (legacy: <code>git reset HEAD config.json</code>).</div></div></li>
+<li>What is the difference between <code>git reset --soft HEAD~1</code> and <code>git reset --hard HEAD~1</code>?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-9" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-9" hidden><code>--soft</code> moves the branch pointer back one commit while keeping the index and working tree untouched (changes remain staged). <code>--hard</code> moves the branch pointer back, resets the index, and overwrites the working tree, discarding those changes from tracked files.</div></div></li>
+<li>Does <code>git mv old.txt new.txt</code> record special rename metadata inside Git&#x27;s database?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-10" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-10" hidden>No. Git detects renames implicitly after the fact by comparing file contents; <code>git mv</code> is just a convenience shorthand for renaming the file, <code>git rm old.txt</code>, and <code>git add new.txt</code>.</div></div></li>
+</ol>
+<h3 id="ch-02-10-sources">10. Sources</h3>
+<ul>
+<li>Pro Git v2, Chapter 2.1: Getting a Git Repository (<code>https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository</code>)</li>
+<li>Pro Git v2, Chapter 2.2: Recording Changes to the Repository (<code>https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository</code>)</li>
+<li>Pro Git v2, Chapter 2.3: Viewing the Commit History (<code>https://git-scm.com/book/en/v2/Git-Basics-Viewing-the-Commit-History</code>)</li>
+<li>Pro Git v2, Chapter 2.4: Undoing Things (<code>https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things</code>)</li>
+<li>Pro Git v2, Chapter 7.7: Reset Demystified (<code>https://git-scm.com/book/en/v2/Git-Tools-Reset-Demystified</code>)</li>
+<li>Local verification: <code>git version 2.55.0.windows.3</code> scratch repo outputs</li>
+</ul></div><div class="ch-pager"><button type="button" class="btn btn-sm" data-show-ch="ch-01">&larr; 01. Previous</button><button type="button" class="btn btn-sm btn-primary" data-show-ch="ch-03">Next: 03 &rarr;</button></div></article><article class="chapter-article" id="ch-03"><div class="ch-topbar"><div><span class="badge badge-muted">Chapter 03 of 6</span><h2>Chapter 03: Branches and Merging</h2></div><div class="ch-tools"><select class="status-select" data-ch-status="git-github/03-branches-and-merging.md" data-val="not-started" aria-label="Status for Chapter 03: Branches and Merging"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="completed">Completed</option></select><a class="btn btn-sm" href="../content/git-github/03-branches-and-merging.md" download>Download .md</a></div></div><div class="ch-toc"><div class="ch-toc-title">In this chapter</div><ul class="ch-toc-list"><li><a href="#ch-03-1-introduction">1. Introduction</a></li><li><a href="#ch-03-2-prerequisites">2. Prerequisites</a></li><li><a href="#ch-03-3-core-explanation">3. Core Explanation</a></li><li><a href="#ch-03-4-worked-examples">4. Worked Examples</a></li><li><a href="#ch-03-5-visual-diagrams-and-tables">5. Visual Diagrams and Tables</a></li><li><a href="#ch-03-6-key-commands-and-rules">6. Key Commands and Rules</a></li><li><a href="#ch-03-7-common-mistakes-and-destructive-warnings">7. Common Mistakes and Destructive Warnings</a></li><li><a href="#ch-03-8-practical-exercises">8. Practical Exercises</a></li><li><a href="#ch-03-9-quick-revision-and-self-test-questions">9. Quick Revision and Self-Test Questions</a></li><li><a href="#ch-03-10-sources">10. Sources</a></li></ul></div><div class="prose"><h3 id="ch-03-1-introduction">1. Introduction</h3>
+<p>Branching is often called Git&#x27;s killer feature. In older VCS tools, creating a branch meant copying an entire project directory, which could take minutes on large codebases. In Git, creating a branch takes a fraction of a millisecond because a branch is nothing more than a tiny text file storing a single commit hash.</p>
+<p>Cheap branching encourages clean workflows: isolate every feature, bug fix, or experiment on its own branch, keep <code>main</code> stable and deployable, and merge finished work back in with full confidence.</p>
+<p>By the end of this chapter you will be able to:</p>
+<ul>
+<li>Explain what a Git branch and <code>HEAD</code> really are under the hood.</li>
+<li>Create, list, switch, rename, and safely delete branches using <code>git branch</code> and <code>git switch</code>.</li>
+<li>Distinguish a fast-forward merge from a 3-way merge commit.</li>
+<li>Read conflict markers (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>), resolve merge conflicts step by step, and cancel a messy merge with <code>git merge --abort</code>.</li>
+</ul>
+<h3 id="ch-03-2-prerequisites">2. Prerequisites</h3>
+<ul>
+<li>Chapters 01 and 02 completed: comfortable with <code>git init</code>, <code>git add</code>, <code>git commit</code>, <code>git status</code>, and <code>git log --oneline --graph</code>.</li>
+</ul>
+<h3 id="ch-03-3-core-explanation">3. Core Explanation</h3>
+<h4 id="ch-03-3-1-how-branches-work-internally-and-head">3.1 How Branches Work Internally (and <code>HEAD</code>)</h4>
+<p>When you run <code>git commit</code>, Git stores:</p>
+<ul>
+<li><strong>Blob objects</strong>: checksummed file contents.</li>
+<li><strong>Tree objects</strong>: directory listings mapping filenames to blob or subtree hashes.</li>
+<li><strong>A commit object</strong>: a pointer to the root tree snapshot, author/committer metadata, commit message, and <strong>parent pointer(s)</strong>: 0 parents for the root commit, 1 parent for a normal commit, 2+ parents for a merge commit.</li>
+</ul>
+<p>A <strong>branch</strong> in Git is simply a <strong>lightweight, movable pointer</strong> to one commit (literally a 41-byte file inside <code>.git/refs/heads/</code> containing a 40-character SHA-1 hash plus a newline). Whenever you commit, Git advances the current branch pointer automatically. Note that <code>main</code> (or <code>master</code>) has no magical internal status; it is just the name created by default on <code>git init</code>.</p>
+<p><strong><code>HEAD</code></strong> is Git&#x27;s special pointer telling it what you currently have checked out. Normally, <code>HEAD</code> points <em>to a local branch name</em> (for example, <code>HEAD -&gt; main</code>), which in turn points to a commit.</p>
+<h4 id="ch-03-3-2-creating-listing-and-inspecting-branches">3.2 Creating, Listing, and Inspecting Branches</h4>
+<ul>
+<li><strong><code>git branch</code></strong>: Lists local branches; <code>*</code> marks the branch <code>HEAD</code> points to.</li>
+<li><strong><code>git branch &lt;name&gt;</code></strong>: Creates a new branch pointer at the current commit <strong>without switching to it</strong>.</li>
+<li><strong><code>git branch -v</code></strong>: Lists branches alongside their latest commit hash and subject.</li>
+<li><strong><code>git branch --merged</code> / <code>--no-merged</code></strong>: Filters branches already merged (or not yet merged) into the current branch (pass another branch name, e.g. <code>--no-merged main</code>, to compare against <code>main</code>).</li>
+</ul>
+<h4 id="ch-03-3-3-switching-branches-git-switch-modern-vs-git-checkout">3.3 Switching Branches: <code>git switch</code> (Modern) vs <code>git checkout</code></h4>
+<p>Since Git 2.23, <strong><code>git switch</code></strong> handles branch switching explicitly so it cannot accidentally overwrite a file:</p>
+<ul>
+<li><strong><code>git switch &lt;branch&gt;</code></strong>: Moves <code>HEAD</code> to <code>&lt;branch&gt;</code>, updates the index, and updates your working directory to match that branch&#x27;s latest commit.</li>
+<li><strong><code>git switch -c &lt;new-branch&gt;</code></strong> (long form <code>--create</code>): Creates a new branch at <code>HEAD</code> and switches to it immediately. (Legacy equivalent: <code>git checkout -b &lt;new-branch&gt;</code>.)</li>
+<li><strong><code>git switch -</code></strong>: Jumps straight back to the previously checked-out branch.</li>
+</ul>
+<p><strong>Important</strong>: Switching branches <em>modifies files in your working directory</em> to match the target branch snapshot. If you have uncommitted edits that conflict with the target branch, Git refuses to switch so it does not wipe your work.</p>
+<h4 id="ch-03-3-4-renaming-and-deleting-branches">3.4 Renaming and Deleting Branches</h4>
+<ul>
+<li><strong>Renaming</strong>: <code>git branch -m &lt;old&gt; &lt;new&gt;</code> (or <code>--move</code>) renames a branch while keeping its full history. Omit <code>&lt;old&gt;</code> to rename the currently checked-out branch (<code>git branch -m &lt;new&gt;</code>).</li>
+<li><em>Renaming a default branch (<code>master</code> -&gt; <code>main</code>)</em>: Do not do this lightly on a shared repository. After <code>git branch --move master main</code> and <code>git push -u origin main</code>, you must update CI scripts, branch protection rules, default-branch host settings, open PR targets, and docs before running <code>git push origin --delete master</code>.</li>
+<li><strong>Safe delete (<code>-d</code>)</strong>: <code>git branch -d &lt;branch&gt;</code> deletes the pointer <em>only if</em> its commits are already merged into the current branch (or upstream). If unmerged work exists, Git blocks deletion and prints an error.</li>
+<li><strong>Force delete (<code>-D</code>)</strong>: <code>git branch -D &lt;branch&gt;</code> skips the safety check and deletes the branch pointer immediately. The commits become unreachable by branch name (recoverable only temporarily via <code>git reflog</code> until garbage collection).</li>
+</ul>
+<h4 id="ch-03-3-5-fast-forward-vs-3-way-merge">3.5 Fast-Forward vs 3-Way Merge</h4>
+<p>When integrating branch <code>feature</code> into <code>main</code>, switch to the <strong>receiving</strong> branch first (<code>git switch main</code>), then run <code>git merge feature</code>. Git chooses between two cases:</p>
+<ol>
+<li><strong>Fast-Forward Merge</strong>: <code>main</code> has <em>not</em> moved since <code>feature</code> branched off. The commit on <code>feature</code> is a direct descendant of <code>main</code>. No divergent history exists, so Git simply <strong>slides the <code>main</code> pointer forward</strong> to the tip of <code>feature</code>. No merge commit is created.</li>
+<li><strong>3-Way Merge</strong>: Both <code>main</code> and <code>feature</code> gained new commits after diverging. Git finds three snapshots: the <strong>common ancestor</strong>, the tip of <code>main</code>, and the tip of <code>feature</code>. It combines the changes automatically (using the modern <strong><code>ort</code></strong> merge strategy in current Git; older Pro Git v2 examples show <code>&#x27;recursive&#x27;</code>) and creates a new <strong>merge commit</strong> with <strong>two parents</strong>.</li>
+</ol>
+<h4 id="ch-03-3-6-merge-conflicts-anatomy-and-step-by-step-resolution">3.6 Merge Conflicts: Anatomy and Step-by-Step Resolution</h4>
+<p>If both branches edited the <strong>same lines of the same file</strong> (or one deleted a file the other modified), Git pauses the merge and asks you to decide. Git inserts three markers into every conflicted region:</p>
+<div class="code-wrap"><div class="code-head"><span>text</span><button type="button" class="copy-btn">Copy</button></div><pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+content from your currently checked-out branch (e.g., main)
+=======
+content from the branch being merged in (e.g., feature/header)
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/header</code></pre></div>
+<p>Step-by-step resolution:</p>
+<ol>
+<li>Run <code>git status</code> to list all <strong>Unmerged paths</strong> (marked <code>both modified:</code>).</li>
+<li>Open each conflicted file and find every <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> block.</li>
+<li>Keep the top side, keep the bottom side, or manually combine them into the correct final text.</li>
+<li><strong>Delete all three marker lines</strong> (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; branch</code>).</li>
+<li>Run <code>git add &lt;file&gt;</code> to mark that file as resolved.</li>
+<li>Verify <code>git status</code> reports <em>&quot;All conflicts fixed but you are still merging.&quot;</em></li>
+<li>Run <code>git commit</code> (Git pre-fills the merge commit message) to finish the merge.</li>
+</ol>
+<p>If a merge turns messy or you started it on the wrong branch, cancel cleanly anytime before committing:</p>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code>git merge --abort</code></pre></div>
+<p>This restores your branch, index, and working tree to their pre-merge state.</p>
+<h3 id="ch-03-4-worked-examples">4. Worked Examples</h3>
+<p>Outputs below match real <code>git version 2.55.0.windows.3</code> runs from our verification repository.</p>
+<h4 id="ch-03-example-1-hotfix-fast-forward-merge-and-safe-delete">Example 1: Hotfix Fast-Forward Merge and Safe Delete</h4>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code>git switch -c hotfix/typo
+# Switched to a new branch &#x27;hotfix/typo&#x27;
+
+# Edit README.md, then commit:
+git commit -am &quot;Fix wording in README&quot;
+# [hotfix/typo 2eeccb8] Fix wording in README
+
+git switch main
+# Switched to branch &#x27;main&#x27;
+
+git merge hotfix/typo
+# Updating c1da3eb..2eeccb8
+# Fast-forward
+#  README.md | 2 +-
+#  1 file changed, 1 insertion(+), 1 deletion(-)
+
+git branch -d hotfix/typo
+# Deleted branch hotfix/typo (was 2eeccb8).</code></pre></div>
+<h4 id="ch-03-example-2-unmerged-delete-guard-and-3-way-merge-ort-stra">Example 2: Unmerged Delete Guard and 3-Way Merge (<code>ort</code> Strategy)</h4>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code>git switch -c feature/footer
+# Edit guide.txt, commit:
+git commit -am &quot;Add footer note to guide&quot;
+# [feature/footer f73bcf0] Add footer note to guide
+
+git switch main
+# Edit README.md (a different file), commit:
+git commit -am &quot;Update README on main&quot;
+# [main 926a3f6] Update README on main
+
+# Trying to delete feature/footer fails safely:
+git branch -d feature/footer
+# error: the branch &#x27;feature/footer&#x27; is not fully merged
+# hint: If you are sure you want to delete it, run &#x27;git branch -D feature/footer&#x27;
+
+# Now merge cleanly (creates a 2-parent merge commit):
+git merge --no-edit feature/footer
+# Merge made by the &#x27;ort&#x27; strategy.
+#  guide.txt | 1 +
+#  1 file changed, 1 insertion(+)
+
+git log --oneline --graph --decorate -n 4
+# *   d70e800 (HEAD -&gt; main) Merge branch &#x27;feature/footer&#x27;
+# |\
+# | * f73bcf0 (feature/footer) Add footer note to guide
+# * | 926a3f6 Update README on main
+# |/
+# * 2eeccb8 Fix wording in README</code></pre></div>
+<h4 id="ch-03-example-3-merge-conflict-abort-and-resolution">Example 3: Merge Conflict, Abort, and Resolution</h4>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code># Both main and feature/header edited line 1 of README.md differently:
+git merge feature/header
+# Auto-merging README.md
+# CONFLICT (content): Merge conflict in README.md
+# Automatic merge failed; fix conflicts and then commit the result.
+
+git status
+# On branch main
+# You have unmerged paths.
+#   (fix conflicts and run &quot;git commit&quot;)
+#   (use &quot;git merge --abort&quot; to abort the merge)
+# Unmerged paths:
+#   both modified:   README.md</code></pre></div>
+<p>Contents of <code>README.md</code>:</p>
+<div class="code-wrap"><div class="code-head"><span>text</span><button type="button" class="copy-btn">Copy</button></div><pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+# Study Hub Demo (main)
+=======
+# Study Hub Demo (feature)
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/header
+
+A clear Git study repo.
+Updated on main.</code></pre></div>
+<p>To bail out and check things later: <code>git merge --abort</code>. To resolve: re-run <code>git merge feature/header</code>, edit line 1 to <code># Study Hub Demo</code> (removing all three marker lines), then:</p>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code>git add README.md
+git commit --no-edit
+# [main 3102012] Merge branch &#x27;feature/header&#x27;</code></pre></div>
+<h3 id="ch-03-5-visual-diagrams-and-tables">5. Visual Diagrams and Tables</h3>
+<h4 id="ch-03-fast-forward-vs-3-way-merge">Fast-Forward vs 3-Way Merge</h4>
+<div class="code-wrap"><div class="code-head"><span>text</span><button type="button" class="copy-btn">Copy</button></div><pre><code>FAST-FORWARD (no divergence):
+  Before:  A --- B (main) --- C (hotfix/typo)
+  After:   A --- B --- C (main, hotfix/typo)
+
+3-WAY MERGE (diverged history):
+  Before:  A --- B --- D (main)
+                  \
+                   C (feature/footer)
+
+  After:   A --- B --- D --- M (HEAD -&gt; main)
+                  \         /
+                   --- C ---  (feature/footer)</code></pre></div>
+<h4 id="ch-03-branch-management-summary-table">Branch Management Summary Table</h4>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Command</th><th>Action</th><th>Safety Note</th></tr></thead><tbody><tr><td><code>git branch</code></td><td>List local branches</td><td>Read-only (<code>*</code> = current)</td></tr><tr><td><code>git branch &lt;name&gt;</code></td><td>Create branch at <code>HEAD</code></td><td>Does <em>not</em> switch to it</td></tr><tr><td><code>git switch -c &lt;name&gt;</code></td><td>Create and switch</td><td>Modern alternative to <code>checkout -b</code></td></tr><tr><td><code>git switch -</code></td><td>Switch to previous branch</td><td>Fast toggle</td></tr><tr><td><code>git branch --merged</code></td><td>Show branches merged into current</td><td>Safe candidates for <code>-d</code></td></tr><tr><td><code>git branch --no-merged</code></td><td>Show unmerged branches</td><td>Protected from <code>-d</code></td></tr><tr><td><code>git branch -m &lt;old&gt; &lt;new&gt;</code></td><td>Rename branch</td><td>Avoid on shared default branch without coordination</td></tr><tr><td><code>git branch -d &lt;name&gt;</code></td><td>Delete merged branch</td><td>Blocks unmerged loss</td></tr><tr><td><code>git branch -D &lt;name&gt;</code></td><td>Force-delete branch</td><td>Can orphan commits</td></tr><tr><td><code>git merge --abort</code></td><td>Cancel in-progress merge</td><td>Restores pre-merge state</td></tr></tbody></table></div>
+<h3 id="ch-03-6-key-commands-and-rules">6. Key Commands and Rules</h3>
+<ul>
+<li>Remember <code>git log</code> shows only commits reachable from the <strong>current</strong> branch. Pass <code>--all --graph --oneline --decorate</code> to see every branch at once.</li>
+<li>Always double-check <em>which branch you are on</em> (<code>git status</code> or <code>git branch</code>) before running <code>git merge</code>. The branch you are currently on is the one that moves.</li>
+<li>Delete temporary feature/hotfix branches with <code>git branch -d</code> after merging to keep the branch list clean.</li>
+</ul>
+<h3 id="ch-03-7-common-mistakes-and-destructive-warnings">7. Common Mistakes and Destructive Warnings</h3>
+<ol>
+<li><strong>Merging backwards</strong>: Standing on <code>feature</code> and running <code>git merge main</code> merges <code>main</code> into <code>feature</code>, not <code>feature</code> into <code>main</code>. Always switch to the destination branch first.</li>
+<li><strong>Leaving conflict markers in code</strong>: If you run <code>git add</code> and <code>git commit</code> without deleting <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>, Git commits those literal marker lines straight into your source file and breaks builds.</li>
+<li><strong>Thinking <code>git branch foo</code> switches to <code>foo</code></strong>: It only creates the pointer; your next commit still lands on the old branch unless you use <code>git switch foo</code> (or <code>git switch -c foo</code> in one step).</li>
+<li><strong>Panic-deleting an unmerged branch with <code>git branch -D</code></strong>: Git blocks <code>-d</code> for a reason. Inspect <code>git log --oneline main..branch</code> before forcing deletion.</li>
+<li><strong>Forgetting to commit or stash before switching</strong>: While Git refuses conflicting switches, <em>non-conflicting</em> uncommitted edits silently follow you onto the new branch and can end up committed on the wrong branch.</li>
+</ol>
+<h3 id="ch-03-8-practical-exercises">8. Practical Exercises</h3>
+<ol>
+<li>In a scratch repo with one commit on <code>main</code>, create branch <code>exp</code> with <code>git branch exp</code>, inspect <code>git log --oneline --decorate</code>, verify <code>HEAD</code> still points to <code>main</code>, then switch to <code>exp</code> with <code>git switch exp</code>.</li>
+<li>Make a fast-forward merge from <code>exp</code> into <code>main</code>, then create two branches that edit <em>different</em> files to observe a 3-way merge commit with <code>git log --oneline --graph --all</code>.</li>
+<li>Deliberately create a conflict on line 1 of <code>README.md</code> across two branches. Practice aborting it once with <code>git merge --abort</code>, confirming <code>README.md</code> is clean again, then re-merging and resolving it cleanly.</li>
+<li>Create a throwaway unmerged branch, try <code>git branch -d</code> to observe Git&#x27;s refusal, check <code>git branch --no-merged</code>, and then remove it intentionally with <code>git branch -D</code>.</li>
+</ol>
+<h3 id="ch-03-9-quick-revision-and-self-test-questions">9. Quick Revision and Self-Test Questions</h3>
+<p><strong>Quick revision:</strong></p>
+<ul>
+<li>A branch is a 41-byte movable pointer to a commit; <code>HEAD</code> points to the active branch.</li>
+<li><code>git switch</code> / <code>git switch -c</code> switch and create branches safely without overwriting files.</li>
+<li>Fast-forward = pointer slides ahead; 3-way merge = combines common ancestor + two tips into a 2-parent merge commit.</li>
+<li>Conflict resolution = edit file, delete all 3 marker lines, <code>git add</code>, <code>git commit</code>. Cancel anytime with <code>git merge --abort</code>.</li>
+</ul>
+<p><strong>Self-test questions:</strong></p>
+<ol>
+<li>Physically, what does Git store when you run <code>git branch feature-x</code>?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-11" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-11" hidden>It creates a lightweight pointer file (40-character SHA-1 commit hash plus newline, 41 bytes) pointing to the current commit. It does not copy project files.</div></div></li>
+<li>Why might a commit you just made on <code>testing</code> appear to &quot;disappear&quot; after running <code>git switch main</code> and <code>git log</code>?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-12" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-12" hidden>By default <code>git log</code> shows only commits reachable from the currently checked-out branch (<code>HEAD</code>). Run <code>git log --all --oneline --graph</code> or <code>git log testing</code> to see it.</div></div></li>
+<li>When does Git perform a fast-forward merge instead of creating a merge commit?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-13" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-13" hidden>When the target branch&#x27;s commit is a direct ancestor of the branch being merged in (no divergent commits on the target branch).</div></div></li>
+<li>In a conflict block, which branch&#x27;s changes appear between <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> and <code>=======</code>?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-14" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-14" hidden>The changes from your currently checked-out branch (<code>HEAD</code>), into which you are merging the other branch.</div></div></li>
+<li>Which command safely cancels a merge conflict before you commit, restoring your files to their pre-merge state?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-15" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-15" hidden><code>git merge --abort</code>.</div></div></li>
+</ol>
+<h3 id="ch-03-10-sources">10. Sources</h3>
+<ul>
+<li>Pro Git v2, Chapter 3.1: Branches in a Nutshell (<code>https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell</code>)</li>
+<li>Pro Git v2, Chapter 3.2: Basic Branching and Merging (<code>https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging</code>)</li>
+<li>Pro Git v2, Chapter 3.3: Branch Management (<code>https://git-scm.com/book/en/v2/Git-Branching-Branch-Management</code>)</li>
+<li>Local verification: <code>git version 2.55.0.windows.3</code> scratch repo outputs (<code>ort</code> strategy, <code>-d</code> error text, conflict markers)</li>
+</ul></div><div class="ch-pager"><button type="button" class="btn btn-sm" data-show-ch="ch-02">&larr; 02. Previous</button><button type="button" class="btn btn-sm btn-primary" data-show-ch="ch-04">Next: 04 &rarr;</button></div></article><article class="chapter-article" id="ch-04"><div class="ch-topbar"><div><span class="badge badge-muted">Chapter 04 of 6</span><h2>Chapter 04: Remotes and GitHub Collaboration</h2></div><div class="ch-tools"><select class="status-select" data-ch-status="git-github/04-remotes-and-github.md" data-val="not-started" aria-label="Status for Chapter 04: Remotes and GitHub Collaboration"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="completed">Completed</option></select><a class="btn btn-sm" href="../content/git-github/04-remotes-and-github.md" download>Download .md</a></div></div><div class="ch-toc"><div class="ch-toc-title">In this chapter</div><ul class="ch-toc-list"><li><a href="#ch-04-1-introduction">1. Introduction</a></li><li><a href="#ch-04-2-prerequisites">2. Prerequisites</a></li><li><a href="#ch-04-3-core-explanation">3. Core Explanation</a></li><li><a href="#ch-04-4-worked-examples">4. Worked Examples</a></li><li><a href="#ch-04-5-visual-diagrams-and-tables">5. Visual Diagrams and Tables</a></li><li><a href="#ch-04-6-key-commands-and-rules">6. Key Commands and Rules</a></li><li><a href="#ch-04-7-common-mistakes-and-destructive-warnings">7. Common Mistakes and Destructive Warnings</a></li><li><a href="#ch-04-8-practical-exercises">8. Practical Exercises</a></li><li><a href="#ch-04-9-quick-revision-and-self-test-questions">9. Quick Revision and Self-Test Questions</a></li><li><a href="#ch-04-10-sources">10. Sources</a></li></ul></div><div class="prose"><h3 id="ch-04-1-introduction">1. Introduction</h3>
+<p>Working purely on your laptop keeps history safe from local editing mistakes, yet modern software relies on sharing repositories with teammates, open-source contributors, and backup servers. In Git, a <strong>remote</strong> is simply another copy of your repository stored elsewhere (on GitHub, a private server, or even another folder on your machine).</p>
+<p>GitHub wraps remote Git repositories with a complete collaboration layer: documentation (<code>README.md</code>), <code>.gitignore</code> templates, <strong>Issues</strong>, <strong>Pull Requests</strong>, <strong>Forks</strong>, <strong>Releases</strong>, and <strong>GitHub Pages</strong> static hosting.</p>
+<p>By the end of this chapter you will be able to:</p>
+<ul>
+<li>Manage remotes with <code>git remote</code> and explain what remote-tracking branches (<code>origin/main</code>) and upstream branches (<code>-u</code>) do.</li>
+<li>Choose correctly between <code>git fetch</code>, <code>git pull</code>, <code>git pull --ff-only</code>, and <code>git push</code>.</li>
+<li>Write accurate <code>.gitignore</code> rules (including negation and untracking already-tracked files).</li>
+<li>Navigate core GitHub features: README, Issues, Pull Requests (including Draft PRs), Forks vs Branches, Releases/SemVer tags, and GitHub Pages.</li>
+</ul>
+<h3 id="ch-04-2-prerequisites">2. Prerequisites</h3>
+<ul>
+<li>Chapters 01 through 03 completed: comfortable with <code>git commit</code>, <code>git switch</code>, <code>git branch</code>, <code>git merge</code>, and conflict resolution.</li>
+<li>A GitHub account to practice creating repos, issues, pull requests, and Pages sites.</li>
+</ul>
+<h3 id="ch-04-3-core-explanation">3. Core Explanation</h3>
+<h4 id="ch-04-3-1-remotes-and-remote-tracking-branches">3.1 Remotes and Remote-Tracking Branches</h4>
+<ul>
+<li><strong><code>git remote</code></strong> lists remote shortnames; <strong><code>git remote -v</code></strong> prints fetch and push URLs. When you clone, Git automatically names the source remote <strong><code>origin</code></strong> (a convention, not a special internal feature; <code>git clone -o upstream &lt;url&gt;</code> changes it).</li>
+<li><strong><code>git remote add &lt;name&gt; &lt;url&gt;</code></strong> adds a new remote; <strong><code>git remote set-url &lt;name&gt; &lt;new-url&gt;</code></strong> updates an existing remote URL; <strong><code>git remote rename &lt;old&gt; &lt;new&gt;</code></strong> renames it (and updates tracking refs); <strong><code>git remote remove &lt;name&gt;</code></strong> deletes the remote reference and its tracking branches locally.</li>
+<li><strong><code>git remote show &lt;name&gt;</code></strong> inspects fetch/push URLs, the remote <code>HEAD</code> branch, and which local branches track which remote branches.</li>
+</ul>
+<p><strong>Remote-tracking branches</strong> look like <code>origin/main</code>. They are <strong>read-only local bookmarks</strong> recording where each branch on the remote pointed the last time you talked to it. You cannot edit <code>origin/main</code> directly; Git updates it during <code>fetch</code>, <code>pull</code>, or <code>push</code>.</p>
+<h4 id="ch-04-3-2-git-fetch-vs-git-pull-vs-git-push">3.2 <code>git fetch</code> vs <code>git pull</code> vs <code>git push</code></h4>
+<ul>
+<li><strong><code>git fetch &lt;remote&gt;</code></strong>: Downloads new commits, branches, and tags from <code>&lt;remote&gt;</code> and updates remote-tracking refs (like <code>origin/main</code>). It <strong>never</strong> touches your local branches or working tree, making it completely safe to run anytime.</li>
+<li><strong><code>git pull</code></strong>: Roughly <strong><code>git fetch</code> followed immediately by <code>git merge</code></strong> (or <code>git rebase</code> when configured via <code>--rebase</code> or <code>pull.rebase true</code>). Because it alters your current branch, it can trigger merge conflicts. Use <strong><code>git pull --ff-only</code></strong> when you want Git to refuse creating an unexpected merge commit if histories diverged.</li>
+<li>Note: Since Git 2.27, <code>git pull</code> warns when <code>pull.rebase</code> is unset and branches diverge. Choose explicitly: <code>git config --global pull.rebase false</code> (merge) or <code>true</code> (rebase).</li>
+<li><strong><code>git push &lt;remote&gt; &lt;branch&gt;</code></strong>: Uploads local commits to <code>&lt;remote&gt;</code>. Git rejects pushes (<strong>non-fast-forward</strong>) if someone else pushed newer commits first; fetch and integrate their commits before pushing again.</li>
+<li><strong>Upstream / Tracking branches</strong>: Running <strong><code>git push -u origin &lt;branch&gt;</code></strong> (<code>--set-upstream</code>) links your local branch to <code>origin/&lt;branch&gt;</code> so future <code>git push</code>, <code>git pull</code>, and <code>@{u}</code> shorthand work with no extra arguments. For an existing branch, set upstream with <code>git branch -u origin/&lt;branch&gt;</code>.</li>
+<li><strong><code>git branch -vv</code></strong> displays every local branch, its upstream, and cached <code>[ahead N, behind M]</code> counts (run <code>git fetch --all</code> first so those counts are fresh).</li>
+<li>Delete a remote branch with <code>git push origin --delete &lt;branch&gt;</code>.</li>
+</ul>
+<h4 id="ch-04-3-3-readme-and-repository-documentation">3.3 README and Repository Documentation</h4>
+<p>A root-level <strong><code>README.md</code></strong> is the front page of your GitHub repository. GitHub automatically renders it using Markdown directly beneath the file list. A strong beginner README includes: what the project does, how to install/run it, example usage, folder layout, and license or contribution notes.</p>
+<h4 id="ch-04-3-4-gitignore-patterns-precedence-and-negation">3.4 <code>.gitignore</code>: Patterns, Precedence, and Negation</h4>
+<p>A <strong><code>.gitignore</code></strong> file tells Git which <em>untracked</em> files (logs, build artifacts, <code>node_modules/</code>, <code>__pycache__/</code>, <code>.env</code> secrets) should stay untracked and invisible to <code>git status</code>.</p>
+<p>Git checks ignore patterns in this precedence order (highest to lowest):</p>
+<ol>
+<li>Command-line ignore patterns (where supported).</li>
+<li><code>.gitignore</code> in the same directory or parent directories (closer files override higher ones).</li>
+<li><code>.git/info/exclude</code> (repo-specific, local only, <strong>not</strong> committed).</li>
+<li><code>core.excludesFile</code> (default <code>~/.config/git/ignore</code>, user-global across all repos).</li>
+</ol>
+<p>Key pattern rules (from <code>man gitignore</code> and Pro Git 2.2):</p>
+<ul>
+<li>Blank lines and <code>#</code> comments are ignored (escape literal <code>#</code> or <code>!</code> with <code>\</code>).</li>
+<li>Standard globs work recursively: <code>*</code> matches anything except <code>/</code>; <code>?</code> matches one char except <code>/</code>; <code>[0-9]</code> matches a range; <code>**</code> matches across directories (<code>doc/**/*.pdf</code>, <code>**/logs</code>).</li>
+<li>Leading or middle <code>/</code> anchors the pattern relative to that <code>.gitignore</code> file (<code>/TODO</code> ignores root <code>TODO</code>, not <code>docs/TODO</code>).</li>
+<li>Trailing <code>/</code> matches <strong>directories only</strong> (<code>build/</code>).</li>
+<li>Prefix <code>!</code> <strong>negates</strong> a previous ignore rule (<code>*.a</code> followed by <code>!lib.a</code> keeps <code>lib.a</code> tracked). <strong>Critical trap</strong>: You <em>cannot</em> re-include a file if its parent directory is ignored (<code>build/</code> prevents <code>!build/keep.txt</code>).</li>
+<li><strong>Already-tracked files are never ignored by <code>.gitignore</code></strong>. Untrack them first with <code>git rm --cached &lt;file&gt;</code>, add the pattern to <code>.gitignore</code>, and commit.</li>
+</ul>
+<p>Starter templates for dozens of languages live in GitHub&#x27;s <code>github/gitignore</code> repo.</p>
+<h4 id="ch-04-3-5-issues-pull-requests-and-forks-vs-branches">3.5 Issues, Pull Requests, and Forks vs Branches</h4>
+<ul>
+<li><strong>GitHub Issues</strong>: Track bugs, feature requests, tasks, and ideas. Supports <strong>labels</strong>, <strong>milestones</strong>, <strong>issue types</strong>, <strong>assignees</strong>, <strong>sub-issues</strong> (hierarchies), <strong>issue dependencies</strong> (blocked-by relationships), <strong>issue artifacts</strong>, and <strong>Projects</strong> boards. Reference issues with <code>#12</code>, and automatically close an issue when a PR merges by writing keywords like <code>Fixes #12</code> or <code>Closes #12</code>. Use <strong>Discussions</strong> instead for open-ended Q&amp;A or announcements.</li>
+<li><strong>Pull Requests (PRs)</strong>: Proposals to merge one branch into another with discussion, review, and checks. GitHub Docs organizes each PR into five tabs:</li>
+</ul>
+<ol>
+<li><strong>Conversation</strong>: description, timeline, review comments, and merge status.</li>
+<li><strong>Commits</strong>: commit-by-commit progression of the PR branch.</li>
+<li><strong>Checks</strong>: CI builds, tests, and automated validations.</li>
+<li><strong>Files changed</strong>: line-by-line diff for code review.</li>
+<li><strong>Findings</strong>: automated review results such as code scanning alerts.</li>
+</ol>
+<ul>
+<li><strong>Draft PRs</strong> let you share work-in-progress early without notifying code owners or enabling the merge button until marked <em>Ready for review</em>.</li>
+<li>Note: GitHub&#x27;s <strong>compare</strong> page and <strong>PR</strong> page can show different diffs if the base branch moved after the PR opened, because PRs compare from the merge base while compare views the two current refs.</li>
+<li><strong>Two collaboration models</strong>:</li>
+</ul>
+<ol>
+<li><strong>Shared repository model</strong> (teams): Collaborators have push access and open PRs from topic branches inside the same repo.</li>
+<li><strong>Fork and pull model</strong> (open source): External contributors <strong>fork</strong> the upstream repo, push to their fork, and open a cross-repo PR.</li>
+</ol>
+<ul>
+<li><strong>Forks vs Branches</strong>: A <strong>branch</strong> exists inside <em>one</em> repository sharing permissions, issues, and settings. A <strong>fork</strong> is a <em>separate</em> repository inside a linked <strong>repository network</strong>, with its own branches, issues, PRs, Actions, and settings. <strong>Security caveat</strong>: forks in a network share Git data, so commits pushed to a fork (even after deleting the fork) may remain accessible from upstream and other forks. Removing a user&#x27;s access to a private repo deletes their private GitHub forks (local clones remain).</li>
+</ul>
+<h4 id="ch-04-3-6-releases-and-semantic-versioning-semver">3.6 Releases and Semantic Versioning (SemVer)</h4>
+<p>A <strong>GitHub Release</strong> packages a deployable snapshot built on top of a <strong>Git tag</strong> (note: tag date and release date can differ). GitHub automatically attaches downloadable ZIP and tarball source archives at that tag, supports manual or auto-generated release notes, and allows up to <strong>1000 binary release assets</strong> per release (each <strong>under 2 GiB</strong>, with no total-size or bandwidth cap).</p>
+<p>Teams commonly name release tags using <strong>Semantic Versioning (<code>vMAJOR.MINOR.PATCH</code>)</strong>:</p>
+<ul>
+<li><strong>MAJOR</strong> (<code>v2.0.0</code>): breaking, incompatible API or behavior changes.</li>
+<li><strong>MINOR</strong> (<code>v1.3.0</code>): new backward-compatible features.</li>
+<li><strong>PATCH</strong> (<code>v1.2.4</code>): backward-compatible bug fixes.</li>
+</ul>
+<h4 id="ch-04-3-7-github-pages">3.7 GitHub Pages</h4>
+<p><strong>GitHub Pages</strong> hosts static sites (HTML, CSS, JS, with optional build process such as Jekyll or Actions) directly from a GitHub repository:</p>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Site Type</th><th>Repo Naming</th><th>Default URL</th><th>Limit</th></tr></thead><tbody><tr><td><strong>User / Org site</strong></td><td><code>&lt;owner&gt;.github.io</code></td><td><code>https://&lt;owner&gt;.github.io</code></td><td>1 per account</td></tr><tr><td><strong>Project site</strong></td><td>Any <code>&lt;repo&gt;</code></td><td><code>https://&lt;owner&gt;.github.io/&lt;repo&gt;</code></td><td>1 per repo</td></tr></tbody></table></div>
+<p>Availability: <strong>Public repositories</strong> on GitHub Free (personal/org); <strong>public and private repositories</strong> on GitHub Pro, Team, Enterprise Cloud, and Enterprise Server. Custom domains are supported. Note: GitHub logs visitor IP addresses for security purposes on Pages sites.</p>
+<h3 id="ch-04-4-worked-examples">4. Worked Examples</h3>
+<h4 id="ch-04-example-1-adding-a-remote-setting-upstream-and-checking-">Example 1: Adding a Remote, Setting Upstream, and Checking Tracking (<code>git 2.55.0</code> verified)</h4>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code># Attach a remote named origin:
+git remote add origin https://github.com/asha/demo-project.git
+git remote -v
+# origin  https://github.com/asha/demo-project.git (fetch)
+# origin  https://github.com/asha/demo-project.git (push)
+
+# First push sets upstream tracking (-u):
+git push -u origin main
+# branch &#x27;main&#x27; set up to track &#x27;origin/main&#x27;.
+#  * [new branch]      main -&gt; main
+
+git branch -vv
+# * main 3102012 [origin/main] Merge branch &#x27;feature/header&#x27;</code></pre></div>
+<p><em>(Note: Local test verified identical <code>git push -u</code> and <code>git branch -vv</code> output against a bare local repo path instead of <code>github.com</code>.)</em></p>
+<h4 id="ch-04-example-2-practical-gitignore-file">Example 2: Practical <code>.gitignore</code> File</h4>
+<div class="code-wrap"><div class="code-head"><span>gitignore</span><button type="button" class="copy-btn">Copy</button></div><pre><code># Environment &amp; secrets (never commit!)
+.env
+*.pem
+
+# Dependencies &amp; build output
+node_modules/
+__pycache__/
+build/
+
+# Logs anywhere, except one sample log
+*.log
+!sample.log
+
+# Ignore root TODO only (not docs/TODO)
+/TODO</code></pre></div>
+<p>To exclude <code>secret.env</code> <em>after</em> it was already committed once:</p>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code>git rm --cached secret.env
+echo &quot;secret.env&quot; &gt;&gt; .gitignore
+git add .gitignore
+git commit -m &quot;Stop tracking secret.env and ignore it&quot;</code></pre></div>
+<h3 id="ch-04-5-visual-diagrams-and-tables">5. Visual Diagrams and Tables</h3>
+<h4 id="ch-04-local-vs-remote-synchronization">Local vs Remote Synchronization</h4>
+<div class="code-wrap"><div class="code-head"><span>text</span><button type="button" class="copy-btn">Copy</button></div><pre><code>   Local Repo (.git)                        Remote (GitHub: origin)
+  +----------------------------+           +-------------------------+
+  | main  (editable local ref) | --push--&gt; | main                    |
+  |                            |           |                         |
+  | origin/main (read-only     | &lt;-fetch-- | main (latest on server) |
+  |   remote-tracking ref)     |           +-------------------------+
+  +----------------------------+
+     |
+     +-- git merge origin/main (combined with fetch = git pull)</code></pre></div>
+<h4 id="ch-04-git-fetch-vs-git-pull-vs-git-pull-ff-only"><code>git fetch</code> vs <code>git pull</code> vs <code>git pull --ff-only</code></h4>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Command</th><th>Downloads Objects?</th><th>Updates <code>origin/main</code>?</th><th>Modifies Current Branch?</th><th>Can Cause Merge Conflict?</th></tr></thead><tbody><tr><td><code>git fetch origin</code></td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td><code>git pull --ff-only</code></td><td>Yes</td><td>Yes</td><td>Only if fast-forward</td><td>No (aborts cleanly if diverged)</td></tr><tr><td><code>git pull</code></td><td>Yes</td><td>Yes</td><td>Yes (merge or rebase)</td><td>Yes</td></tr></tbody></table></div>
+<h4 id="ch-04-forks-vs-branches-at-a-glance">Forks vs Branches at a Glance</h4>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Aspect</th><th>Branch</th><th>Fork</th></tr></thead><tbody><tr><td>Location</td><td>Inside the same repository</td><td>Separate repository in the network</td></tr><tr><td>Own issues / PRs / settings</td><td>No (shared)</td><td>Yes (independent)</td></tr><tr><td>Typical use</td><td>Team feature work (push access)</td><td>Open-source contributions (no push access)</td></tr></tbody></table></div>
+<h3 id="ch-04-6-key-commands-and-rules">6. Key Commands and Rules</h3>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Command</th><th>Purpose</th></tr></thead><tbody><tr><td><code>git remote -v</code></td><td>List remotes and fetch/push URLs</td></tr><tr><td><code>git remote add &lt;name&gt; &lt;url&gt;</code></td><td>Add a remote</td></tr><tr><td><code>git remote set-url &lt;name&gt; &lt;url&gt;</code></td><td>Change a remote&#x27;s URL</td></tr><tr><td><code>git remote show &lt;name&gt;</code></td><td>Inspect remote branches and tracking</td></tr><tr><td><code>git fetch origin</code></td><td>Safely download updates without merging</td></tr><tr><td><code>git pull --ff-only</code></td><td>Fast-forward update local branch safely</td></tr><tr><td><code>git push -u origin &lt;branch&gt;</code></td><td>Push branch and link upstream tracking</td></tr><tr><td><code>git branch -vv</code></td><td>Show local branches and ahead/behind counts</td></tr><tr><td><code>git push origin --delete &lt;branch&gt;</code></td><td>Delete a remote branch</td></tr></tbody></table></div>
+<h3 id="ch-04-7-common-mistakes-and-destructive-warnings">7. Common Mistakes and Destructive Warnings</h3>
+<ol>
+<li><strong>Assuming <code>git branch -vv</code> talks to GitHub</strong>: Ahead/behind counts are <em>cached</em> locally. Run <code>git fetch --all</code> before trusting them.</li>
+<li><strong>Expecting <code>.gitignore</code> to hide an already-tracked file</strong>: <code>.gitignore</code> ignores <em>untracked</em> files only. Run <code>git rm --cached &lt;file&gt;</code> first.</li>
+<li><strong>Trying <code>!dir/file.txt</code> after ignoring <code>dir/</code></strong>: Git skips descending into ignored directories, so negation inside an excluded folder has no effect. Use <code>dir/*</code> and <code>!dir/file.txt</code> instead.</li>
+<li><strong>Assuming deleted fork commits are private</strong>: In a GitHub fork network, Git data is shared across forks and upstream. Never push secrets to a fork!</li>
+<li><strong>Pushing directly to a protected/shared <code>main</code> without pulling</strong>: Leads to <code>rejected (non-fast-forward)</code>. Always sync first (<code>git fetch</code> / <code>git pull --ff-only</code>) and prefer feature branches + PRs.</li>
+</ol>
+<h3 id="ch-04-8-practical-exercises">8. Practical Exercises</h3>
+<ol>
+<li><strong>Simulate a remote locally</strong>: Create a bare repo (<code>git init --bare -b main origin.git</code>), add it as <code>origin</code> to a practice repo, push with <code>git push -u origin main</code>, and inspect <code>git branch -vv</code> and <code>git remote show origin</code>.</li>
+<li><strong><code>.gitignore</code> drill</strong>: Create <code>debug.log</code>, <code>notes.md</code>, and <code>keep.log</code>. Write rules ignoring <code>*.log</code> except <code>!keep.log</code>, then verify with <code>git status</code>. Next, track <code>accidental.tmp</code>, commit it, add it to <code>.gitignore</code>, observe Git still tracks edits to it, and fix it with <code>git rm --cached accidental.tmp</code>.</li>
+<li><strong>GitHub UI lab</strong>: Open a test repo on GitHub, add a clear <code>README.md</code>, create an Issue with a label, open a branch + Draft PR referencing <code>Fixes #1</code>, inspect all available PR tabs, mark it ready, and merge.</li>
+<li><strong>GitHub Pages preview</strong>: On a public test repo, add <code>index.html</code> and check how Project site URLs (<code>&lt;owner&gt;.github.io/&lt;repo&gt;</code>) differ from User site URLs (<code>&lt;owner&gt;.github.io</code>).</li>
+</ol>
+<h3 id="ch-04-9-quick-revision-and-self-test-questions">9. Quick Revision and Self-Test Questions</h3>
+<p><strong>Quick revision:</strong></p>
+<ul>
+<li><code>origin/main</code> is a read-only bookmark updated on network contact; <code>origin</code> is just a default name.</li>
+<li><code>fetch</code> = download only (safe); <code>pull</code> = <code>fetch</code> + <code>merge</code> (or <code>rebase</code>).</li>
+<li><code>-u</code> sets upstream tracking so plain <code>git push</code>/<code>git pull</code> work afterward.</li>
+<li><code>.gitignore</code> ignores untracked files only; negation cannot rescue files inside an ignored parent directory.</li>
+<li>Fork = separate repo in a shared network; Branch = pointer inside one repo.</li>
+</ul>
+<p><strong>Self-test questions:</strong></p>
+<ol>
+<li>Why is <code>git fetch</code> considered safer than <code>git pull</code> when checking whether teammates pushed new commits?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-16" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-16" hidden><code>git fetch</code> only downloads new objects and updates remote-tracking references like <code>origin/main</code> without changing your local branch or working tree, so it cannot cause merge conflicts.</div></div></li>
+<li>You add <code>config.local</code> to <code>.gitignore</code>, yet <code>git status</code> still shows <code>modified: config.local</code>. Why, and how do you fix it without deleting the file?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-17" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-17" hidden><code>config.local</code> is already tracked by Git, and <code>.gitignore</code> only ignores untracked files. Run <code>git rm --cached config.local</code> and commit the removal from the index (the file remains on disk).</div></div></li>
+<li>Why does <code>!build/output.txt</code> fail when <code>.gitignore</code> contains <code>build/</code> above it?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-18" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-18" hidden>Git does not traverse into excluded directories for performance reasons, so you cannot re-include a file inside a parent directory that is itself ignored. Ignore <code>build/*</code> instead of <code>build/</code> if you need to re-include a child file.</div></div></li>
+<li>What is the maximum number of assets and individual file size allowed in a single GitHub Release?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-19" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-19" hidden>Up to 1000 release assets per release, with each file under 2 GiB (per GitHub Docs).</div></div></li>
+<li>On GitHub Free, which repositories can publish a GitHub Pages site?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-20" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-20" hidden>Public repositories only. Private repositories require GitHub Pro, Team, Enterprise Cloud, or Enterprise Server.</div></div></li>
+</ol>
+<h3 id="ch-04-10-sources">10. Sources</h3>
+<ul>
+<li>Pro Git v2, Chapter 2.5: Working with Remotes (<code>https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes</code>)</li>
+<li>Pro Git v2, Chapter 3.5: Remote Branches (<code>https://git-scm.com/book/en/v2/Git-Branching-Remote-Branches</code>)</li>
+<li>Git Manual: <code>gitignore</code> (<code>https://git-scm.com/docs/gitignore</code>)</li>
+<li>GitHub Docs: Ignoring files (<code>https://docs.github.com/en/get-started/git-basics/ignoring-files</code>)</li>
+<li>GitHub Docs: About issues (<code>https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues</code>)</li>
+<li>GitHub Docs: Pull requests (<code>https://docs.github.com/en/pull-requests/reference/pull-requests</code>)</li>
+<li>GitHub Docs: Forks (<code>https://docs.github.com/en/pull-requests/reference/forks</code>)</li>
+<li>GitHub Docs: About releases (<code>https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases</code>)</li>
+<li>GitHub Docs: What is GitHub Pages? (<code>https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages</code>)</li>
+<li>GitHub Skills: Introduction to GitHub README (<code>https://raw.githubusercontent.com/skills/introduction-to-github/main/README.md</code>)</li>
+<li>Local verification: <code>git version 2.55.0.windows.3</code> using a local bare remote</li>
+</ul></div><div class="ch-pager"><button type="button" class="btn btn-sm" data-show-ch="ch-03">&larr; 03. Previous</button><button type="button" class="btn btn-sm btn-primary" data-show-ch="ch-05">Next: 05 &rarr;</button></div></article><article class="chapter-article" id="ch-05"><div class="ch-topbar"><div><span class="badge badge-muted">Chapter 05 of 6</span><h2>Chapter 05: End-to-End Workflows and Recovery</h2></div><div class="ch-tools"><select class="status-select" data-ch-status="git-github/05-workflows-and-recovery.md" data-val="not-started" aria-label="Status for Chapter 05: End-to-End Workflows and Recovery"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="completed">Completed</option></select><a class="btn btn-sm" href="../content/git-github/05-workflows-and-recovery.md" download>Download .md</a></div></div><div class="ch-toc"><div class="ch-toc-title">In this chapter</div><ul class="ch-toc-list"><li><a href="#ch-05-1-introduction">1. Introduction</a></li><li><a href="#ch-05-2-prerequisites">2. Prerequisites</a></li><li><a href="#ch-05-3-core-explanation">3. Core Explanation</a></li><li><a href="#ch-05-4-worked-examples">4. Worked Examples</a></li><li><a href="#ch-05-5-visual-diagrams-and-tables">5. Visual Diagrams and Tables</a></li><li><a href="#ch-05-6-key-commands-and-rules">6. Key Commands and Rules</a></li><li><a href="#ch-05-7-common-mistakes-and-destructive-warnings">7. Common Mistakes and Destructive Warnings</a></li><li><a href="#ch-05-8-practical-exercises">8. Practical Exercises</a></li><li><a href="#ch-05-9-quick-revision-and-self-test-questions">9. Quick Revision and Self-Test Questions</a></li><li><a href="#ch-05-10-sources">10. Sources</a></li></ul></div><div class="prose"><h3 id="ch-05-1-introduction">1. Introduction</h3>
+<p>Knowing individual commands is only half the skill. Real confidence comes from knowing <em>which sequence of commands</em> fits the situation in front of you: starting a project from scratch, pushing an existing folder to GitHub, juggling two features plus an urgent bug fix, collaborating with a teammate without stepping on each other, resolving a broken push, and recovering from mistakes without panicking.</p>
+<p>By the end of this chapter you will be able to:</p>
+<ul>
+<li>Execute complete workflows for new projects, existing local projects (including fixing <code>remote origin already exists</code>), multi-feature branching, and teammate collaboration.</li>
+<li>Diagnose and fix <code>rejected (non-fast-forward)</code> pushes and merge conflicts calmly.</li>
+<li>Pick the right recovery tool for every situation: <code>git restore</code>, <code>git revert</code>, <code>git reset</code>, and <code>git reflog</code>.</li>
+<li>Apply the <code>.gitignore</code> secrets rule and respond properly if a credential or <code>.env</code> file is accidentally committed.</li>
+</ul>
+<h3 id="ch-05-2-prerequisites">2. Prerequisites</h3>
+<ul>
+<li>Chapters 01 through 04 completed: comfortable with core commands, branches, merges, remotes, upstream tracking, <code>.gitignore</code>, and Pull Requests.</li>
+</ul>
+<h3 id="ch-05-3-core-explanation">3. Core Explanation</h3>
+<h4 id="ch-05-3-1-workflow-a-starting-a-brand-new-project">3.1 Workflow A: Starting a Brand-New Project</h4>
+<ol>
+<li>Create an empty folder locally, initialize on <code>main</code>, and add <code>.gitignore</code> <strong>before</strong> staging code.</li>
+<li>Create an initial <code>README.md</code> and starter files, inspect <code>git status</code>, stage, and commit.</li>
+<li>Create an <strong>empty</strong> GitHub repo (no starter README, license, or <code>.gitignore</code> on GitHub).</li>
+<li>Add <code>origin</code> and push with <code>-u</code> (<code>git push -u origin main</code>).</li>
+</ol>
+<h4 id="ch-05-3-2-workflow-b-uploading-an-existing-project-and-remote-">3.2 Workflow B: Uploading an Existing Project (and <code>remote origin already exists</code>)</h4>
+<p>When a folder already has code (and maybe already had a <code>.git</code> folder from a template or old tutorial):</p>
+<ol>
+<li>Check <code>git status</code>. If it says <code>not a git repository</code>, run <code>git init -b main</code>.</li>
+<li>Add or verify <code>.gitignore</code> so secrets and bulky generated folders (<code>node_modules/</code>, <code>.venv/</code>, <code>dist/</code>) are excluded <em>before</em> <code>git add .</code>.</li>
+<li>Commit your current files locally.</li>
+<li>Run <code>git remote -v</code>.</li>
+</ol>
+<ul>
+<li>If no remote exists: <code>git remote add origin https://github.com/&lt;user&gt;/&lt;repo&gt;.git</code>.</li>
+<li>If <code>git remote add origin &lt;url&gt;</code> fails with <strong><code>error: remote origin already exists.</code></strong> (exit code 3, verified locally), <em>do not</em> delete <code>.git/</code>. Simply point <code>origin</code> at the right repo:</li>
+</ul>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code>     git remote set-url origin https://github.com/&lt;user&gt;/&lt;repo&gt;.git</code></pre></div>
+<ol>
+<li>Push with <code>git push -u origin main</code>.</li>
+</ol>
+<p><em>What if you accidentally initialized the GitHub repo WITH a README?</em> Your first push fails because the two histories share no common ancestor. Either fetch and inspect first, or for a brand-new empty README repo, create a clean empty remote repo without starter files so history starts cleanly.</p>
+<h4 id="ch-05-3-3-workflow-c-multi-feature-branching-urgent-hotfix">3.3 Workflow C: Multi-Feature Branching + Urgent Hotfix</h4>
+<p>Never mix two unrelated tasks on <code>main</code>. Use short-lived topic branches:</p>
+<ul>
+<li>Start every branch from an up-to-date <code>main</code>: <code>git switch main &amp;&amp; git pull --ff-only</code>.</li>
+<li>Branch per task: <code>git switch -c feat/search</code> for feature 1, commit work incrementally.</li>
+<li>If an urgent bug appears mid-feature: commit (or <code>git stash push -m &quot;wip search&quot;</code>) on <code>feat/search</code>, switch back to <code>main</code>, create <code>git switch -c fix/login-crash</code>, fix, test, push, open a PR, merge, delete <code>fix/login-crash</code>, then return to <code>feat/search</code>.</li>
+<li>Pull updated <code>main</code> into <code>feat/search</code> (<code>git merge main</code> or local <code>git rebase main</code> if unpushed) before opening your feature PR so conflicts are solved on your branch, not blocking teammates.</li>
+</ul>
+<h4 id="ch-05-3-4-workflow-d-collaborating-with-a-teammate-shared-repo">3.4 Workflow D: Collaborating with a Teammate (Shared Repo + PR)</h4>
+<p>The daily rhythm for two or more teammates sharing one repo:</p>
+<ol>
+<li>Sync <code>main</code>: <code>git switch main &amp;&amp; git pull --ff-only</code>.</li>
+<li>Create a descriptive branch (<code>feat/nav-bar</code>, <code>docs/setup-guide</code>).</li>
+<li>Make small, focused commits; inspect <code>git diff --staged</code> before each commit.</li>
+<li>Push branch: <code>git push -u origin feat/nav-bar</code>.</li>
+<li>Open a Pull Request on GitHub; teammate reviews the <strong>Files changed</strong> diff and leaves comments.</li>
+<li>Push follow-up review fixes to the <strong>same branch</strong>; the PR updates automatically.</li>
+<li>Merge the PR on GitHub, then locally run <code>git switch main &amp;&amp; git pull --ff-only</code> and <code>git branch -d feat/nav-bar</code>.</li>
+</ol>
+<p><strong>When a push is rejected (<code>non-fast-forward</code>)</strong>: Someone else pushed to the same branch first. Never reach blindly for <code>git push --force</code>. Run <code>git fetch origin</code>, inspect what changed (<code>git log --oneline main..origin/main</code>), integrate via <code>git pull</code> (or <code>git pull --rebase</code> on your personal branch), resolve conflicts if any, test, and push again.</p>
+<h4 id="ch-05-3-5-workflow-e-systematic-mistake-recovery-restore-rever">3.5 Workflow E: Systematic Mistake Recovery (<code>restore</code>, <code>revert</code>, <code>reflog</code>)</h4>
+<p>Before running any undo command, answer one question: <strong>Has this change been committed and/or pushed?</strong></p>
+<ol>
+<li><strong>Uncommitted edit (throwaway)</strong>: <code>git restore &lt;file&gt;</code> (or <code>git restore --staged &lt;file&gt;</code> if merely staged). <em>Warning</em>: discarding uncommitted edits cannot be undone.</li>
+<li><strong>Committed locally, NOT pushed</strong>:</li>
+</ol>
+<ul>
+<li>Forgot a file or typo in last message: stage fix + <code>git commit --amend</code>.</li>
+<li>Undo last commit but keep edits staged: <code>git reset --soft HEAD~1</code>.</li>
+<li>Undo last commit and unstage edits (keep on disk): <code>git reset --mixed HEAD~1</code>.</li>
+</ul>
+<ol>
+<li><strong>Committed AND pushed (shared branch)</strong>:</li>
+</ol>
+<ul>
+<li>Use <strong><code>git revert &lt;commit-hash&gt;</code></strong>. It creates a brand-new commit containing the <em>inverse patch</em> of <code>&lt;commit-hash&gt;</code>, leaving shared history intact so nobody&#x27;s repository breaks.</li>
+<li>To revert a merge commit, you must specify <code>-m 1</code> (usually the mainline parent); check parents first with <code>git show --no-patch &lt;hash&gt;</code>.</li>
+</ul>
+<ol>
+<li><strong>Lost a commit after <code>reset --hard</code> or <code>branch -D</code></strong>:</li>
+</ol>
+<ul>
+<li>Git secretly logs every movement of <code>HEAD</code> inside <code>.git/logs/</code>. Run <strong><code>git reflog</code></strong> (or <code>git log -g</code> for full commit details) to list recent <code>HEAD@{n}</code> positions!</li>
+<li>Spot the lost commit hash right before the bad reset, and rescue it onto a safe new branch:</li>
+</ul>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code>     git branch rescue-work &lt;lost-hash&gt;</code></pre></div>
+<ul>
+<li>Note: <code>reflog</code> is strictly <strong>local</strong> (never pushed) and old unreachable objects are eventually cleaned up by <code>git gc</code>, so recover promptly. (If <code>.git/logs/</code> was deleted, <code>git fsck --full</code> lists dangling commits as a last resort.)</li>
+</ul>
+<h4 id="ch-05-3-6-the-gitignore-secrets-rule-and-if-a-secret-leaks">3.6 The <code>.gitignore</code> Secrets Rule (and If a Secret Leaks)</h4>
+<p>Never commit <code>.env</code>, API keys, OAuth tokens, private SSH keys (<code>id_ed25519</code>), database passwords, or cloud credentials.</p>
+<ul>
+<li><strong>Prevention first</strong>: Add <code>.env</code> and <code>*.pem</code> to <code>.gitignore</code> <em>before</em> creating them, and commit a sanitized <code>.env.example</code> with fake placeholder keys. Always scan <code>git diff --staged</code> before committing.</li>
+<li><strong>If a secret was already committed (even locally!)</strong>:</li>
+</ul>
+<ol>
+<li>Running <code>git rm secret.env</code> + <code>git commit</code> <strong>does NOT remove the secret from history</strong>! Anyone who clones the repo gets the earlier commit containing the secret.</li>
+<li><strong>If already pushed to GitHub (or anywhere shared): assume the secret is compromised immediately.</strong> Revoke and rotate the API key/token/password <em>first</em>, before worrying about Git history.</li>
+<li>Remove it from future commits with <code>git rm --cached secret.env</code> + <code>.gitignore</code>.</li>
+<li>Purging a secret from past commits requires rewriting history (commonly done with <code>git filter-repo</code>, a separate tool recommended over legacy <code>git filter-branch</code>, followed by coordinated force-pushing and having teammates re-clone).</li>
+</ol>
+<h3 id="ch-05-4-worked-examples">4. Worked Examples</h3>
+<h4 id="ch-05-example-1-fixing-remote-origin-already-exists-git-2-55-0">Example 1: Fixing <code>remote origin already exists</code> (<code>git 2.55.0</code> verified)</h4>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code># Suppose origin accidentally points to wrong.git:
+git remote add origin https://github.com/asha/correct-repo.git
+# error: remote origin already exists.   (exit code 3)
+
+git remote set-url origin https://github.com/asha/correct-repo.git
+git remote -v
+# origin  https://github.com/asha/correct-repo.git (fetch)
+# origin  https://github.com/asha/correct-repo.git (push)</code></pre></div>
+<h4 id="ch-05-example-2-safe-undo-on-shared-history-git-revert-rescue-">Example 2: Safe Undo on Shared History (<code>git revert</code>) + Rescue via <code>git reflog</code> (<code>git 2.55.0</code> verified)</h4>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code># Undo the latest commit safely by adding an inverse commit:
+git revert --no-edit HEAD
+# [main 233d585] Revert &quot;Re-add scratch.txt&quot;
+#  1 file changed, 1 deletion(-)
+#  delete mode 100644 scratch.txt
+
+# Oops! Suppose someone runs a hard reset that hides 233d585:
+git reset --hard HEAD~1
+# HEAD is now at bb4bf05 Re-add scratch.txt
+
+# Recover it using git reflog:
+git reflog -n 5
+# bb4bf05 HEAD@{0}: reset: moving to HEAD~1
+# 233d585 HEAD@{1}: revert: Revert &quot;Re-add scratch.txt&quot;
+# bb4bf05 HEAD@{2}: commit: Re-add scratch.txt
+# 3102012 HEAD@{3}: reset: moving to HEAD
+# 3102012 HEAD@{4}: reset: moving to HEAD~1
+
+# Point a rescue branch at 233d585 to inspect or merge it back:
+git branch rescue-revert 233d585</code></pre></div>
+<h4 id="ch-05-example-3-conflict-recovery-during-teammate-sync-illustr">Example 3: Conflict Recovery During Teammate Sync (Illustrative)</h4>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code># Teammate merged a PR into main editing index.html line 10.
+# Your feature branch also edited index.html line 10.
+git fetch origin
+git merge origin/main
+# CONFLICT (content): Merge conflict in index.html
+# Automatic merge failed; fix conflicts and then commit the result.
+
+# Option 1 (not ready to resolve):
+git merge --abort
+
+# Option 2 (resolve now):
+# Edit index.html, remove &lt;&lt;&lt;&lt;&lt;&lt;&lt;, =======, &gt;&gt;&gt;&gt;&gt;&gt;&gt; markers, test locally, then:
+git add index.html
+git commit --no-edit
+git push</code></pre></div>
+<h3 id="ch-05-5-visual-diagrams-and-tables">5. Visual Diagrams and Tables</h3>
+<h4 id="ch-05-recovery-decision-flowchart">Recovery Decision Flowchart</h4>
+<div class="code-wrap"><div class="code-head"><span>text</span><button type="button" class="copy-btn">Copy</button></div><pre><code>  Mistake happened! Was it committed?
+    |-- NO (working tree / index only)
+    |     |-- Just staged?  ------&gt; git restore --staged &lt;file&gt;  (safe)
+    |     +-- Discard edit? ------&gt; git restore &lt;file&gt;           (DESTRUCTIVE)
+    |
+    +-- YES! Was it already pushed to a shared branch?
+          |-- NO (local only)
+          |     |-- Tweak last commit? -&gt; git commit --amend
+          |     |-- Undo, keep staged? -&gt; git reset --soft HEAD~1
+          |     +-- Undo, unstage?     -&gt; git reset --mixed HEAD~1
+          |
+          +-- YES (shared history)
+                |-- Undo cleanly?      -&gt; git revert &lt;hash&gt;      (safe!)
+                +-- Bad reset/delete?  -&gt; git reflog -&gt; git branch rescue &lt;hash&gt;</code></pre></div>
+<h4 id="ch-05-scenario-to-workflow-quick-map">Scenario-to-Workflow Quick Map</h4>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Situation</th><th>First Safe Command</th><th>Next Step</th></tr></thead><tbody><tr><td>New local folder -&gt; GitHub</td><td><code>git init -b main</code></td><td>Add <code>.gitignore</code>, commit, <code>remote add origin</code>, <code>push -u</code></td></tr><tr><td><code>remote origin already exists</code></td><td><code>git remote -v</code></td><td><code>git remote set-url origin &lt;correct-url&gt;</code></td></tr><tr><td>Interrupted mid-feature</td><td><code>git stash push -m &quot;wip&quot;</code></td><td>Switch branch, fix bug, return &amp; <code>git stash pop</code></td></tr><tr><td>Push rejected (non-fast-forward)</td><td><code>git fetch origin</code></td><td>Check log, <code>git pull</code> (or <code>--rebase</code>), resolve, push</td></tr><tr><td>Bad commit already pushed</td><td><code>git log --oneline -n 10</code></td><td><code>git revert &lt;bad-hash&gt;</code> and push</td></tr><tr><td>Hard reset hid commits</td><td><code>git reflog</code></td><td><code>git branch rescue &lt;hash&gt;</code></td></tr><tr><td>Secret committed &amp; pushed</td><td>Revoke/rotate secret immediately</td><td><code>git rm --cached</code>, <code>.gitignore</code>, notify team</td></tr></tbody></table></div>
+<h3 id="ch-05-6-key-commands-and-rules">6. Key Commands and Rules</h3>
+<ul>
+<li>Always create <code>.gitignore</code> <em>before</em> your first <code>git add .</code> in a new project.</li>
+<li>Inspect <code>git diff --staged</code> before every commit to catch stray debug prints and secrets.</li>
+<li>Prefer <code>git revert</code> on any shared branch; reserve <code>reset</code> and <code>--amend</code> for local-only commits.</li>
+<li>Treat <code>git reflog</code> as your local safety net for <em>committed</em> mistakes (it does not save uncommitted edits).</li>
+</ul>
+<h3 id="ch-05-7-common-mistakes-and-destructive-warnings">7. Common Mistakes and Destructive Warnings</h3>
+<ol>
+<li><strong>Running <code>git push --force</code> to fix a rejected push</strong>: Force-pushing overwrites teammates&#x27; commits on the server. Pull/fetch and integrate their changes instead.</li>
+<li><strong>Believing deleting a <code>.env</code> file in a new commit makes it safe</strong>: History keeps the old snapshot forever until rewritten, and bots scrape public GitHub commits within seconds. Rotate leaked secrets immediately.</li>
+<li><strong>Deleting <code>.git/</code> to fix <code>remote origin already exists</code></strong>: That destroys your entire commit history and branches. Always use <code>git remote set-url origin &lt;new-url&gt;</code>.</li>
+<li><strong>Assuming <code>git reflog</code> rescues deleted uncommitted edits</strong>: <code>reflog</code> tracks <code>HEAD</code> movements between commits, <em>not</em> unsaved working-tree changes lost via <code>git restore</code> or <code>git reset --hard</code>.</li>
+<li><strong>Reverting an old commit without testing</strong>: <code>git revert</code> applies cleanly most of the time, but can produce logical bugs (or conflict markers) if later commits depended on the reverted lines. Always re-run tests after reverting.</li>
+</ol>
+<h3 id="ch-05-8-practical-exercises">8. Practical Exercises</h3>
+<ol>
+<li><strong>Wrong-remote recovery drill</strong>: In a scratch repo, run <code>git remote add origin https://example.com/wrong.git</code>, try running <code>git remote add origin</code> again to observe the exit-code-3 error, then fix it using <code>git remote set-url origin</code> and confirm with <code>git remote -v</code>.</li>
+<li><strong>Safe revert drill</strong>: Commit <code>v1.txt</code>, commit <code>bad.txt</code>, push to a local bare remote, then undo <code>bad.txt</code> with <code>git revert --no-edit HEAD</code> and inspect <code>git log --oneline -n 4</code> to confirm both the bad commit and the revert commit exist cleanly in history.</li>
+<li><strong>Reflog rescue drill</strong>: Make 3 commits (<code>c1</code>, <code>c2</code>, <code>c3</code>) on a scratch repo. Run <code>git reset --hard HEAD~2</code>, confirm <code>c2</code> and <code>c3</code> vanished from <code>git log</code>, find <code>c3</code>&#x27;s hash in <code>git reflog</code>, and restore it onto a new branch <code>rescue-c3</code>.</li>
+<li><strong>Two-clone teammate drill</strong>: Clone one local bare repo into <code>alice/</code> and <code>bob/</code>. Commit and push from <code>alice/</code>, make a conflicting commit in <code>bob/</code>, attempt <code>git push</code> to observe the non-fast-forward rejection, then fetch, merge/resolve in <code>bob/</code>, and push cleanly.</li>
+</ol>
+<h3 id="ch-05-9-quick-revision-and-self-test-questions">9. Quick Revision and Self-Test Questions</h3>
+<p><strong>Quick revision:</strong></p>
+<ul>
+<li>Fix <code>remote origin already exists</code> with <code>git remote set-url origin &lt;url&gt;</code>.</li>
+<li>Pushed mistakes -&gt; <code>git revert &lt;hash&gt;</code>. Unpushed mistakes -&gt; <code>--amend</code> or <code>reset --soft/--mixed</code>.</li>
+<li>Lost committed work -&gt; <code>git reflog</code> + <code>git branch rescue &lt;hash&gt;</code>.</li>
+<li>Leaked secret -&gt; <strong>revoke/rotate first</strong>, untrack with <code>git rm --cached</code>, add to <code>.gitignore</code>.</li>
+</ul>
+<p><strong>Self-test questions:</strong></p>
+<ol>
+<li>You see <code>error: remote origin already exists.</code> when connecting your local repo to GitHub. What command fixes it without losing history?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-21" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-21" hidden><code>git remote set-url origin &lt;correct-url&gt;</code>.</div></div></li>
+<li>Why should you use <code>git revert &lt;hash&gt;</code> instead of <code>git reset --hard HEAD~1</code> on a commit already pushed to a shared <code>main</code> branch?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-22" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-22" hidden><code>git revert</code> preserves history by adding a new inverse commit, so collaborators can pull cleanly. <code>git reset --hard</code> rewrites history, requiring a force push that breaks everyone else&#x27;s clones.</div></div></li>
+<li>Can <code>git reflog</code> recover uncommitted edits you accidentally discarded with <code>git restore app.py</code>?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-23" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-23" hidden>No. <code>git reflog</code> records movements of <code>HEAD</code> and branch refs across <em>committed</em> snapshots; uncommitted edits that were never committed are not stored in the reflog.</div></div></li>
+<li>You pushed an API key in <code>.env</code>, then immediately ran <code>git rm .env</code> and pushed a second commit. Is your API key now safe?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-24" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-24" hidden>No. The earlier commit still exists in repository history and anyone who clones or inspects old commits can read the key. You must immediately revoke/rotate the API key.</div></div></li>
+<li>What does a <code>rejected (non-fast-forward)</code> error on <code>git push</code> mean?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-25" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-25" hidden>The remote branch contains commits that your local branch does not have yet. Fetch and integrate those remote commits (<code>git pull</code> or <code>git pull --rebase</code>), resolve any conflicts, and push again.</div></div></li>
+</ol>
+<h3 id="ch-05-10-sources">10. Sources</h3>
+<ul>
+<li>Pro Git v2, Chapter 2.4: Undoing Things (<code>https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things</code>)</li>
+<li>Pro Git v2, Chapter 2.5: Working with Remotes (<code>https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes</code>)</li>
+<li>Pro Git v2, Chapter 7.7: Reset Demystified (<code>https://git-scm.com/book/en/v2/Git-Tools-Reset-Demystified</code>)</li>
+<li>Pro Git v2, Chapter 10.7: Maintenance and Data Recovery (<code>https://git-scm.com/book/en/v2/Git-Internals-Maintenance-and-Data-Recovery</code>)</li>
+<li>GitHub Docs: Ignoring files (<code>https://docs.github.com/en/get-started/git-basics/ignoring-files</code>)</li>
+<li>Local verification: <code>git version 2.55.0.windows.3</code> scratch repo outputs (<code>remote already exists</code>, <code>revert</code>, <code>reset --hard</code>, <code>reflog</code>)</li>
+</ul></div><div class="ch-pager"><button type="button" class="btn btn-sm" data-show-ch="ch-04">&larr; 04. Previous</button><button type="button" class="btn btn-sm btn-primary" data-show-ch="ch-06">Next: 06 &rarr;</button></div></article><article class="chapter-article" id="ch-06"><div class="ch-topbar"><div><span class="badge badge-muted">Chapter 06 of 6</span><h2>Chapter 06: Advanced Foundations and Complete Cheat Sheet</h2></div><div class="ch-tools"><select class="status-select" data-ch-status="git-github/06-advanced-foundations-and-cheatsheet.md" data-val="not-started" aria-label="Status for Chapter 06: Advanced Foundations and Complete Cheat Sheet"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="completed">Completed</option></select><a class="btn btn-sm" href="../content/git-github/06-advanced-foundations-and-cheatsheet.md" download>Download .md</a></div></div><div class="ch-toc"><div class="ch-toc-title">In this chapter</div><ul class="ch-toc-list"><li><a href="#ch-06-1-introduction">1. Introduction</a></li><li><a href="#ch-06-2-prerequisites">2. Prerequisites</a></li><li><a href="#ch-06-3-core-explanation">3. Core Explanation</a></li><li><a href="#ch-06-4-worked-examples">4. Worked Examples</a></li><li><a href="#ch-06-5-visual-diagrams-and-tables">5. Visual Diagrams and Tables</a></li><li><a href="#ch-06-6-key-commands-and-rules">6. Key Commands and Rules</a></li><li><a href="#ch-06-7-common-mistakes-and-destructive-warnings">7. Common Mistakes and Destructive Warnings</a></li><li><a href="#ch-06-8-practical-hands-on-capstone-labs">8. Practical Hands-On Capstone Labs</a></li><li><a href="#ch-06-9-quick-revision-and-self-test-questions">9. Quick Revision and Self-Test Questions</a></li><li><a href="#ch-06-10-sources">10. Sources</a></li></ul></div><div class="prose"><h3 id="ch-06-1-introduction">1. Introduction</h3>
+<p>Once daily branching, merging, PRs, and recovery feel natural, a handful of intermediate tools dramatically improve your speed and history clarity: <strong>rebasing</strong> for clean local histories, <strong>cherry-picking</strong> for moving a single fix between branches, <strong>stashing</strong> (and safely previewing <code>git clean</code>) when switching contexts mid-edit, <strong>tags</strong> for marking releases, understanding <strong>detached <code>HEAD</code></strong>, and keeping commit history readable.</p>
+<p>This chapter closes the Git and GitHub series with those essential concepts, a complete single-page command reference table, and capstone hands-on lab exercises.</p>
+<p>By the end of this chapter you will be able to:</p>
+<ul>
+<li>Compare <code>git rebase</code> and <code>git merge</code> and apply the Golden Rule of Rebasing without exception.</li>
+<li>Use <code>git cherry-pick</code> and <code>git stash</code> (<code>push</code>, <code>list</code>, <code>apply</code>, <code>pop</code>, <code>drop</code>, <code>-u</code>, <code>branch</code>).</li>
+<li>Create, inspect, push, and delete lightweight and annotated tags.</li>
+<li>Diagnose and exit a detached <code>HEAD</code> state without losing commits.</li>
+<li>Practice clean commit history hygiene and run through a full command reference sheet.</li>
+</ul>
+<h3 id="ch-06-2-prerequisites">2. Prerequisites</h3>
+<ul>
+<li>Chapters 01 through 05 completed: fluent with core commands, branches, merges, conflicts, remotes, PRs, and <code>reflog</code>.</li>
+</ul>
+<h3 id="ch-06-3-core-explanation">3. Core Explanation</h3>
+<h4 id="ch-06-3-1-git-rebase-vs-git-merge-and-the-golden-rule">3.1 <code>git rebase</code> vs <code>git merge</code> (and the Golden Rule)</h4>
+<p>There are two ways to integrate changes from one branch into another:</p>
+<ul>
+<li><strong><code>git merge</code></strong>: Preserves exact branching history, joining two tips with a 2-parent merge commit (unless fast-forward). Best for integrating completed PRs and updating shared branches.</li>
+<li><strong><code>git rebase &lt;base&gt;</code></strong>: Finds the common ancestor, saves the diff of each commit on your current branch as a temporary patch, resets your branch onto <code>&lt;base&gt;</code>, and <strong>replays</strong> your commits on top as <em>brand-new commits</em> (new SHA-1 hashes!). The result is a linear history.</li>
+<li>Advanced form: <code>git rebase --onto master server client</code> replays only commits unique to <code>client</code> since it split from <code>server</code> directly onto <code>master</code>.</li>
+</ul>
+<p><strong>The Golden Rule of Rebasing</strong> (Pro Git 3.6):</p>
+<div class="callout"><p><em>&quot;Do not rebase commits that exist outside your repository and that people may have based work on.&quot;</em></p></div>
+<p>Why? Rewriting pushed commits abandons the old SHAs and creates lookalike commits with new SHAs. Teammates pulling the rewritten branch end up duplicating commits inside messy merge commits. (If someone <em>does</em> force-push rewritten history, <code>git pull --rebase</code> helps because Git computes a content-based <strong><code>patch-id</code></strong> to skip duplicate patches automatically.)</p>
+<p><strong>Best of both worlds</strong>: Rebase <strong>local, unpushed</strong> topic commits to keep them linear and tidy before opening a PR; use <strong>merge</strong> on shared/public branches.</p>
+<h4 id="ch-06-3-2-git-cherry-pick">3.2 <code>git cherry-pick</code></h4>
+<p><strong><code>git cherry-pick &lt;commit-hash&gt;</code></strong> copies the patch introduced by one specific commit from another branch and applies it as a <strong>new commit</strong> on your current branch.</p>
+<ul>
+<li>Useful for backporting one urgent bug fix from <code>main</code> to a release branch without merging unrelated features.</li>
+<li>Supports <code>--continue</code>, <code>--abort</code>, and <code>--skip</code> if a conflict occurs, plus <code>-x</code> to record the source hash in the commit message and <code>-n</code> (<code>--no-commit</code>) to stage changes without committing yet.</li>
+<li>Nice modern Git behavior verified locally: if you later rebase the branch containing the original commit onto <code>main</code>, Git notices the identical patch-id and automatically skips duplicating it (<code>warning: skipped previously applied commit &lt;hash&gt;</code>).</li>
+</ul>
+<h4 id="ch-06-3-3-git-stash-and-previewing-git-clean">3.3 <code>git stash</code> (and Previewing <code>git clean</code>)</h4>
+<p>When your working tree has messy half-done edits and you need to switch branches urgently <em>without</em> making a throwaway commit, <strong><code>git stash</code></strong> saves modified tracked files and staged changes onto a stack:</p>
+<ul>
+<li><strong><code>git stash push -m &quot;short label&quot;</code></strong> (modern form; replaces deprecated <code>git stash save</code>): Stashes changes and restores a clean working tree. Add <strong><code>-u</code></strong> (<code>--include-untracked</code>) to stash new untracked files too, <strong><code>-a</code></strong> (<code>--all</code>) to include ignored files, or <strong><code>--keep-index</code></strong> to keep already-staged changes in place, or <strong><code>--patch</code></strong> to stash hunk by hunk.</li>
+<li><strong><code>git stash list</code></strong>: Lists saved stashes (<code>stash@{0}</code> is newest).</li>
+<li><strong><code>git stash apply [stash@{n}]</code></strong>: Reapplies a stash <strong>while keeping it on the stack</strong>. Pass <strong><code>--index</code></strong> if you also want previously staged files re-staged.</li>
+<li><strong><code>git stash pop [stash@{n}]</code></strong>: Reapplies the stash <strong>and immediately drops it</strong> (unless conflicts occur, in which case Git keeps it on the stack for safety).</li>
+<li><strong><code>git stash drop stash@{n}</code></strong>: Deletes a specific stash entry.</li>
+<li><strong><code>git stash branch &lt;new-branch&gt;</code></strong>: Creates a new branch at the commit where the stash was created, applies the stash there, and drops it if clean. Ideal when a stash conflicts with newer commits on the original branch.</li>
+</ul>
+<p><strong><code>git clean</code></strong>: Permanently deletes <em>untracked</em> files from disk (unlike <code>stash</code>, nothing is saved!). Always preview with <strong><code>git clean -n -d</code></strong> (dry run, including directories) before running <code>git clean -f -d</code>. Avoid <code>-x</code> (deletes ignored files like <code>.env</code>) unless you specifically need a fresh build. A second <code>-f</code> (<code>-ff</code>) even deletes nested Git repositories.</p>
+<h4 id="ch-06-3-4-lightweight-vs-annotated-tags">3.4 Lightweight vs Annotated Tags</h4>
+<p>Tags mark important historical milestones (most commonly releases such as <code>v1.0.0</code>):</p>
+<ul>
+<li><strong>Lightweight tag</strong> (<code>git tag v1.0-lw</code>): Just a fixed pointer file to a commit checksum. <code>git show</code> displays only the commit.</li>
+<li><strong>Annotated tag</strong> (<code>git tag -a v1.0 -m &quot;First stable release&quot;</code>): Stored as a full checksummed Git object containing tagger name, email, date, message, and optional GPG signature (<code>-s</code>). Recommended for releases!</li>
+<li>Tag an older commit later by appending its hash: <code>git tag -a v1.2 9fceb02</code>.</li>
+<li>Filter tags with <code>git tag -l &quot;v1.*&quot;</code>.</li>
+<li><strong>Sharing tags</strong>: <code>git push</code> does <strong>not</strong> send tags automatically.</li>
+<li>Push one tag: <code>git push origin v1.0</code>.</li>
+<li>Push all tags (both types): <code>git push origin --tags</code>.</li>
+<li>Push annotated tags reachable from pushed commits: <code>git push origin --follow-tags</code>.</li>
+<li><strong>Deleting tags</strong>: Locally with <code>git tag -d &lt;tag&gt;</code>; remotely with <code>git push origin --delete &lt;tag&gt;</code> (or <code>:refs/tags/&lt;tag&gt;</code>).</li>
+</ul>
+<h4 id="ch-06-3-5-head-and-detached-head">3.5 <code>HEAD</code> and Detached <code>HEAD</code></h4>
+<p>Normally, <code>HEAD</code> points symbolically to a branch (<code>HEAD -&gt; main</code>), so committing advances <code>main</code>. When you check out a raw commit hash or a tag (<code>git switch --detach v1.0</code>, legacy <code>git checkout v1.0</code>), <strong><code>HEAD</code> points directly to that commit instead of any branch</strong>. This is <strong>detached <code>HEAD</code></strong>.</p>
+<ul>
+<li><strong>Safe uses</strong>: Reading historical code, testing an old release tag, or running quick experiments you plan to throw away.</li>
+<li><strong>The risk</strong>: Commits created while detached do <em>not</em> move any branch pointer. If you run <code>git switch main</code> without naming them, those commits become unreachable (recoverable temporarily via <code>git reflog</code>).</li>
+<li><strong>How to keep detached commits</strong>: Create a branch right there: <code>git switch -c fix/from-v1</code>.</li>
+<li><strong>How to exit cleanly</strong>: Return to a real branch with <code>git switch main</code> (or <code>git switch -</code>).</li>
+</ul>
+<h4 id="ch-06-3-6-commit-history-hygiene">3.6 Commit History Hygiene</h4>
+<p>A readable history saves hours during code review and debugging:</p>
+<ul>
+<li><strong>Atomic commits</strong>: One logical change per commit (do not mix a feature, formatter pass, and typo fix in one giant commit).</li>
+<li><strong>Clear imperative messages</strong>: Short summary line (roughly 50 characters or less), e.g., <code>Add input validation for signup email</code> rather than <code>stuff</code> or <code>final fix</code>. Explain <em>why</em> in the body when non-obvious.</li>
+<li><strong>Keep <code>main</code> working</strong>: Avoid committing broken code on shared branches.</li>
+<li><strong>Polish only before pushing</strong>: Use <code>git commit --amend</code> or interactive local rebase (<code>git rebase -i</code>) only on unpushed personal commits.</li>
+</ul>
+<h3 id="ch-06-4-worked-examples">4. Worked Examples</h3>
+<p>Outputs below match real <code>git version 2.55.0.windows.3</code> runs.</p>
+<h4 id="ch-06-example-1-stash-push-list-apply-and-drop">Example 1: <code>stash push</code>, <code>list</code>, <code>apply</code>, and <code>drop</code></h4>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code>git stash push -m &quot;guide wip&quot;
+# Saved working directory and index state On main: guide wip
+
+git stash list
+# stash@{0}: On main: guide wip
+
+git stash apply
+# Changes not staged for commit:
+#         modified:   guide.txt
+
+git stash drop stash@{0}
+# Dropped stash@{0} (70abbb6835b6646671dd1fdd2ef552f3710d9109)</code></pre></div>
+<h4 id="ch-06-example-2-lightweight-vs-annotated-tags-and-detached-hea">Example 2: Lightweight vs Annotated Tags and Detached <code>HEAD</code></h4>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code>git tag v1.0-lw
+git tag -a v1.0 -m &quot;First stable release&quot;
+git tag -l
+# v1.0
+# v1.0-lw
+
+git show --no-patch v1.0-lw
+# commit bb4bf05... (no tagger metadata)
+
+git show --no-patch v1.0
+# tag v1.0
+# Tagger: Asha Rao &lt;asha@example.com&gt;
+# Date:   Wed Dec 30 12:38:26 2026 +0530
+#
+# First stable release
+#
+# commit bb4bf05...
+
+git switch --detach v1.0
+# HEAD is now at bb4bf05 Re-add scratch.txt
+git switch main
+# Switched to branch &#x27;main&#x27;</code></pre></div>
+<h4 id="ch-06-example-3-cherry-pick-followed-by-rebase">Example 3: <code>cherry-pick</code> Followed by <code>rebase</code></h4>
+<div class="code-wrap"><div class="code-head"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre><code># On branch exp: commits 8c080eb (&quot;Exp commit 1&quot;) and c305f3d (&quot;Exp commit 2&quot;)
+git switch main
+git cherry-pick 8c080eb
+# [main 6da246e] Exp commit 1
+
+git switch exp
+git rebase main
+# warning: skipped previously applied commit 8c080eb
+# hint: use --reapply-cherry-picks to include skipped commits
+# Rebasing (1/1)
+# Successfully rebased and updated refs/heads/exp.
+
+git log --oneline --graph --decorate -n 3
+# * 889a6c2 (HEAD -&gt; exp) Exp commit 2
+# * 6da246e (main) Exp commit 1
+# * bb4bf05 (tag: v1.0-lw, tag: v1.0) Re-add scratch.txt</code></pre></div>
+<h3 id="ch-06-5-visual-diagrams-and-tables">5. Visual Diagrams and Tables</h3>
+<h4 id="ch-06-rebase-vs-merge-diagram">Rebase vs Merge Diagram</h4>
+<div class="code-wrap"><div class="code-head"><span>text</span><button type="button" class="copy-btn">Copy</button></div><pre><code>Initial:      A --- B --- C (main)
+                     \
+                      D --- E (feature)
+
+MERGE:        A --- B --- C --- M (main)
+                     \         /
+                      D --- E (feature)
+
+REBASE:       A --- B --- C (main) --- D&#x27; --- E&#x27; (feature)   [new hashes D&#x27;, E&#x27;!]</code></pre></div>
+<h4 id="ch-06-complete-git-github-command-reference-sheet">Complete Git &amp; GitHub Command Reference Sheet</h4>
+<div tabindex="0" role="region" aria-label="Reference table" class="table-wrap"><table class="data-table"><thead><tr><th>Category</th><th>Command</th><th>What It Does</th></tr></thead><tbody><tr><td>Setup</td><td><code>git config --global user.name &quot;Name&quot;</code></td><td>Set global author name</td></tr><tr><td>Setup</td><td><code>git config --global user.email &quot;mail&quot;</code></td><td>Set global author email</td></tr><tr><td>Setup</td><td><code>git config --global init.defaultBranch main</code></td><td>Default branch name for <code>git init</code></td></tr><tr><td>Setup</td><td><code>git config --list --show-origin</code></td><td>Show active settings and source files</td></tr><tr><td>Create</td><td><code>git init -b main</code></td><td>Initialize local repo on <code>main</code></td></tr><tr><td>Create</td><td><code>git clone &lt;url&gt; [dir]</code></td><td>Clone full remote repo locally</td></tr><tr><td>Inspect</td><td><code>git status</code> / <code>git status -s</code></td><td>Full or compact two-column status</td></tr><tr><td>Inspect</td><td><code>git diff</code> / <code>git diff --staged</code></td><td>Unstaged diff / staged diff vs <code>HEAD</code></td></tr><tr><td>Inspect</td><td><code>git log --oneline --graph --decorate --all</code></td><td>Visual history of all branches</td></tr><tr><td>Inspect</td><td><code>git show &lt;ref&gt;</code></td><td>Inspect commit or tag object</td></tr><tr><td>Record</td><td><code>git add &lt;file&gt;</code> / <code>git add .</code></td><td>Stage snapshot of file(s)</td></tr><tr><td>Record</td><td><code>git commit -m &quot;msg&quot;</code> / <code>-am &quot;msg&quot;</code></td><td>Record staged snapshot (or tracked edits)</td></tr><tr><td>Record</td><td><code>git commit --amend</code></td><td>Replace last <strong>local</strong> commit</td></tr><tr><td>Files</td><td><code>git mv &lt;old&gt; &lt;new&gt;</code></td><td>Rename/move and stage</td></tr><tr><td>Files</td><td><code>git rm &lt;file&gt;</code> / <code>git rm --cached &lt;file&gt;</code></td><td>Delete tracked file / untrack only</td></tr><tr><td>Branch</td><td><code>git branch</code> / <code>-v</code> / <code>-vv</code></td><td>List branches / commits / tracking</td></tr><tr><td>Branch</td><td><code>git branch --merged</code> / <code>--no-merged</code></td><td>Check merge safety before deleting</td></tr><tr><td>Branch</td><td><code>git switch &lt;name&gt;</code> / <code>-c &lt;name&gt;</code> / <code>-</code></td><td>Switch / create+switch / previous</td></tr><tr><td>Branch</td><td><code>git branch -m &lt;old&gt; &lt;new&gt;</code></td><td>Rename branch</td></tr><tr><td>Branch</td><td><code>git branch -d &lt;name&gt;</code> / <code>-D &lt;name&gt;</code></td><td>Safe delete / force delete</td></tr><tr><td>Integrate</td><td><code>git merge &lt;branch&gt;</code> / <code>--abort</code></td><td>Merge into current branch / cancel</td></tr><tr><td>Integrate</td><td><code>git rebase &lt;base&gt;</code> / <code>--abort</code> / <code>--continue</code></td><td>Replay local commits onto <code>&lt;base&gt;</code></td></tr><tr><td>Integrate</td><td><code>git cherry-pick &lt;hash&gt;</code></td><td>Copy single commit onto current branch</td></tr><tr><td>Undo</td><td><code>git restore --staged &lt;file&gt;</code></td><td>Unstage safely (keep edits)</td></tr><tr><td>Undo</td><td><code>git restore &lt;file&gt;</code></td><td><strong>Discard</strong> unstaged edits in working tree</td></tr><tr><td>Undo</td><td><code>git reset --soft/--mixed/--hard &lt;commit&gt;</code></td><td>Move branch (+ index / + worktree)</td></tr><tr><td>Undo</td><td><code>git revert &lt;hash&gt;</code></td><td>Safe inverse commit for shared history</td></tr><tr><td>Undo</td><td><code>git reflog</code></td><td>View local <code>HEAD</code> history to rescue commits</td></tr><tr><td>Temp</td><td><code>git stash push -m &quot;msg&quot;</code> (<code>-u</code>, <code>-a</code>)</td><td>Save unfinished work on stack</td></tr><tr><td>Temp</td><td><code>git stash list</code> / <code>apply</code> / <code>pop</code> / <code>drop</code></td><td>Inspect / reapply / pop / delete stash</td></tr><tr><td>Temp</td><td><code>git stash branch &lt;name&gt;</code></td><td>Apply stash safely on a new branch</td></tr><tr><td>Temp</td><td><code>git clean -n -d</code> (dry run) / <code>-f -d</code></td><td>Preview / permanently delete untracked files</td></tr><tr><td>Tags</td><td><code>git tag &lt;name&gt;</code> / <code>-a &lt;name&gt; -m &quot;msg&quot;</code></td><td>Lightweight / annotated tag</td></tr><tr><td>Tags</td><td><code>git push origin --tags</code> / <code>--follow-tags</code></td><td>Push all tags / annotated tags only</td></tr><tr><td>Tags</td><td><code>git tag -d &lt;name&gt;</code> / <code>push origin --delete &lt;t&gt;</code></td><td>Delete local / remote tag</td></tr><tr><td>Remote</td><td><code>git remote -v</code> / <code>add</code> / <code>set-url</code> / <code>show</code></td><td>Manage remote connections</td></tr><tr><td>Remote</td><td><code>git fetch origin</code> / <code>git pull --ff-only</code></td><td>Safe download / fast-forward update</td></tr><tr><td>Remote</td><td><code>git push -u origin &lt;branch&gt;</code></td><td>Push and configure upstream tracking</td></tr></tbody></table></div>
+<h3 id="ch-06-6-key-commands-and-rules">6. Key Commands and Rules</h3>
+<ul>
+<li>Follow the Golden Rule: <strong>never rebase pushed/shared commits</strong>.</li>
+<li>Always preview <code>git clean</code> with <code>-n -d</code> first; prefer <code>git stash -u</code> or <code>-a</code> if unsure.</li>
+<li>Prefer annotated tags (<code>-a</code>) for releases and <code>git push origin --follow-tags</code>.</li>
+<li>Leave detached <code>HEAD</code> by either switching back (<code>git switch main</code>) or creating a branch (<code>git switch -c backup</code>).</li>
+</ul>
+<h3 id="ch-06-7-common-mistakes-and-destructive-warnings">7. Common Mistakes and Destructive Warnings</h3>
+<ol>
+<li><strong>Rebasing <code>main</code> onto a feature branch (or rebasing pushed commits)</strong>: Rewrites shared history and breaks collaborator clones.</li>
+<li><strong>Running <code>git clean -fdx</code> blindly</strong>: Permanently deletes untracked <em>and ignored</em> files, wiping local <code>.env</code> secrets, notes, and IDE configs with no recovery.</li>
+<li><strong>Forgetting <code>-u</code> on <code>git stash push</code> when you have brand-new files</strong>: New untracked files stay behind in your working tree unless you pass <code>-u</code>.</li>
+<li><strong>Assuming <code>git push</code> publishes tags</strong>: Tags stay local until pushed explicitly (<code>git push origin v1.0</code>, <code>--tags</code>, or <code>--follow-tags</code>).</li>
+<li><strong>Committing in detached <code>HEAD</code> and switching away</strong>: Your commit disappears from branch logs until rescued with <code>git reflog</code> before garbage collection.</li>
+</ol>
+<h3 id="ch-06-8-practical-hands-on-capstone-labs">8. Practical Hands-On Capstone Labs</h3>
+<ol>
+<li><strong>Lab 1 (Context-Switch Stash)</strong>: Start editing <code>app.txt</code> on <code>feat/a</code> plus add a new untracked file <code>draft.txt</code>. Save both with <code>git stash push -u -m &quot;feat-a wip&quot;</code>, verify <code>git status</code> is clean, switch to <code>main</code>, create a quick fix, return to <code>feat/a</code>, inspect <code>git stash list</code>, and restore with <code>git stash pop</code>.</li>
+<li><strong>Lab 2 (Local Rebase Clean-Up)</strong>: Create <code>feat/b</code> off <code>main</code>, add 2 commits. Switch to <code>main</code> and add 1 commit to a different file. Switch to <code>feat/b</code>, run <code>git rebase main</code>, inspect <code>git log --oneline --graph --all</code>, then switch to <code>main</code> and observe a fast-forward merge!</li>
+<li><strong>Lab 3 (Cherry-Pick + Release Tag)</strong>: Make 2 commits on <code>experiment</code>, cherry-pick only the first onto <code>main</code>, create annotated tag <code>v1.0.0</code> with <code>git tag -a v1.0.0 -m &quot;Release 1.0.0&quot;</code>, check <code>git show --no-patch v1.0.0</code>, and practice pushing it with <code>git push origin --follow-tags</code> to a local bare remote.</li>
+<li><strong>Lab 4 (Detached HEAD Rescue)</strong>: Run <code>git switch --detach v1.0.0</code>, make a commit, switch straight to <code>main</code> (notice Git&#x27;s warning/tip), then rescue that commit via <code>git reflog</code> and <code>git branch rescued-detached &lt;hash&gt;</code>.</li>
+</ol>
+<h3 id="ch-06-9-quick-revision-and-self-test-questions">9. Quick Revision and Self-Test Questions</h3>
+<p><strong>Quick revision:</strong></p>
+<ul>
+<li>Rebase = replay commits as new hashes (linear history; local-only!). Merge = keep branching truth.</li>
+<li><code>cherry-pick</code> copies one commit; <code>stash</code> shelves unfinished edits; <code>clean</code> deletes untracked files permanently.</li>
+<li>Annotated tags store metadata + message; lightweight tags are bare commit pointers.</li>
+<li>Detached <code>HEAD</code> points directly to a commit instead of a branch.</li>
+</ul>
+<p><strong>Self-test questions:</strong></p>
+<ol>
+<li>State the Golden Rule of Rebasing and explain why breaking it harms teammates.<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-26" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-26" hidden>Do not rebase commits that exist outside your repository and that people may have based work on. Rebasing creates new commit hashes for rewritten work, causing duplicate commits and messy merge conflicts for collaborators who pulled the old commits.</div></div></li>
+<li>What is the difference between <code>git stash apply</code> and <code>git stash pop</code>?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-27" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-27" hidden><code>apply</code> reapplies the stashed changes while keeping the entry on the stash stack. <code>pop</code> reapplies them and drops the entry immediately (if no conflict occurs).</div></div></li>
+<li>Does <code>git push origin main</code> upload a newly created annotated tag <code>v1.0</code>?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-28" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-28" hidden>No. Tags must be pushed explicitly with <code>git push origin v1.0</code>, <code>git push origin --tags</code>, or <code>git push origin --follow-tags</code> (for annotated tags only).</div></div></li>
+<li>Why should you always run <code>git clean -n -d</code> before <code>git clean -f -d</code>?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-29" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-29" hidden><code>git clean</code> permanently deletes untracked files (they are not in Git history). <code>-n</code> performs a dry run showing exactly what would be removed before anything is deleted.</div></div></li>
+<li>You checked out tag <code>v1.0</code>, committed a quick bug fix, and then realized you are in detached <code>HEAD</code>. How do you keep that commit safely on a branch?<div class="quiz-rev"><button type="button" class="btn btn-sm reveal-btn" aria-expanded="false" aria-controls="qa-30" data-show-label="Show answer" data-hide-label="Hide answer">Show answer</button><div class="reveal-panel" id="qa-30" hidden>Run <code>git switch -c fix/v1-hotfix</code> (or <code>git branch fix/v1-hotfix</code>) while still on that commit, which creates a branch pointer referencing it.</div></div></li>
+</ol>
+<h3 id="ch-06-10-sources">10. Sources</h3>
+<ul>
+<li>Pro Git v2, Chapter 2.6: Tagging (<code>https://git-scm.com/book/en/v2/Git-Basics-Tagging</code>)</li>
+<li>Pro Git v2, Chapter 3.6: Rebasing (<code>https://git-scm.com/book/en/v2/Git-Branching-Rebasing</code>)</li>
+<li>Pro Git v2, Chapter 7.3: Stashing and Cleaning (<code>https://git-scm.com/book/en/v2/Git-Tools-Stashing-and-Cleaning</code>)</li>
+<li>Pro Git v2, Chapter 10.7: Maintenance and Data Recovery (<code>https://git-scm.com/book/en/v2/Git-Internals-Maintenance-and-Data-Recovery</code>)</li>
+<li>Local verification: <code>git version 2.55.0.windows.3</code> (<code>cherry-pick</code>, <code>rebase</code>, <code>stash</code>, <code>tag</code>, <code>switch --detach</code>, <code>clean -n -d</code>)</li>
+</ul></div><div class="ch-pager"><button type="button" class="btn btn-sm" data-show-ch="ch-05">&larr; 05. Previous</button><span></span></div></article>
+      </main>
+    </div>
+    </div>
+  <footer class="site-footer">
+    <div class="footer-col">
+      <h3>Active Learning Areas (6)</h3>
+      <ul>
+        <li><a href="../cpp/notes.html">1. C++ Full Course (60 ch)</a></li>
+        <li><a href="../dsa-python/index.html">2. DSA in Python (2 sites + roadmap)</a></li>
+        <li><a href="../subjects/git-github.html">3. Git &amp; GitHub (6 ch)</a></li>
+        <li><a href="../subjects/probability-statistics.html">4. Probability &amp; Statistics (6 ch)</a></li>
+        <li><a href="../subjects/discrete-structures.html">5. Discrete Structures (6 ch)</a></li>
+        <li><a href="../subjects/ai-fluency.html">6a. AI Fluency (5 ch)</a> &middot; <a href="../subjects/prompt-engineering.html">6b. Prompt Eng (5 ch)</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Research &amp; Transparency</h3>
+      <ul>
+        <li><a href="../research/git-github/sources.md">Git &amp; GitHub Sources</a></li>
+        <li><a href="../research/probability-statistics/sources.md">PnS Sources</a></li>
+        <li><a href="../research/discrete-structures/sources.md">Discrete Structures Sources</a></li>
+        <li><a href="../research/ai-fluency/sources.md">AI Fluency Sources</a></li>
+        <li><a href="../research/prompt-engineering/sources.md">Prompt Engineering Sources</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Later &amp; External</h3>
+      <ul>
+        <li><a href="../explore-later.html">Explore Later / Future Learning</a></li>
+        <li><a href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer">Live Claude Resource Hub &#8599;</a></li>
+        <li><a href="../assets/logo-concepts.svg">Brand Logo Concepts (SVG)</a></li>
+        <li><a href="https://github.com/Harshit-Batra2008/Study-Hub" target="_blank" rel="noopener noreferrer">GitHub Repository &#8599;</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>Static GitHub Pages study platform. No trackers, no backend, no external CDNs.</span>
+      <span>Progress saves locally via browser localStorage.</span>
+    </div>
+  </footer>
+  <script src="../assets/reader.js"></script>
+</body>
+</html>

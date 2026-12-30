@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <script>
+    try {
+      var s = localStorage.getItem("color-scheme");
+      if (s === "dark" || s === "light") document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch (e) {}
+  </script>
+  <title>Explore Later - Study Hub</title>
+  <link rel="stylesheet" href="assets/reader.css"/>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand-link" href="index.html"><svg class="brand-svg" viewBox="0 0 36 36" aria-hidden="true"><rect class="mark-base" x="5" y="25.5" width="26" height="5.5" rx="2.75"/><rect class="mark-mid" x="9.5" y="15.25" width="21.5" height="5.5" rx="2.75"/><rect class="mark-top" x="16" y="5" width="15" height="5.5" rx="2.75"/><circle class="mark-top" cx="8.25" cy="7.75" r="3.25"/></svg><span>Study Hub</span></a>
+        <nav class="header-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="cpp/notes.html">C++</a>
+          <a class="nav-link" href="dsa-python/index.html">Python DSA</a>
+          <a class="nav-link" href="subjects/git-github.html">Git &amp; GitHub</a>
+          <a class="nav-link" href="subjects/probability-statistics.html">PnS</a>
+          <a class="nav-link" href="subjects/discrete-structures.html">Discrete</a>
+          <a class="nav-link" href="subjects/ai-fluency.html">AI Fluency</a>
+          <a class="nav-link" href="subjects/prompt-engineering.html">Prompt Eng</a>
+          <a class="nav-link" href="explore-later.html" aria-current="page">Explore Later</a>
+          <a class="nav-link nav-live" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live Hub &#8599;</a>
+        </nav>
+        <div class="header-actions">
+          
+          <button type="button" class="icon-btn menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+          <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle light and dark theme">
+            <span class="icon-dark">Dark</span>
+            <span class="icon-light">Light</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <nav class="mobile-nav" id="mobile-nav" data-mobile-nav aria-label="Mobile navigation">
+      <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="cpp/notes.html">C++</a>
+    <a class="nav-link" href="dsa-python/index.html">Python DSA</a>
+    <a class="nav-link" href="subjects/git-github.html">Git &amp; GitHub</a>
+    <a class="nav-link" href="subjects/probability-statistics.html">PnS</a>
+    <a class="nav-link" href="subjects/discrete-structures.html">Discrete</a>
+    <a class="nav-link" href="subjects/ai-fluency.html">AI Fluency</a>
+    <a class="nav-link" href="subjects/prompt-engineering.html">Prompt Eng</a>
+    <a class="nav-link" href="explore-later.html" aria-current="page">Explore Later</a>
+    <a class="nav-link nav-live" href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live Hub &#8599;</a>
+    </nav>
+  </div>
+  <div id="main-content">
+    <main class="hub-main">
+      <section class="hero" style="padding:28px 30px;margin-bottom:26px">
+        <span class="hero-kicker">Outside Active Scope</span>
+        <h1 style="font-size:clamp(1.7rem,3vw,2.3rem)">Explore Later / Future Learning</h1>
+        <p class="hero-lead" style="margin-bottom:0">Topics parked here on purpose so they do not distract from your six active subjects. No notes have been prepared for these yet.</p>
+      </section>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Future Topic</th><th>Status</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Java</strong></td><td><span class="badge badge-muted">Parked</span></td><td>Later OOP/backend language after C++ and Python DSA.</td></tr>
+            <tr><td><strong>Web Development (HTML, CSS, JS, React)</strong></td><td><span class="badge badge-muted">Parked</span></td><td>Earlier draft archived under <code>archive/previous-drafts/</code>.</td></tr>
+            <tr><td><strong>Databases &amp; SQL</strong></td><td><span class="badge badge-muted">Parked</span></td><td>Future stage after core CS math and DSA.</td></tr>
+            <tr><td><strong>Linux &amp; Terminal</strong></td><td><span class="badge badge-muted">Parked</span></td><td>Earlier draft note kept in <code>archive/previous-drafts/</code>.</td></tr>
+            <tr><td><strong>Advanced DSA &amp; Competitive Programming</strong></td><td><span class="badge badge-muted">Parked</span></td><td>Extended DP, advanced graphs, segment trees, CSES/Codeforces.</td></tr>
+            <tr><td><strong>Advanced AI Development (Agents &amp; MCP)</strong></td><td><span class="badge badge-muted">Parked</span></td><td>After AI Fluency and Prompt Engineering fundamentals.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:18px;font-size:13.5px;color:var(--text-muted)">Need a live bookmark list for future topics? Check the <a href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer">Live Claude Resource Hub &#8599;</a>.</p>
+    </main>
+    </div>
+  <footer class="site-footer">
+    <div class="footer-col">
+      <h3>Active Learning Areas (6)</h3>
+      <ul>
+        <li><a href="cpp/notes.html">1. C++ Full Course (60 ch)</a></li>
+        <li><a href="dsa-python/index.html">2. DSA in Python (2 sites + roadmap)</a></li>
+        <li><a href="subjects/git-github.html">3. Git &amp; GitHub (6 ch)</a></li>
+        <li><a href="subjects/probability-statistics.html">4. Probability &amp; Statistics (6 ch)</a></li>
+        <li><a href="subjects/discrete-structures.html">5. Discrete Structures (6 ch)</a></li>
+        <li><a href="subjects/ai-fluency.html">6a. AI Fluency (5 ch)</a> &middot; <a href="subjects/prompt-engineering.html">6b. Prompt Eng (5 ch)</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Research &amp; Transparency</h3>
+      <ul>
+        <li><a href="research/git-github/sources.md">Git &amp; GitHub Sources</a></li>
+        <li><a href="research/probability-statistics/sources.md">PnS Sources</a></li>
+        <li><a href="research/discrete-structures/sources.md">Discrete Structures Sources</a></li>
+        <li><a href="research/ai-fluency/sources.md">AI Fluency Sources</a></li>
+        <li><a href="research/prompt-engineering/sources.md">Prompt Engineering Sources</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Later &amp; External</h3>
+      <ul>
+        <li><a href="explore-later.html">Explore Later / Future Learning</a></li>
+        <li><a href="https://claude.ai/artifact/3gUxktzkq7XfvtuBBe9BvW#8d6da757-50a2" target="_blank" rel="noopener noreferrer">Live Claude Resource Hub &#8599;</a></li>
+        <li><a href="assets/logo-concepts.svg">Brand Logo Concepts (SVG)</a></li>
+        <li><a href="https://github.com/Harshit-Batra2008/Study-Hub" target="_blank" rel="noopener noreferrer">GitHub Repository &#8599;</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>Static GitHub Pages study platform. No trackers, no backend, no external CDNs.</span>
+      <span>Progress saves locally via browser localStorage.</span>
+    </div>
+  </footer>
+  <script src="assets/reader.js"></script>
+</body>
+</html>

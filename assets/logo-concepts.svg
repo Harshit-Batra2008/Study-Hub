@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300">
+  <rect width="960" height="300" rx="16" fill="#171513"/>
+  <text x="36" y="40" fill="#A69B90" font-family="system-ui,sans-serif" font-size="13" font-weight="700" letter-spacing="1.4">STUDY HUB - THREE DISTINCT LOGO CONCEPTS (NO CAPS, BOOKS, OR CIRCUITS)</text>
+
+  <!-- Concept A: Stepped Keystone (SELECTED) -->
+  <rect x="36" y="64" width="276" height="206" rx="14" fill="#211E1A" stroke="#E88745" stroke-width="2"/>
+  <text x="56" y="92" fill="#E88745" font-family="system-ui,sans-serif" font-size="12" font-weight="700">CONCEPT A - SELECTED: STEPPED KEYSTONE</text>
+  <g transform="translate(88,112) scale(1.7)">
+    <rect x="4" y="26" width="24" height="5" rx="2.5" fill="#F4EEE7"/>
+    <rect x="8" y="16" width="20" height="5" rx="2.5" fill="#C96B32"/>
+    <rect x="14" y="6" width="14" height="5" rx="2.5" fill="#E88745"/>
+    <circle cx="7" cy="8.5" r="3" fill="#E88745"/>
+  </g>
+  <g transform="translate(214,132) scale(0.95)">
+    <rect width="36" height="36" rx="8" fill="#F7F3ED"/>
+    <g transform="translate(4,4) scale(0.88)">
+      <rect x="3" y="24" width="24" height="5" rx="2.5" fill="#1F1B17"/>
+      <rect x="7" y="14" width="20" height="5" rx="2.5" fill="#C96B32"/>
+      <rect x="13" y="4" width="14" height="5" rx="2.5" fill="#B5521F"/>
+      <circle cx="6" cy="6.5" r="3" fill="#B5521F"/>
+    </g>
+  </g>
+  <text x="56" y="216" fill="#F4EEE7" font-family="Georgia,serif" font-size="22" font-weight="700">Study Hub</text>
+  <text x="56" y="242" fill="#A69B90" font-family="system-ui,sans-serif" font-size="11.5">Structured layers stepping upward + beacon dot.</text>
+  <text x="56" y="257" fill="#A69B90" font-family="system-ui,sans-serif" font-size="11.5">Crisp at 16px favicon and 512px header.</text>
+
+  <!-- Concept B: Split Prism -->
+  <rect x="342" y="64" width="276" height="206" rx="14" fill="#211E1A" stroke="#39312B" stroke-width="1.5"/>
+  <text x="362" y="92" fill="#A69B90" font-family="system-ui,sans-serif" font-size="12" font-weight="700">CONCEPT B: SPLIT PRISM</text>
+  <g transform="translate(402,110) scale(1.75)">
+    <polygon points="16,2 30,16 16,30 2,16" fill="none" stroke="#E88745" stroke-width="3.2" stroke-linejoin="round"/>
+    <polygon points="16,9 23,16 16,23 9,16" fill="#F4EEE7"/>
+  </g>
+  <text x="362" y="216" fill="#F4EEE7" font-family="Georgia,serif" font-size="22" font-weight="700">Study Hub</text>
+  <text x="362" y="242" fill="#A69B90" font-family="system-ui,sans-serif" font-size="11.5">Minimal code diamond framing a solid core.</text>
+  <text x="362" y="257" fill="#A69B90" font-family="system-ui,sans-serif" font-size="11.5">Slightly generic compared to Concept A.</text>
+
+  <!-- Concept C: Rising Arch -->
+  <rect x="648" y="64" width="276" height="206" rx="14" fill="#211E1A" stroke="#39312B" stroke-width="1.5"/>
+  <text x="668" y="92" fill="#A69B90" font-family="system-ui,sans-serif" font-size="12" font-weight="700">CONCEPT C: CORNERSTONE ARCH</text>
+  <g transform="translate(708,112) scale(1.75)">
+    <rect x="3" y="3" width="26" height="26" rx="7" fill="#E88745"/>
+    <path d="M9 22 L16 10 L23 22" fill="none" stroke="#171513" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="16" cy="22" r="2.6" fill="#171513"/>
+  </g>
+  <text x="668" y="216" fill="#F4EEE7" font-family="Georgia,serif" font-size="22" font-weight="700">Study Hub</text>
+  <text x="668" y="242" fill="#A69B90" font-family="system-ui,sans-serif" font-size="11.5">Bold enclosed badge with upward peak.</text>
+  <text x="668" y="257" fill="#A69B90" font-family="system-ui,sans-serif" font-size="11.5">Feels slightly like a mountain/outdoor app.</text>
+</svg>
